@@ -2,7 +2,7 @@
 .cache/
 models/
 outputs/
-third_party/Wan2.2/
+third_party/Wan2.2
 __pycache__/
 *.py[cod]
 .pytest_cache/

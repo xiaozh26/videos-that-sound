@@ -6,6 +6,12 @@ We started from [Images That Sound](https://ificl.github.io/images-that-sound/),
 
 The model combines pretrained **Wan2.2-TI2V-5B** for video, **Auffusion** for sound guidance, and the original **HiFi-GAN** vocoder for decoding. We keep their weights frozen and change how they interact during generation. There is no separately trained project checkpoint to download: the working model is this inference pipeline, its configs, and the pinned pretrained weights in `models.lock.json`.
 
+## Watch how we decode the sound
+
+[![Animated walkthrough of pixel averaging, filtering, resampling, and soundtrack decoding](demos/decode-preview.gif)](demos/decode-explainer.mp4)
+
+**[Play the full explanation video with sound](demos/decode-explainer.mp4)** — 52 seconds, English, no voiceover. The animated preview above is silent. The video shows real pixel averaging, frame concatenation, filtering, why we select every 112th column, and the complete spectrogram playing with a moving cursor.
+
 ## Watch the results
 
 Each demo is 4.96 seconds at 25 fps. Click a preview to open its MP4.
@@ -20,19 +26,16 @@ Each demo is 4.96 seconds at 25 fps. Click a preview to open its MP4.
 | [![Dog running](demos/dog-poster.jpg)](demos/dog.mp4) | [![Ocean wave breaking](demos/wave-poster.jpg)](demos/wave.mp4) |
 | A dog runs toward the camera with barking sounds. | A wave builds and breaks. Its audio is the weakest of these examples and still sounds fairly noise-like. |
 
-[Watch the decoding walkthrough](demos/decode-explainer.mp4). It is a 52-second English explanation with no voiceover. It shows real pixel averaging, frame concatenation, filtering, why we select every 112th column, and the complete spectrogram playing with a moving cursor.
-
 The MP4s are convenient viewing copies. For exact reconstruction, use the lossless files attached to [release v0.1.0](https://github.com/xiaozh26/videos-that-sound/releases/tag/v0.1.0). The decoder command below downloads those files for you.
 
 ## Start here if you are on the team
 
-This repository is private. Your GitHub account needs access to it and its release assets. The examples use GitHub CLI so the same login works for cloning and downloading the lossless demos.
+This repository is public. You can clone it and download the demonstration assets without a GitHub login.
 
-You need **Linux, Python 3.11, Git, FFmpeg, and GitHub CLI**. The tested GPU setup is Linux x86_64 with an NVIDIA GPU. Reconstructing a saved demo's sound works on CPU.
+You need **Linux, Python 3.11, Git, and FFmpeg**. The tested GPU setup is Linux x86_64 with an NVIDIA GPU. Reconstructing a saved demo's sound works on CPU.
 
 ```bash
-gh auth login
-gh repo clone xiaozh26/videos-that-sound
+git clone https://github.com/xiaozh26/videos-that-sound.git
 cd videos-that-sound
 ```
 

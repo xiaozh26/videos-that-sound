@@ -266,6 +266,13 @@
       ]
     ],
     "audio_source": "The train example, reconstructed from its actual canonical grayscale pixels.",
-    "not_a_52_second_generated_clip": true
+    "not_a_52_second_generated_clip": true,
+    "animated_preview": {
+      "filename": "decode-preview.gif",
+      "bytes": 4177252,
+      "sha256": "c07d200d7afeb589c287e64ad09340f3b8296799fc1ae4a0052fdea73ec793b4",
+      "audio": false,
+      "purpose": "Visible animated README preview linking to the full explanation video with sound."
+    }
   }
 }

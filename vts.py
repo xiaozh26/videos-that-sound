@@ -9,6 +9,8 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import urllib.error
+import urllib.request
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
@@ -60,7 +62,7 @@ def doctor(cpu=False):
             checks['flash_attention_2_7_4']=False
     print(json.dumps({'checks':checks,'passed':all(checks.values()),
         'github_cli_available':bool(shutil.which('gh')),
-        'note':'Private demo downloads require gh auth login and repository access.'},indent=2))
+        'note':'Public demo downloads need no login. Private repositories can use authenticated GitHub CLI.'},indent=2))
     if not all(checks.values()):
         raise RuntimeError('Environment check failed. Run bash scripts/setup.sh '+('--cpu' if cpu else '--gpu'))
 
@@ -79,7 +81,7 @@ def generate(args):
                           'seconds':float(layout.duration),'spectral_columns':columns},indent=2))
         return
     doctor(cpu=False)
-    out=new_output(args.out)
+    out=new_output(args.out or f'outputs/{args.demo}-new')
     print('Generating both native states from noise, with feedback during denoising.',flush=True)
     run(config,out/'native')
     print('Exporting the retained HQ frames and decoding their soundtrack.',flush=True)
@@ -96,11 +98,22 @@ def fetch_asset(asset,metadata):
     destination.parent.mkdir(parents=True,exist_ok=True)
     if destination.is_file() and destination.stat().st_size==asset['bytes'] and sha(destination)==asset['sha256']:
         return destination
-    if not shutil.which('gh'):
-        raise RuntimeError('Install GitHub CLI and run gh auth login with an account that has repository access. Then retry.')
-    print(f"Fetching {asset['filename']} from the private GitHub release.",flush=True)
-    subprocess.run(['gh','release','download',metadata['release_tag'],'--repo',metadata['repository'],
-                    '--pattern',asset['filename'],'--dir',str(destination.parent),'--clobber'],check=True)
+    print(f"Downloading {asset['filename']} from the GitHub release.",flush=True)
+    partial=destination.with_name(destination.name+'.part')
+    try:
+        request=urllib.request.Request(asset['url'],headers={'User-Agent':'Videos-That-Sound/1.0'})
+        with urllib.request.urlopen(request,timeout=60) as response,partial.open('wb') as output:
+            shutil.copyfileobj(response,output,length=1024*1024)
+        if partial.stat().st_size!=asset['bytes'] or sha(partial)!=asset['sha256']:
+            raise ValueError(f'Download checksum mismatch: {partial}')
+        partial.replace(destination)
+    except (urllib.error.URLError,TimeoutError) as error:
+        partial.unlink(missing_ok=True)
+        if not shutil.which('gh'):
+            raise RuntimeError('Could not download the release asset. Check the connection. For a private repository, install GitHub CLI and run gh auth login with repository access.') from error
+        print('Trying authenticated GitHub CLI access.',flush=True)
+        subprocess.run(['gh','release','download',metadata['release_tag'],'--repo',metadata['repository'],
+                        '--pattern',asset['filename'],'--dir',str(destination.parent),'--clobber'],check=True)
     if destination.stat().st_size!=asset['bytes'] or sha(destination)!=asset['sha256']:
         raise ValueError(f'Download checksum mismatch: {destination}')
     return destination
@@ -177,7 +190,7 @@ def main():
     p=sub.add_parser('generate',help='Generate a new joint video and its frame-derived soundtrack.')
     p.add_argument('--demo',choices=['tiger','train','dog','wave'],default='tiger')
     p.add_argument('--config',type=Path,help='Use a custom JSON config instead of a bundled demo.')
-    p.add_argument('--out',default='outputs/tiger-new',help='New output directory inside this repository.')
+    p.add_argument('--out',help='New output directory; default outputs/DEMO-new.')
     p.add_argument('--visual-prompt');p.add_argument('--audio-prompt')
     p.add_argument('--seed',type=int);p.add_argument('--audio-seed',type=int)
     p.add_argument('--drop-first',type=int,default=1,help='HQ export trims one flawed opening frame by default.')
