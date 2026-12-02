@@ -70,7 +70,7 @@ CUDA_VISIBLE_DEVICES=0 .venv/bin/python vts.py generate \
 
 The finished clip will be at `outputs/my-tiger/result/video.mp4`. That directory also contains the canonical 16-bit grayscale PNGs, their timeline, decoded audio, and a lossless MKV. `outputs/my-tiger/native/` keeps the generation config, latent, sampling trace, and native output for debugging.
 
-The weight download is approximately **38.5 GB**. Allow extra space for the Python environment and generated outputs. We ran the full demos on one **RTX A6000 with 48 GB VRAM**. The original runs took roughly **17–19 minutes each** and reported about **27.7 GiB peak PyTorch allocation**; total GPU usage can be higher. Smaller GPUs and other platforms have not been validated for full generation.
+The weight download is approximately **38.5 GB**. Allow extra space for the Python environment and generated outputs. We ran the full demos on one **RTX A6000 with 48 GB VRAM**. The original runs took roughly **17–19 minutes each** and reported about **27.0 GiB peak PyTorch allocation**; total GPU usage can be higher. Smaller GPUs and other platforms have not been validated for full generation.
 
 `setup.sh` creates a local `.venv`; it does not alter your system Python. If Python 3.11 has a different executable name, use:
 

@@ -65,8 +65,6 @@ Both public release requests returned **HTTP 200**. The train MKV and timeline t
 
 This check covers the new public download path. Frame and waveform reconstruction were validated by the CPU checks above.
 
-## Scope
-
 ## Full GPU reproduction
 
 The packaged generation command was also run with the unchanged tiger config: 125 native frames, 50 sampling steps, video seed 42 and audio seed 8202, on one RTX A6000. All 50 steps completed. Nine steps applied nonzero feedback to both native states: 27, 30, 33, 36, 39, 42, 45, 48 and 49. HQ export then retained 124 frames and independently decoded their audio.
@@ -83,6 +81,14 @@ This run used the existing pinned GPU environment with the clean repository's co
 | Final viewing MP4 | File matches bit for bit |
 
 The output contains 124 frames at 896 × 512 and 25 fps, with 79,360 finite audio samples at 16 kHz. Its duration is 4.96 seconds. These equality results describe the tested hardware and pinned environment, not a guarantee across all GPU architectures.
+
+## Fresh GPU installation
+
+After the CPU checks, the release environment was switched using the actual `setup.sh --gpu` command. It downloaded and installed PyTorch 2.4.1+cu121, torchvision 0.19.1+cu121, their CUDA dependencies, and the pinned FlashAttention 2.7.4.post1 wheel. `pip check` and every GPU environment check passed. These libraries were installed in the new release environment rather than inherited from the original project environment.
+
+A short end-to-end installation check then ran on a second RTX A6000 using the verified model files: five native frames, three sampling steps, and feedback active at steps 1 and 2. Generation and HQ export both completed. The four retained HQ frames produced 2,560 audio samples, lasting 0.16 seconds. This small run checks installation and integration; it is not one of the demonstration clips. The full-quality, 50-step reproduction is reported separately above.
+
+All eight uploaded lossless release assets also matched GitHub's recorded SHA-256 digests and expected sizes.
 
 ## Environment scope
 
