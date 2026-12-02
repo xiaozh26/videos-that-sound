@@ -1,0 +1,25 @@
+# Tested with Python 3.11 and torch 2.4.1. Setup installs torch separately.
+accelerate==1.10.1
+diffusers==0.35.2
+transformers==4.51.3
+huggingface-hub==0.34.4
+tokenizers==0.21.4
+einops==0.8.1
+easydict==1.13
+numpy==1.26.4
+scipy==1.14.1
+Pillow==10.4.0
+opencv-python-headless==4.10.0.84
+soundfile==0.12.1
+librosa==0.10.2.post1
+safetensors==0.4.5
+sentencepiece==0.2.0
+protobuf==4.25.5
+ftfy==6.3.1
+imageio==2.37.0
+imageio-ffmpeg==0.6.0
+matplotlib==3.9.2
+pytest==8.3.3
+packaging==24.2
+psutil==7.2.2
+tqdm==4.67.1

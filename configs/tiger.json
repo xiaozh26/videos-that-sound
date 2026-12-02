@@ -1,0 +1,38 @@
+{
+  "height": 512,
+  "width": 896,
+  "frames": 125,
+  "seed": 42,
+  "audio_noise_seed": 8202,
+  "audio_noise_dtype": "float16",
+  "audio_width": 1024,
+  "audio_owned_start": 0,
+  "steps": 50,
+  "prompt": {
+    "name": "tiger_native_gray_global_time_five_seconds",
+    "image": "A realistic fixed-camera wildlife documentary medium close-up of one Bengal tiger in a shaded forest. Soft natural side light illuminates its orange striped face and white chest. Dark leafy forest in the upper background, light sandy ground below. Keep its whole head, both ears, chin, neck and upper chest centered with generous space around them throughout the shot. The tiger starts with its mouth closed. It lifts its head and shoulders noticeably, pulls back its lips and opens its lower jaw wide into one sustained powerful roar, exposing the canine teeth and tongue. Its throat and chest move with the effort. After the roar its neck relaxes and it lowers its head and closes its mouth before the clip ends. Smooth articulated head, jaw and shoulder movement, consistent face and fur stripes, realistic anatomy. The camera stays completely still, one continuous shot.",
+    "audio": "tiger growling"
+  },
+  "image_negative": "cropped head, cropped ears, cropped chin, head outside the frame, static image, slideshow, frozen animal, horizontal sliding, camera pan, camera zoom, cuts, duplicate tiger, second head, extra limbs, deformed jaw, cartoon, painting, oversaturated colors, flickering, blur, text, subtitles, watermark",
+  "audio_negative": "",
+  "image_guidance": 5.0,
+  "audio_guidance": 10.0,
+  "consensus_audio_weight": 0.98,
+  "coupling_start": 0.5,
+  "coupling_end": 1.0,
+  "coupling_every": 3,
+  "video_feedback_gain": 1.0,
+  "video_feedback_max_rms": 0.5,
+  "audio_feedback_gain": 0.25,
+  "audio_feedback_max_rms": 0.5,
+  "vocoder_device": "cpu",
+  "shift": 5.0,
+  "fps": 25,
+  "coupling_enabled": true,
+  "pixel_proposal": {
+    "steps": 12,
+    "max_rms": 0.25,
+    "attempts": 6,
+    "regularization": 0.002
+  }
+}

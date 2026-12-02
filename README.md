@@ -1,0 +1,230 @@
+# Videos That Sound
+
+Our CS180 project explores a simple idea: can a moving video also carry its own sound in the brightness of its frames?
+
+We started from [Images That Sound](https://ificl.github.io/images-that-sound/), where an image also works as a spectrogram. We wanted to bring that idea to video while keeping recognizable subjects, real motion, and a continuous soundtrack. This repo contains the current grayscale version, the code needed to run it, and four short demos.
+
+The model combines pretrained **Wan2.2-TI2V-5B** for video, **Auffusion** for sound guidance, and the original **HiFi-GAN** vocoder for decoding. We keep their weights frozen and change how they interact during generation. There is no separately trained project checkpoint to download: the working model is this inference pipeline, its configs, and the pinned pretrained weights in `models.lock.json`.
+
+## Watch the results
+
+Each demo is 4.96 seconds at 25 fps. Click a preview to open its MP4.
+
+| Tiger | Train |
+| --- | --- |
+| [![Tiger roaring](demos/tiger-poster.jpg)](demos/tiger.mp4) | [![Steam train approaching](demos/train-poster.jpg)](demos/train.mp4) |
+| A tiger changes its head and jaw pose while growling. | A steam locomotive approaches the camera. |
+
+| Dog | Wave |
+| --- | --- |
+| [![Dog running](demos/dog-poster.jpg)](demos/dog.mp4) | [![Ocean wave breaking](demos/wave-poster.jpg)](demos/wave.mp4) |
+| A dog runs toward the camera with barking sounds. | A wave builds and breaks. Its audio is the weakest of these examples and still sounds fairly noise-like. |
+
+[Watch the decoding walkthrough](demos/decode-explainer.mp4). It is a 52-second English explanation with no voiceover. It shows real pixel averaging, frame concatenation, filtering, why we select every 112th column, and the complete spectrogram playing with a moving cursor.
+
+The MP4s are convenient viewing copies. For exact reconstruction, use the lossless files attached to [release v0.1.0](https://github.com/xiaozh26/videos-that-sound/releases/tag/v0.1.0). The decoder command below downloads those files for you.
+
+## Start here if you are on the team
+
+This repository is private. Your GitHub account needs access to it and its release assets. The examples use GitHub CLI so the same login works for cloning and downloading the lossless demos.
+
+You need **Linux, Python 3.11, Git, FFmpeg, and GitHub CLI**. The tested GPU setup is Linux x86_64 with an NVIDIA GPU. Reconstructing a saved demo's sound works on CPU.
+
+```bash
+gh auth login
+gh repo clone xiaozh26/videos-that-sound
+cd videos-that-sound
+```
+
+### Option A: try the decoder without a GPU
+
+```bash
+bash scripts/setup.sh --cpu
+.venv/bin/python vts.py decode-demo train
+```
+
+This downloads the pinned vocoder (about 55 MB) and the lossless train archive (about 85 MB), checks their hashes, extracts only the video frames, and reconstructs the sound from those pixels. The archived audio is read afterward only to check the result.
+
+Open these files when it finishes:
+
+```text
+outputs/train-decoded/redecoded.mp4
+outputs/train-decoded/decoded/audio.wav
+outputs/train-decoded/decoded/spectrogram.png
+outputs/train-decoded/verification.json
+```
+
+Replace `train` with `tiger`, `dog`, or `wave` to try the other demos. If an output directory already exists, pass a new name with `--out outputs/train-decoded-again`.
+
+### Option B: generate a new video
+
+```bash
+bash scripts/setup.sh --gpu
+.venv/bin/python vts.py download-models
+CUDA_VISIBLE_DEVICES=0 .venv/bin/python vts.py generate \
+  --demo tiger --out outputs/my-tiger
+```
+
+The finished clip will be at `outputs/my-tiger/result/video.mp4`. That directory also contains the canonical 16-bit grayscale PNGs, their timeline, decoded audio, and a lossless MKV. `outputs/my-tiger/native/` keeps the generation config, latent, sampling trace, and native output for debugging.
+
+The weight download is approximately **38.5 GB**. Allow extra space for the Python environment and generated outputs. We ran the full demos on one **RTX A6000 with 48 GB VRAM**. The original runs took roughly **17–19 minutes each** and reported about **27.7 GiB peak PyTorch allocation**; total GPU usage can be higher. Smaller GPUs and other platforms have not been validated for full generation.
+
+`setup.sh` creates a local `.venv`; it does not alter your system Python. If Python 3.11 has a different executable name, use:
+
+```bash
+VTS_PYTHON=/path/to/python3.11 bash scripts/setup.sh --cpu
+```
+
+The GPU setup pins PyTorch 2.4.1 with CUDA 12.1 and the FlashAttention build used for these demos. Model files are downloaded at fixed revisions and checked against SHA-256 hashes. The official Wan source is also checked out at a fixed commit.
+
+### Change the prompts
+
+There are ready-to-run configs for `tiger`, `train`, `dog`, and `wave`. The visual and audio prompts are separate because they describe different parts of the same event.
+
+```bash
+CUDA_VISIBLE_DEVICES=0 .venv/bin/python vts.py generate \
+  --demo tiger \
+  --visual-prompt "A close-up wildlife shot of one tiger lifting its head and opening its mouth to roar, fixed camera." \
+  --audio-prompt "A tiger growling and roaring." \
+  --out outputs/tiger-new-prompt
+```
+
+You can also copy a JSON file from `configs/` and pass `--config configs/my-demo.json`. The full prompts used for the included clips are in those four configs and `demos/manifest.json`.
+
+```bash
+# Check a config without loading model weights.
+.venv/bin/python vts.py generate --demo dog --validate-only
+
+# Decode an HQ frame sequence again, without rerunning diffusion.
+.venv/bin/python vts.py decode \
+  --sequence outputs/my-tiger/result \
+  --out outputs/my-tiger-audio-check
+
+# Check the environment and run the small CPU tests.
+.venv/bin/python vts.py doctor --cpu
+.venv/bin/python -m pytest tests -q
+```
+
+## How generation works
+
+Diffusion starts from noise and gradually turns it into something that matches a text prompt. At each step, the model predicts how to improve the current noisy state. Wan does this for a whole video, so neighboring frames are considered together. Its temporal attention and video VAE provide the motion; we do not animate a still image by sliding it across the screen or interpolate extra frames afterward.
+
+Our main change is to let the video and audio models communicate during that process.
+
+1. **Start both branches from noise.** Wan gets a video prompt and a seeded video latent. Auffusion gets an audio prompt and its own seeded latent. A latent is just a compressed representation that a model works with internally.
+2. **Ask each branch for its current clean prediction.** Wan predicts a video. Auffusion predicts a spectrogram. We align their noise levels so the feedback comes from roughly comparable stages of generation.
+3. **Read a spectrogram from the predicted video.** We apply the grayscale, averaging, concatenation, and time filtering described below. This makes the video prediction and audio prediction comparable as two spectrograms.
+4. **Build a shared target for this step.** The demo configs use `0.98 × audio prediction + 0.02 × video readout`. This is a target calculated from the current predictions; it is not a prerecorded sound or a fixed external spectrum.
+5. **Feed small corrections back into both branches.** We make bounded changes to the temporary clean predictions, encode the before/after difference with each model's own VAE, and use that difference to adjust its latent update. Both branches then continue denoising.
+
+The default runs use 50 steps. Feedback starts halfway through the process and is applied every three steps, including the final eligible step. Letting the video form its basic composition first helped preserve a visible subject and motion. The correction strength is limited so a single update does not completely replace the model's prediction.
+
+Wan uses a flow-matching update, while Auffusion uses a diffusion update. They also have different latent formats: 48 channels for Wan and 4 for Auffusion. We therefore keep **two native latent states** and exchange information through their decoded predictions. We do not average those incompatible latents together.
+
+After the last step, we decode the final Wan latent. Export applies ordinary grayscale conversion and 16-bit rounding. There is no final spectrogram pasted over a completed video. The internal Auffusion state provides guidance during sampling, but it never supplies the soundtrack that gets played. That soundtrack is reconstructed from the saved grayscale frames.
+
+## How the frames become sound
+
+A spectrogram describes sound energy over time and frequency. Here, image rows are treated as frequency positions, and columns supply time samples. The following fixed readout is part of our model design.
+
+### 1. Average each 2 × 2 block
+
+The HQ video has 512 × 896 pixels per frame. The sound readout uses 256 frequency rows, so we average every 2 × 2 block into one brightness value. Each frame becomes a 256 × 448 array.
+
+For example, four normalized brightness values of roughly `0.48, 0.39, 0.95, 0.89` average to about `0.68`. We keep the actual unrounded values during decoding.
+
+This preserves local mean brightness while reducing the image resolution. It also reduces fine pixel variation. This spatial averaging is separate from the horizontal filtering in step 3.
+
+### 2. Join the frames in order
+
+We concatenate the arrays left to right: frame 0, then frame 1, and so on. The 124-frame demo produces one array with:
+
+```text
+256 rows × (124 frames × 448 columns/frame)
+= 256 × 55,552
+```
+
+Every retained frame contributes to the full sequence.
+
+### 3. Filter, then resample the horizontal axis
+
+Those 55,552 columns describe only 4.96 seconds. The original audio decoder expects one spectrogram column every 0.01 seconds, or 100 columns per second.
+
+This is where **112** comes from:
+
+```text
+Video readout: 25 frames/s × 448 columns/frame = 11,200 columns/s
+Audio decoder: 16,000 samples/s ÷ 160 samples/column = 100 columns/s
+
+Resampling factor: 11,200 ÷ 100 = 112
+```
+
+We first apply a fixed horizontal low-pass filter, then keep one filtered column every 112 columns. Filtering reduces rapid column-to-column changes before we take fewer samples. The result has:
+
+```text
+55,552 ÷ 112 = 496 time columns
+496 × 0.01 seconds = 4.96 seconds
+```
+
+The actual filter is a symmetric 2,241-tap Kaiser FIR. It uses weighted neighboring columns, including negative weights, rather than a simple average of 112 pixels. It runs across the entire joined sequence, including frame boundaries. Reflection padding is used only at the two ends of that sequence.
+
+The ratio depends on the frame width, frame rate, and audio decoder timing. It is not a magic constant that applies to every video size.
+
+### 4. Convert brightness to log-mel values
+
+We map normalized grayscale brightness into the log-mel range expected by the original vocoder:
+
+```text
+log_mel = ln(1e-5) + brightness × (ln(200) − ln(1e-5))
+```
+
+The displayed spectrogram has high frequencies at the top. We reverse the row order when passing it to the model, which expects the opposite order. This is a fixed mapping, with no learned hidden decoder specific to an individual clip.
+
+### 5. Decode the whole spectrogram once
+
+HiFi-GAN converts the complete 256 × 496 spectrogram into **79,360 audio samples at 16 kHz**, which is exactly 4.96 seconds.
+
+We do this once for the whole track. We do not generate an independent WAV for each video frame and try to crossfade them. The filter and vocoder can use context across frame boundaries, so there are no separate audio chunks to join. A fixed, recorded gain policy adjusts playback volume when necessary.
+
+Each frame nominally advances the sound by 40 ms, but neighboring frames share filter and vocoder context. For that reason, decoding one frame in isolation is not guaranteed to reproduce the exact corresponding snippet from the whole soundtrack.
+
+## Why the images can still look clear
+
+The sound readout discards fine horizontal detail. Different detailed images can therefore have similar filtered spectrograms. That gives the video model room to preserve a tiger's face, train wheels, or moving water while the lower-resolution readout carries audio information.
+
+This is also an important difference from the original Images That Sound method. The paper combines compatible image/audio denoising predictions in a shared latent space and treats the resulting image as a spectrogram. Our current video version uses two model-specific latent states and a fixed spatial/time readout from the frames. It is an adaptation of the idea, not an exact reproduction of the paper's representation.
+
+## What is reproducible, and what still needs work
+
+- **Decoding:** the lossless release archives preserve the exact grayscale pixels. `decode-demo` checks those pixels, reconstructs the waveform independently, and then compares it with the archived reference. It reports exact equality and numerical error separately. CPU kernels can differ slightly across hardware.
+- **Generation:** the model revisions, prompts, seeds, scheduler, and sampling parameters are pinned. The four original configs generate 125 frames in 5 seconds. The viewing demos drop the first frame because of an opening artifact, then decode the remaining 124 frames again. Their sound is not a cropped copy of the earlier WAV.
+- **Random seeds:** they make experiments repeatable within the tested setup, but different GPU kernels or library versions can still change generated pixels. We do not promise identical regenerated files on every machine.
+- **Sound quality:** tiger, train, and dog are more recognizable than the wave example. Exact reconstruction proves where the sound came from; it does not guarantee convincing audio or perfect synchronization with every visible motion.
+- **Representation:** the readout is deliberately lossy. It uses all the saved frame pixels, but it removes detail before audio decoding. Re-analyzing the generated waveform is not guaranteed to reproduce the original magnitude matrix exactly.
+
+The HQ export quantizes grayscale pixels before its area average, and trims one frame. Its final readout is freshly computed from those saved pixels; it is not claimed to be bit-identical to the unquantized, full-length prediction used inside diffusion.
+
+See [validation notes](docs/VALIDATION.md) for the checks performed on this packaged version.
+
+## Where things live
+
+| Path | Purpose |
+| --- | --- |
+| `vts.py` | Main commands for generation, decoding, and environment checks |
+| `configs/` | Four demonstration prompts and exact generation parameters |
+| `videosthatsound/gray_time_wan_native.py` | Current coupled sampling loop |
+| `videosthatsound/joint_helpers.py` | Native-model interfaces and feedback helpers |
+| `videosthatsound/gray_time_native_view.py` | Differentiable video readout and bounded proposals |
+| `videosthatsound/gray_time_adapter.py` | Global time filtering and resampling |
+| `videosthatsound/gray_time_hq.py` | HQ grayscale export and pixel-only audio decoder |
+| `models.lock.json` | Pretrained revisions, file sizes, and checksums |
+| `demos/` | Four viewing clips, posters, prompts, and the decoding walkthrough |
+| `tests/` | Small CPU checks for the readout, coupling, and lossless packaging |
+
+Model weights, caches, generated runs, and the downloaded Wan source are ignored by Git. The repo includes only the current pipeline and the selected demonstrations.
+
+## Credits
+
+This project builds on [Images That Sound](https://ificl.github.io/images-that-sound/), [Wan2.2](https://github.com/Wan-Video/Wan2.2), [Auffusion](https://github.com/happylittlecat2333/Auffusion), and HiFi-GAN. Their pretrained models make this inference-time experiment possible.
+
+The components have different licenses. In particular, the Auffusion checkpoint used here declares **CC-BY-NC-SA-4.0**, Wan2.2 uses **Apache 2.0**, and the retained Images That Sound vocoder implementation carries its **MIT** notice. See [third-party notices](docs/THIRD_PARTY_NOTICES.md) for the exact sources and revisions. Downloaded weights keep their original licenses.

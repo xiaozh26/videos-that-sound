@@ -1,0 +1,248 @@
+{
+  "schema": "videos_that_sound_canonical_assets_v1",
+  "repository": "xiaozh26/videos-that-sound",
+  "release_tag": "v0.1.0",
+  "description": "Optional lossless frame archives and fixed decoder metadata. Extract only the video stream to reconstruct sound from pixels.",
+  "demos": {
+    "tiger": {
+      "video": {
+        "filename": "tiger-exact.mkv",
+        "bytes": 79335772,
+        "sha256": "e624ca100764f57a76a7db9df1e022dd9c1b9f7eaad1fc59e7ec35a5fb034c32",
+        "url": "https://github.com/xiaozh26/videos-that-sound/releases/download/v0.1.0/tiger-exact.mkv"
+      },
+      "timeline": {
+        "filename": "tiger-timeline.json",
+        "bytes": 2746,
+        "sha256": "5caf914f24a827ed143bfcde9fe009e2eaa1b772e291e92da9f853729b13c056",
+        "url": "https://github.com/xiaozh26/videos-that-sound/releases/download/v0.1.0/tiger-timeline.json"
+      },
+      "expected": {
+        "frames": 124,
+        "height": 512,
+        "width": 896,
+        "fps": 25.0,
+        "duration_seconds": 4.96,
+        "pixel_format": "rgb48le",
+        "rgb48le_sha256": "d6ff47636a91d483f57dbd4380e6c2f604e8b654ffa6c77d5d8e4c193ede9843",
+        "audio_sample_rate": 16000,
+        "audio_samples": 79360,
+        "raw_audio_f32le_sha256": "df8615b261a7ebc8418bd8573395f8c8df085b69487aceba0b48d84e34246e25",
+        "playback_audio_f32le_sha256": "df8615b261a7ebc8418bd8573395f8c8df085b69487aceba0b48d84e34246e25",
+        "waveform_hash_format": "Contiguous mono IEEE754 float32 little-endian samples, excluding file headers."
+      },
+      "decode_inputs": [
+        "Extracted 16-bit grayscale RGB PNG frames",
+        "Fixed timeline.json",
+        "Original pretrained HiFiGAN weights"
+      ],
+      "archive_audio_stream": "Reference only; ignore it when reconstructing audio from the video frames.",
+      "playback_gain": {
+        "peak_limit_recorded": 0.95,
+        "peak_attenuation_gain": 1.0,
+        "peak_attenuation_gain_db": 0.0,
+        "input_peak": 0.7954517602920532,
+        "input_rms": 0.16192755108343426,
+        "level_calibration": {
+          "method": "deterministic_global_gain_boost_only",
+          "target_rms": 0.08,
+          "max_gain": 100.0,
+          "peak_limit": 0.95,
+          "gain": 1.0,
+          "gain_db": 0.0,
+          "input_rms": 0.1619275510834343,
+          "output_rms": 0.1619275510834343,
+          "input_peak": 0.7954517602920532,
+          "output_peak": 0.7954517602920532,
+          "limiting_condition": "already_at_or_above_target",
+          "source": "only the waveform decoded from the saved frame pixels",
+          "interpretation": "Playback level only; does not improve or approve sound identity."
+        },
+        "combined_gain": 1.0,
+        "output_peak": 0.7954517602920532,
+        "output_rms": 0.16192755108343426,
+        "interpretation": "Explicit constant waveform gain only; does not repair sound identity or make vocoder reanalysis exact."
+      }
+    },
+    "train": {
+      "video": {
+        "filename": "train-exact.mkv",
+        "bytes": 85405880,
+        "sha256": "96ecde61802f057c41d9994c92e8884785d158df7508b74c0341c375d1828886",
+        "url": "https://github.com/xiaozh26/videos-that-sound/releases/download/v0.1.0/train-exact.mkv"
+      },
+      "timeline": {
+        "filename": "train-timeline.json",
+        "bytes": 2746,
+        "sha256": "5caf914f24a827ed143bfcde9fe009e2eaa1b772e291e92da9f853729b13c056",
+        "url": "https://github.com/xiaozh26/videos-that-sound/releases/download/v0.1.0/train-timeline.json"
+      },
+      "expected": {
+        "frames": 124,
+        "height": 512,
+        "width": 896,
+        "fps": 25.0,
+        "duration_seconds": 4.96,
+        "pixel_format": "rgb48le",
+        "rgb48le_sha256": "194abef7b79777275631af38ec95281ab60e11309e39d5ff447d1d91d1e04472",
+        "audio_sample_rate": 16000,
+        "audio_samples": 79360,
+        "raw_audio_f32le_sha256": "004d5f0a1f7a6ec2e217cd6d0cfdf17627a5815e1e38d5c5fcc7c99aa0c4547a",
+        "playback_audio_f32le_sha256": "cdceee31d4113880694adf7e6edd593b338ff5ce8355a42e28ae132d34d4144a",
+        "waveform_hash_format": "Contiguous mono IEEE754 float32 little-endian samples, excluding file headers."
+      },
+      "decode_inputs": [
+        "Extracted 16-bit grayscale RGB PNG frames",
+        "Fixed timeline.json",
+        "Original pretrained HiFiGAN weights"
+      ],
+      "archive_audio_stream": "Reference only; ignore it when reconstructing audio from the video frames.",
+      "playback_gain": {
+        "peak_limit_recorded": 0.95,
+        "peak_attenuation_gain": 0.9889425066037649,
+        "peak_attenuation_gain_db": -0.09657911831971706,
+        "input_peak": 0.9606220722198486,
+        "input_rms": 0.13513025596835357,
+        "level_calibration": {
+          "method": "deterministic_global_gain_boost_only",
+          "target_rms": 0.08,
+          "max_gain": 100.0,
+          "peak_limit": 0.95,
+          "gain": 1.0,
+          "gain_db": 0.0,
+          "input_rms": 0.13363605407201362,
+          "output_rms": 0.13363605407201362,
+          "input_peak": 0.949999988079071,
+          "output_peak": 0.949999988079071,
+          "limiting_condition": "already_at_or_above_target",
+          "source": "only the waveform decoded from the saved frame pixels",
+          "interpretation": "Playback level only; does not improve or approve sound identity."
+        },
+        "combined_gain": 0.9889425066037649,
+        "output_peak": 0.949999988079071,
+        "output_rms": 0.13363605407201362,
+        "interpretation": "Explicit constant waveform gain only; does not repair sound identity or make vocoder reanalysis exact."
+      }
+    },
+    "dog": {
+      "video": {
+        "filename": "dog-exact.mkv",
+        "bytes": 84749416,
+        "sha256": "ba85b77fafb25769f5d87d6705802be5c82127970c3b80e1ba9e4c0011f3f15e",
+        "url": "https://github.com/xiaozh26/videos-that-sound/releases/download/v0.1.0/dog-exact.mkv"
+      },
+      "timeline": {
+        "filename": "dog-timeline.json",
+        "bytes": 2746,
+        "sha256": "5caf914f24a827ed143bfcde9fe009e2eaa1b772e291e92da9f853729b13c056",
+        "url": "https://github.com/xiaozh26/videos-that-sound/releases/download/v0.1.0/dog-timeline.json"
+      },
+      "expected": {
+        "frames": 124,
+        "height": 512,
+        "width": 896,
+        "fps": 25.0,
+        "duration_seconds": 4.96,
+        "pixel_format": "rgb48le",
+        "rgb48le_sha256": "27dd61c1331b794f9b0774312ec988125824af91dca030bbd8a46e6c8c9d8a9b",
+        "audio_sample_rate": 16000,
+        "audio_samples": 79360,
+        "raw_audio_f32le_sha256": "203f9f69841e6237d304167569a09676769479748131f274cef890e893fb4e3b",
+        "playback_audio_f32le_sha256": "e210665bc4dfdb3117934ce79a274b3fbb4103dd90ce5f6d6917443c274783c8",
+        "waveform_hash_format": "Contiguous mono IEEE754 float32 little-endian samples, excluding file headers."
+      },
+      "decode_inputs": [
+        "Extracted 16-bit grayscale RGB PNG frames",
+        "Fixed timeline.json",
+        "Original pretrained HiFiGAN weights"
+      ],
+      "archive_audio_stream": "Reference only; ignore it when reconstructing audio from the video frames.",
+      "playback_gain": {
+        "peak_limit_recorded": 0.95,
+        "peak_attenuation_gain": 1.0,
+        "peak_attenuation_gain_db": 0.0,
+        "input_peak": 0.8912332653999329,
+        "input_rms": 0.07351742596688812,
+        "level_calibration": {
+          "method": "deterministic_global_gain_boost_only",
+          "target_rms": 0.08,
+          "max_gain": 100.0,
+          "peak_limit": 0.95,
+          "gain": 1.0659386682269945,
+          "gain_db": 0.5546443411495885,
+          "input_rms": 0.07351742596688812,
+          "output_rms": 0.07836506715076448,
+          "input_peak": 0.8912332653999329,
+          "output_peak": 0.949999988079071,
+          "limiting_condition": "peak_limit",
+          "source": "only the waveform decoded from the saved frame pixels",
+          "interpretation": "Playback level only; does not improve or approve sound identity."
+        },
+        "combined_gain": 1.0659386682269945,
+        "output_peak": 0.949999988079071,
+        "output_rms": 0.07836506715076448,
+        "interpretation": "Explicit constant waveform gain only; does not repair sound identity or make vocoder reanalysis exact."
+      }
+    },
+    "wave": {
+      "video": {
+        "filename": "wave-exact.mkv",
+        "bytes": 82118798,
+        "sha256": "ebdafcbd1cdf893ab2958ed8ada3150d3e831d108d92d9b2a541e5b1edae1f37",
+        "url": "https://github.com/xiaozh26/videos-that-sound/releases/download/v0.1.0/wave-exact.mkv"
+      },
+      "timeline": {
+        "filename": "wave-timeline.json",
+        "bytes": 2746,
+        "sha256": "5caf914f24a827ed143bfcde9fe009e2eaa1b772e291e92da9f853729b13c056",
+        "url": "https://github.com/xiaozh26/videos-that-sound/releases/download/v0.1.0/wave-timeline.json"
+      },
+      "expected": {
+        "frames": 124,
+        "height": 512,
+        "width": 896,
+        "fps": 25.0,
+        "duration_seconds": 4.96,
+        "pixel_format": "rgb48le",
+        "rgb48le_sha256": "136253df4aff50aaf19787d891aa90de1857cca6fbf99b1a40539ace9aab0733",
+        "audio_sample_rate": 16000,
+        "audio_samples": 79360,
+        "raw_audio_f32le_sha256": "f764434c549a6eb5a49d903de008e43eb5fdeaed6b2a986ea3de4ce8659465de",
+        "playback_audio_f32le_sha256": "68c2e24787555605aa4cd3b8c123f4bf3b031b4e0c9d80b4f49c615d0f5dc11f",
+        "waveform_hash_format": "Contiguous mono IEEE754 float32 little-endian samples, excluding file headers."
+      },
+      "decode_inputs": [
+        "Extracted 16-bit grayscale RGB PNG frames",
+        "Fixed timeline.json",
+        "Original pretrained HiFiGAN weights"
+      ],
+      "archive_audio_stream": "Reference only; ignore it when reconstructing audio from the video frames.",
+      "playback_gain": {
+        "peak_limit_recorded": 0.95,
+        "peak_attenuation_gain": 1.0,
+        "peak_attenuation_gain_db": 0.0,
+        "input_peak": 0.8647149205207825,
+        "input_rms": 0.0743926710461462,
+        "level_calibration": {
+          "method": "deterministic_global_gain_boost_only",
+          "target_rms": 0.08,
+          "max_gain": 100.0,
+          "peak_limit": 0.95,
+          "gain": 1.0753747496225206,
+          "gain_db": 0.6311966958562416,
+          "input_rms": 0.0743926710461462,
+          "output_rms": 0.08000000001451733,
+          "input_peak": 0.8647149205207825,
+          "output_peak": 0.9298925995826721,
+          "limiting_condition": "target_rms",
+          "source": "only the waveform decoded from the saved frame pixels",
+          "interpretation": "Playback level only; does not improve or approve sound identity."
+        },
+        "combined_gain": 1.0753747496225206,
+        "output_peak": 0.9298925995826721,
+        "output_rms": 0.08000000001451735,
+        "interpretation": "Explicit constant waveform gain only; does not repair sound identity or make vocoder reanalysis exact."
+      }
+    }
+  }
+}

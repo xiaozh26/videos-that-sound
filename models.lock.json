@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "models": {
+    "wan22_ti2v5b": {
+      "repo": "Wan-AI/Wan2.2-TI2V-5B",
+      "revision": "921dbaf3f1674a56f47e83fb80a34bac8a8f203e",
+      "manifest_name": "provenance.json",
+      "files": {
+        "config.json": {
+          "sha256": "d1fea36899d00c2501b836c13ad65af56e2f9529ba622e50886d3f5c3e6c02bc",
+          "bytes": 251
+        },
+        "README.md": {
+          "sha256": "e357cb3ac077f8739755b0fb38fe8424c76534b19b4a84f6138856abb00abf69",
+          "bytes": 15935
+        },
+        "configuration.json": {
+          "sha256": "a6b66993e9da0feaba8d42d06b21ad9cfaf7d8b591f32fd639ae35b7f5d2d859",
+          "bytes": 43
+        },
+        "Wan2.2_VAE.pth": {
+          "sha256": "20eb789667fa5e60e7516bf509512f6cb61f01b0aa0695eadaea930c13892b36",
+          "bytes": 2818839170
+        },
+        "diffusion_pytorch_model-00003-of-00003.safetensors": {
+          "sha256": "6306f7894c345de9093ad588771c2abfaeb668a81f7a6d9a918bd26ba3568e49",
+          "bytes": 178558176
+        },
+        "diffusion_pytorch_model.safetensors.index.json": {
+          "sha256": "bfa2337f1163e195d24151a72298daf34a620543898109be47e414c8daa5b3fe",
+          "bytes": 72865
+        },
+        "google/umt5-xxl/special_tokens_map.json": {
+          "sha256": "7b8a9f5040adb67b5805abdfd42c1f8d0f3d0e711f10726580eb3789cd0ad61d",
+          "bytes": 6623
+        },
+        "google/umt5-xxl/spiece.model": {
+          "sha256": "e3909a67b780650b35cf529ac782ad2b6b26e6d1f849d3fbb6a872905f452458",
+          "bytes": 4548313
+        },
+        "google/umt5-xxl/tokenizer.json": {
+          "sha256": "6e197b4d3dbd71da14b4eb255f4fa91c9c1f2068b20a2de2472967ca3d22602b",
+          "bytes": 16837417
+        },
+        "google/umt5-xxl/tokenizer_config.json": {
+          "sha256": "ed9a3a8b0faa71a70a32847e0435fe036e6e112d4df4edb7bb48a921e344dc05",
+          "bytes": 61728
+        },
+        "diffusion_pytorch_model-00002-of-00003.safetensors": {
+          "sha256": "09ec5ef720d8396f6cfa51fbdcbdb2327e37722afd6e89fd38f1e7e5e782c283",
+          "bytes": 9995661736
+        },
+        "diffusion_pytorch_model-00001-of-00003.safetensors": {
+          "sha256": "720b06c4ade5e87c1246bba8ac95b664c638749cd9b102cf84d823bb44c026a1",
+          "bytes": 9825014472
+        },
+        "models_t5_umt5-xxl-enc-bf16.pth": {
+          "sha256": "7cace0da2b446bbbbc57d031ab6cf163a3d59b366da94e5afe36745b746fd81d",
+          "bytes": 11361920418
+        }
+      }
+    },
+    "auffusion": {
+      "repo": "auffusion/auffusion-full-no-adapter",
+      "revision": "a75ebf2e22d76f8b3cdafcd2a42fd4abba43f7ec",
+      "manifest_name": "manifest.json",
+      "files": {
+        "README.md": {
+          "sha256": "798926ce4342939b93745ecc2e88d525af1edfa686a5ea7d0f4932fe06d67624",
+          "bytes": 5052
+        },
+        "scheduler/scheduler_config.json": {
+          "sha256": "7dd202c5725e66c913539c29436983f654e96f079d881085fe452364221305ab",
+          "bytes": 374
+        },
+        "unet/config.json": {
+          "sha256": "08377f78b3271e919839d22db7ca3f13246e1559a5ba9138808d4a5221cee332",
+          "bytes": 1856
+        },
+        "unet/diffusion_pytorch_model.bin": {
+          "sha256": "9ec9cfd445b979491261a5dc3e8df6984e00d13bec11ba477d1f08e39db06448",
+          "bytes": 3438366373
+        },
+        "vae/config.json": {
+          "sha256": "5d0e58c56b68e02b7e7350593e148efc8a3238e67ccff38735193ce2da290586",
+          "bytes": 577
+        },
+        "vae/diffusion_pytorch_model.bin": {
+          "sha256": "c02e0c7c263a4c0630ca3a72380ff55b9e38e0ab41d64dff7bf620a58342bc75",
+          "bytes": 334712113
+        },
+        "text_encoder/config.json": {
+          "sha256": "4dc4309fb1bbb1e95f0f69fec1f063c397596e026f0673ced3be45c9e76442cb",
+          "bytes": 617
+        },
+        "text_encoder/pytorch_model.bin": {
+          "sha256": "5a536a73223d0aad893fd29e3b6095ac9b71ba6dafcb799c88f0abb4f173931f",
+          "bytes": 492306077
+        },
+        "tokenizer/merges.txt": {
+          "sha256": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a",
+          "bytes": 524619
+        },
+        "tokenizer/vocab.json": {
+          "sha256": "e089ad92ba36837a0d31433e555c8f45fe601ab5c221d4f607ded32d9f7a4349",
+          "bytes": 1059962
+        },
+        "tokenizer/special_tokens_map.json": {
+          "sha256": "c4864a9376a8401918425bed71fc14fc0e81f9b59ec45c1cf96cccb2df508eac",
+          "bytes": 472
+        },
+        "tokenizer/tokenizer_config.json": {
+          "sha256": "19d7b034cb0cc3ce9766c2231373ab8aa8991fc72e2c8f76558bfaae3de0d563",
+          "bytes": 737
+        },
+        "vocoder/config.json": {
+          "sha256": "7e845d576c6de910abd4fbb8f09716529ecbf3f85f9f003763b071d48c7486ec",
+          "bytes": 762
+        },
+        "vocoder/vocoder.pt": {
+          "sha256": "d71bb8ec87c21902175cb0f918e739789ec085663ed0f8ebd2f20adba4d5b5af",
+          "bytes": 54808625
+        }
+      }
+    }
+  },
+  "wan_source": {
+    "url": "https://github.com/Wan-Video/Wan2.2.git",
+    "revision": "1ea34ff48f87168174e12956e200b1d908b1c5ff",
+    "directory": "third_party/Wan2.2"
+  }
+}

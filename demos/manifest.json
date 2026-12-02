@@ -1,0 +1,271 @@
+{
+  "schema": "videos_that_sound_demo_manifest_v1",
+  "description": "Current approximately five-second grayscale demonstrations and an English soundtrack-decoding explainer.",
+  "presentation_media": "MP4 files are lossy viewing copies, not canonical inputs for exact audio reconstruction.",
+  "demos": {
+    "tiger": {
+      "video": {
+        "filename": "tiger.mp4",
+        "bytes": 3729848,
+        "sha256": "54e871b1330c3c247542c6b9110040b84f67164d998ac02e75bbb1333c3807ac"
+      },
+      "poster": {
+        "filename": "tiger-poster.jpg",
+        "bytes": 390921,
+        "sha256": "e86bc7b037218823f46ecb2e26626a776587f3d6d18c05f8fa9e658547b28af1"
+      },
+      "config": "configs/tiger.json",
+      "duration_seconds": 4.96,
+      "frames": 124,
+      "fps": 25,
+      "width": 896,
+      "height": 512,
+      "grayscale": true,
+      "prompt": {
+        "name": "tiger_native_gray_global_time_five_seconds",
+        "image": "A realistic fixed-camera wildlife documentary medium close-up of one Bengal tiger in a shaded forest. Soft natural side light illuminates its orange striped face and white chest. Dark leafy forest in the upper background, light sandy ground below. Keep its whole head, both ears, chin, neck and upper chest centered with generous space around them throughout the shot. The tiger starts with its mouth closed. It lifts its head and shoulders noticeably, pulls back its lips and opens its lower jaw wide into one sustained powerful roar, exposing the canine teeth and tongue. Its throat and chest move with the effort. After the roar its neck relaxes and it lowers its head and closes its mouth before the clip ends. Smooth articulated head, jaw and shoulder movement, consistent face and fur stripes, realistic anatomy. The camera stays completely still, one continuous shot.",
+        "audio": "tiger growling"
+      },
+      "video_seed": 42,
+      "audio_noise_seed": 8202,
+      "generation_steps": 50,
+      "generated_frames": 125,
+      "first_frame_removed_seconds": 0.04,
+      "frame_interpolation": false,
+      "audio": "Freshly reconstructed from the retained original grayscale PNGs. No prior soundtrack is cropped or substituted.",
+      "frozen_models": {
+        "video": {
+          "repository": "Wan-AI/Wan2.2-TI2V-5B",
+          "weight_revision": "921dbaf3f1674a56f47e83fb80a34bac8a8f203e",
+          "source_revision": "1ea34ff48f87168174e12956e200b1d908b1c5ff"
+        },
+        "audio": {
+          "repository": "auffusion/auffusion-full-no-adapter",
+          "revision": "a75ebf2e22d76f8b3cdafcd2a42fd4abba43f7ec"
+        }
+      },
+      "verification": {
+        "canonical_png_all_grayscale": true,
+        "selected_native_rgb_to_hq_gray_bitexact": true,
+        "png_only_raw_audio_bitexact": true,
+        "png_only_playback_audio_bitexact": true,
+        "png_only_pcm16_audio_bitexact": true,
+        "ffv1_pixels_bitexact": true,
+        "ffv1_float_audio_bitexact": true,
+        "timestamps_match": true,
+        "audio_packets_continuous": true,
+        "passed": true
+      },
+      "perceptual_limitations": "The source candidate was recognized as a convincing big-cat growl in human review. This does not establish precise mouth-to-sound synchronization.",
+      "canonical_assets_manifest": "canonical-assets.json",
+      "retained_source_frame_start": 1,
+      "retained_source_frame_stop_exclusive": 125
+    },
+    "train": {
+      "video": {
+        "filename": "train.mp4",
+        "bytes": 4880827,
+        "sha256": "881a0d50756a5794164b0185d87755342cb7263cb21e6d791b75bf87f92205e2"
+      },
+      "poster": {
+        "filename": "train-poster.jpg",
+        "bytes": 766149,
+        "sha256": "18e8258d4752b634d8657e6fe1ee2b81048b57dd8a5e36929e2b119a2699ef3a"
+      },
+      "config": "configs/train.json",
+      "duration_seconds": 4.96,
+      "frames": 124,
+      "fps": 25,
+      "width": 896,
+      "height": 512,
+      "grayscale": true,
+      "prompt": {
+        "name": "steam_train_approaching",
+        "image": "A realistic cinematic railway documentary shot from a completely stationary low trackside camera. One black steam locomotive is already moving toward the camera on a gentle diagonal railway curve through a dark wooded valley. At the start the locomotive is in the middle distance, with both its front and left side clearly visible. It continuously rolls closer along the rails, becoming substantially larger in the frame by the end. Its large wheels visibly rotate and the connecting rods cycle naturally. Dense white steam rises from the smokestack and trails backward while smaller jets of steam billow beside the wheels. Keep the locomotive front, smokestack, wheels and track visible throughout, with space above the smoke. Dark trees in the upper background, lighter gravel and steel rails below. Strong perspective and realistic mechanical movement, one continuous shot, fixed camera, no camera movement.",
+        "audio": "A steam train chugging and rattling on railway tracks."
+      },
+      "video_seed": 42,
+      "audio_noise_seed": 8202,
+      "generation_steps": 50,
+      "generated_frames": 125,
+      "first_frame_removed_seconds": 0.04,
+      "frame_interpolation": false,
+      "audio": "Freshly reconstructed from the retained original grayscale PNGs. No prior soundtrack is cropped or substituted.",
+      "frozen_models": {
+        "video": {
+          "repository": "Wan-AI/Wan2.2-TI2V-5B",
+          "weight_revision": "921dbaf3f1674a56f47e83fb80a34bac8a8f203e",
+          "source_revision": "1ea34ff48f87168174e12956e200b1d908b1c5ff"
+        },
+        "audio": {
+          "repository": "auffusion/auffusion-full-no-adapter",
+          "revision": "a75ebf2e22d76f8b3cdafcd2a42fd4abba43f7ec"
+        }
+      },
+      "verification": {
+        "canonical_png_all_grayscale": true,
+        "selected_native_rgb_to_hq_gray_bitexact": true,
+        "png_only_raw_audio_bitexact": true,
+        "png_only_playback_audio_bitexact": true,
+        "png_only_pcm16_audio_bitexact": true,
+        "ffv1_pixels_bitexact": true,
+        "ffv1_float_audio_bitexact": true,
+        "timestamps_match": true,
+        "audio_packets_continuous": true,
+        "passed": true
+      },
+      "perceptual_limitations": "Steam-train motion is visible; the soundtrack can also resemble a heavy engine. Semantic audio quality is less certain than exact reconstruction.",
+      "canonical_assets_manifest": "canonical-assets.json",
+      "retained_source_frame_start": 1,
+      "retained_source_frame_stop_exclusive": 125
+    },
+    "dog": {
+      "video": {
+        "filename": "dog.mp4",
+        "bytes": 5193051,
+        "sha256": "1edc0833f4846f9cbbb9f7762a9c6e0ca77fa452337469fd180142a3168dba7d"
+      },
+      "poster": {
+        "filename": "dog-poster.jpg",
+        "bytes": 748354,
+        "sha256": "253b418159679a39fa7d73122dae8c4023905e25826374a9e5657587285a70a2"
+      },
+      "config": "configs/dog.json",
+      "duration_seconds": 4.96,
+      "frames": 124,
+      "fps": 25,
+      "width": 896,
+      "height": 512,
+      "grayscale": true,
+      "prompt": {
+        "name": "dog_continuous_gallop_v3",
+        "image": "One adult golden retriever dog gallops on all four legs along a dirt path in bright natural daylight. A stationary low camera sees the dog from a three-quarter front angle in a medium full-body shot. The dog is already prominent at the start, occupying about half the picture height, and stays entirely inside the frame. Throughout the shot it runs diagonally toward the camera and across the foreground, covering several meters with energetic alternating strides. Its head and neck extend forward and its long back stays roughly horizontal. Front paws reach forward and land, hind paws push off, the belly rises and falls during each running stride, and floppy ears bounce naturally. Its mouth is open in a barking expression. Pale golden fur is clearly lit against a dark green hedge. One consistent dog, realistic quadruped anatomy and weight, visible paw contact with the ground, fixed background, one continuous natural run.",
+        "audio": "a dog barking"
+      },
+      "video_seed": 43,
+      "audio_noise_seed": 8442,
+      "generation_steps": 50,
+      "generated_frames": 125,
+      "first_frame_removed_seconds": 0.04,
+      "frame_interpolation": false,
+      "audio": "Freshly reconstructed from the retained original grayscale PNGs. No prior soundtrack is cropped or substituted.",
+      "frozen_models": {
+        "video": {
+          "repository": "Wan-AI/Wan2.2-TI2V-5B",
+          "weight_revision": "921dbaf3f1674a56f47e83fb80a34bac8a8f203e",
+          "source_revision": "1ea34ff48f87168174e12956e200b1d908b1c5ff"
+        },
+        "audio": {
+          "repository": "auffusion/auffusion-full-no-adapter",
+          "revision": "a75ebf2e22d76f8b3cdafcd2a42fd4abba43f7ec"
+        }
+      },
+      "verification": {
+        "canonical_png_all_grayscale": true,
+        "selected_native_rgb_to_hq_gray_bitexact": true,
+        "png_only_raw_audio_bitexact": true,
+        "png_only_playback_audio_bitexact": true,
+        "png_only_pcm16_audio_bitexact": true,
+        "ffv1_pixels_bitexact": true,
+        "ffv1_float_audio_bitexact": true,
+        "timestamps_match": true,
+        "audio_packets_continuous": true,
+        "passed": true
+      },
+      "perceptual_limitations": "The current candidate has sustained quadrupedal running and barking-like sound. Individual barks are not guaranteed to align exactly with the mouth.",
+      "canonical_assets_manifest": "canonical-assets.json",
+      "retained_source_frame_start": 1,
+      "retained_source_frame_stop_exclusive": 125
+    },
+    "wave": {
+      "video": {
+        "filename": "wave.mp4",
+        "bytes": 4152634,
+        "sha256": "7a5f2cbb6705b1c61c1cd7a0e0ca06d1e5909ca739fb5786b14c55f2277a176d"
+      },
+      "poster": {
+        "filename": "wave-poster.jpg",
+        "bytes": 728244,
+        "sha256": "c74b2493a031dead97f3c0f718579e873d94c7a8d2af8a4ffe781f55e7699d11"
+      },
+      "config": "configs/wave.json",
+      "duration_seconds": 4.96,
+      "frames": 124,
+      "fps": 25,
+      "width": 896,
+      "height": 512,
+      "grayscale": true,
+      "prompt": {
+        "name": "ocean_wave_crashing_rocks",
+        "image": "A realistic cinematic coastal documentary shot from a completely stationary low camera on shore, looking slightly diagonally across dark jagged rocks and the ocean. A single large ocean wave is already rising behind the rocks at the start. The broad wave crest advances toward the rocks and curls over with clearly visible rolling water. It crashes against the central rocks, throwing a dramatic fan of white spray high into the air. The spray falls naturally under gravity, and thick white foam surges around the dark rocks toward the foreground before beginning to recede. Preserve the shape and position of the rocks and the level horizon. Detailed translucent water, large coherent fluid motion, strong contrast between dark rocks and white foam, realistic natural daylight, one continuous shot, fixed camera.",
+        "audio": "Waves crashing onto shore, followed by water rushing back."
+      },
+      "video_seed": 42,
+      "audio_noise_seed": 8442,
+      "generation_steps": 50,
+      "generated_frames": 125,
+      "first_frame_removed_seconds": 0.04,
+      "frame_interpolation": false,
+      "audio": "Freshly reconstructed from the retained original grayscale PNGs. No prior soundtrack is cropped or substituted.",
+      "frozen_models": {
+        "video": {
+          "repository": "Wan-AI/Wan2.2-TI2V-5B",
+          "weight_revision": "921dbaf3f1674a56f47e83fb80a34bac8a8f203e",
+          "source_revision": "1ea34ff48f87168174e12956e200b1d908b1c5ff"
+        },
+        "audio": {
+          "repository": "auffusion/auffusion-full-no-adapter",
+          "revision": "a75ebf2e22d76f8b3cdafcd2a42fd4abba43f7ec"
+        }
+      },
+      "verification": {
+        "canonical_png_all_grayscale": true,
+        "selected_native_rgb_to_hq_gray_bitexact": true,
+        "png_only_raw_audio_bitexact": true,
+        "png_only_playback_audio_bitexact": true,
+        "png_only_pcm16_audio_bitexact": true,
+        "ffv1_pixels_bitexact": true,
+        "ffv1_float_audio_bitexact": true,
+        "timestamps_match": true,
+        "audio_packets_continuous": true,
+        "passed": true
+      },
+      "perceptual_limitations": "The wave has large visible fluid motion, but its audio remains the weakest example and can resemble broadband noise rather than a distinct wave crash.",
+      "canonical_assets_manifest": "canonical-assets.json",
+      "retained_source_frame_start": 1,
+      "retained_source_frame_stop_exclusive": 125
+    }
+  },
+  "model_weights_trained": false,
+  "explainer": {
+    "video": {
+      "filename": "decode-explainer.mp4",
+      "bytes": 7734838,
+      "sha256": "8d26ba76be02e94b3609973f91b99063c0b931a279eb03ede709529b465c255d"
+    },
+    "duration_seconds": 52,
+    "fps": 25,
+    "width": 1920,
+    "height": 1080,
+    "language": "English",
+    "voiceover": false,
+    "music": false,
+    "description": "Shows 2x2 pixel averaging, frame concatenation, actual horizontal filtering, the 112-column rate calculation, column selection, and complete-spectrogram playback.",
+    "why112_seconds": [
+      28,
+      34
+    ],
+    "audio_intervals_seconds": [
+      [
+        0,
+        4.96
+      ],
+      [
+        47.04,
+        52
+      ]
+    ],
+    "audio_source": "The train example, reconstructed from its actual canonical grayscale pixels.",
+    "not_a_52_second_generated_clip": true
+  }
+}

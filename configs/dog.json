@@ -1,0 +1,38 @@
+{
+  "height": 512,
+  "width": 896,
+  "frames": 125,
+  "seed": 43,
+  "audio_noise_seed": 8442,
+  "audio_noise_dtype": "float16",
+  "audio_width": 1024,
+  "audio_owned_start": 0,
+  "steps": 50,
+  "prompt": {
+    "name": "dog_continuous_gallop_v3",
+    "image": "One adult golden retriever dog gallops on all four legs along a dirt path in bright natural daylight. A stationary low camera sees the dog from a three-quarter front angle in a medium full-body shot. The dog is already prominent at the start, occupying about half the picture height, and stays entirely inside the frame. Throughout the shot it runs diagonally toward the camera and across the foreground, covering several meters with energetic alternating strides. Its head and neck extend forward and its long back stays roughly horizontal. Front paws reach forward and land, hind paws push off, the belly rises and falls during each running stride, and floppy ears bounce naturally. Its mouth is open in a barking expression. Pale golden fur is clearly lit against a dark green hedge. One consistent dog, realistic quadruped anatomy and weight, visible paw contact with the ground, fixed background, one continuous natural run.",
+    "audio": "a dog barking"
+  },
+  "image_negative": "person, human, bipedal stance, rearing onto two legs, jumping in place, standing still, sliding without leg motion, floating, fused legs, extra legs, duplicate animal, cropped body, camera movement, cuts, cartoon, blur, text, watermark",
+  "audio_negative": "",
+  "image_guidance": 5.0,
+  "audio_guidance": 10.0,
+  "consensus_audio_weight": 0.98,
+  "coupling_start": 0.5,
+  "coupling_end": 1.0,
+  "coupling_every": 3,
+  "video_feedback_gain": 1.0,
+  "video_feedback_max_rms": 0.5,
+  "audio_feedback_gain": 0.25,
+  "audio_feedback_max_rms": 0.5,
+  "vocoder_device": "cpu",
+  "shift": 5.0,
+  "fps": 25,
+  "coupling_enabled": true,
+  "pixel_proposal": {
+    "steps": 12,
+    "max_rms": 0.25,
+    "attempts": 6,
+    "regularization": 0.002
+  }
+}
