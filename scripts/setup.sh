@@ -25,9 +25,9 @@ export TMPDIR="$VTS_REPO/.cache/tmp"
 "$VTS_PYTHON" -m venv .venv
 .venv/bin/python -m pip install 'pip==24.3.1' 'setuptools==75.6.0' 'wheel==0.45.1'
 if [[ "$VTS_MODE" == "--cpu" ]]; then
-  .venv/bin/python -m pip install torch==2.4.1 torchvision==0.19.1 --index-url https://download.pytorch.org/whl/cpu
+  .venv/bin/python -m pip install torch==2.4.1+cpu torchvision==0.19.1+cpu --index-url https://download.pytorch.org/whl/cpu
 else
-  .venv/bin/python -m pip install torch==2.4.1 torchvision==0.19.1 --index-url https://download.pytorch.org/whl/cu121
+  .venv/bin/python -m pip install torch==2.4.1+cu121 torchvision==0.19.1+cu121 --index-url https://download.pytorch.org/whl/cu121
 fi
 .venv/bin/python -m pip install -r requirements.txt
 if [[ "$VTS_MODE" == "--gpu" ]]; then

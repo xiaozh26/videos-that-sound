@@ -115,7 +115,7 @@ Our main change is to let the video and audio models communicate during that pro
 2. **Ask each branch for its current clean prediction.** Wan predicts a video. Auffusion predicts a spectrogram. We align their noise levels so the feedback comes from roughly comparable stages of generation.
 3. **Read a spectrogram from the predicted video.** We apply the grayscale, averaging, concatenation, and time filtering described below. This makes the video prediction and audio prediction comparable as two spectrograms.
 4. **Build a shared target for this step.** The demo configs use `0.98 × audio prediction + 0.02 × video readout`. This is a target calculated from the current predictions; it is not a prerecorded sound or a fixed external spectrum.
-5. **Feed small corrections back into both branches.** We make bounded changes to the temporary clean predictions, encode the before/after difference with each model's own VAE, and use that difference to adjust its latent update. Both branches then continue denoising.
+5. **Feed small corrections back into both branches.** We make bounded changes to the temporary clean predictions. We encode the original and corrected predictions with each model's own VAE, then use the difference between those encodings to adjust its latent update. Both branches then continue denoising.
 
 The default runs use 50 steps. Feedback starts halfway through the process and is applied every three steps, including the final eligible step. Letting the video form its basic composition first helped preserve a visible subject and motion. The correction strength is limited so a single update does not completely replace the model's prediction.
 

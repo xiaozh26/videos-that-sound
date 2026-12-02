@@ -21,7 +21,7 @@ We use the official [Wan2.2-TI2V-5B](https://huggingface.co/Wan-AI/Wan2.2-TI2V-5
 - Model-weight revision: `921dbaf3f1674a56f47e83fb80a34bac8a8f203e`.
 - The upstream source license and retained model card specify **Apache License 2.0**.
 - Upstream source files retain their existing copyright and license notices.
-- The complete source license is available in [`third_party/Wan2.2/LICENSE.txt`](../third_party/Wan2.2/LICENSE.txt).
+- The complete source license is available in the [pinned upstream LICENSE.txt](https://github.com/Wan-Video/Wan2.2/blob/1ea34ff48f87168174e12956e200b1d908b1c5ff/LICENSE.txt). The download command also keeps it locally in `third_party/Wan2.2/`.
 
 ## Auffusion
 
