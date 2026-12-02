@@ -1,0 +1,133 @@
+{
+  "schema": "videos_that_sound_ten_second_verification_summary_v1",
+  "scope": "Compact summaries of completed independent checks, with hashes of the original proof records. The original generated output directories contain the full records; the guide explains how to rerun the packaged verifiers.",
+  "perceptual_quality_approval_claimed": false,
+  "demos": {
+    "airplane": {
+      "candidate": "airplane-v8-i2v",
+      "preview_sha256": "33b744c8575562bdff3915d73e2658a1fe461ceecd039b508ad9b8898ab36064",
+      "native_lineage": {
+        "original_record_sha256": "cbe0042e1e9bcf99c40941d524135d9196c8c9a6b91ed90470b2049822a4dd0b",
+        "checks": {
+          "source_prefix_decode_bitexact": true,
+          "full_terminal_rgb_bitexact": true,
+          "saved_anchor_rgb_vs_source_frame124_bitexact": true,
+          "saved_anchor_latent_vs_independent_encode_bitexact": true,
+          "continuation_fixed_slice_vs_independent_encode_bitexact": true,
+          "continuation_fixed_slice_vs_saved_anchor_bitexact": true,
+          "passed": true,
+          "quality_approved": false
+        },
+        "independent_decode": "Decode both native segments using the pinned Wan VAE, then verify A[:125]+B[1:129] and the independently re-encoded image anchor."
+      },
+      "png_audio_container": {
+        "original_record_sha256": "e1e091b6ead448089f2ca0f87ed502c60dcd2bdde85b6c9edc29461051f84c59",
+        "checks": {
+          "canonical_png_all_grayscale": true,
+          "selected_native_rgb_to_hq_gray_bitexact": true,
+          "png_only_raw_audio_bitexact": true,
+          "png_only_playback_audio_bitexact": true,
+          "png_only_pcm16_audio_bitexact": true,
+          "ffv1_pixels_bitexact": true,
+          "ffv1_float_audio_bitexact": true,
+          "timestamps_match": true,
+          "audio_packets_continuous": true,
+          "passed": true,
+          "quality_approved": false
+        },
+        "independent_decode": "Reconstruct sound from the retained canonical PNG pixels; compare waveform, lossless pixels/audio and container timing."
+      },
+      "source_generation_manifest_sha256": "94698447c3fec687ad67a10e7a9684c01b25776c7aef4b904af11c58cb8fbc1b",
+      "hq_export_manifest_sha256": "035691500e93a720bdb7e552f9467f0229d0375618fa032862a4b9be4df50d25",
+      "lineage_record_sha256": "b124ec692820e681afdaaa4c4a6ff151d011d3d9adcb593b97f7660e5c4079dc",
+      "canonical_ordered_rgb16_pixels_sha256": "1801e720d2674b49f510bc57a47dd487d87eddf35f5e1b2deee5ee99b7c44450",
+      "timeline_sha256": "a60df78761c0439f50d142dfd645345f2869ce06ba8129b967a076eaa910123d",
+      "raw_waveform_scope": "Proof applies to original canonical frames and float/PCM audio; MP4 AAC/video compression is lossy.",
+      "human_quality_approved": false
+    },
+    "elephant": {
+      "candidate": "elephant-v8-i2v",
+      "preview_sha256": "fee7a9ce1e14dfcf1e984f258eb2b635b32845fa14ebb9bb73f5114eba5a0135",
+      "native_lineage": {
+        "original_record_sha256": "9d4b63fdac0d5c969dccb58565a3fba01b79b288c72caa336de440aeb4548d16",
+        "checks": {
+          "source_prefix_decode_bitexact": true,
+          "full_terminal_rgb_bitexact": true,
+          "saved_anchor_rgb_vs_source_frame124_bitexact": true,
+          "saved_anchor_latent_vs_independent_encode_bitexact": true,
+          "continuation_fixed_slice_vs_independent_encode_bitexact": true,
+          "continuation_fixed_slice_vs_saved_anchor_bitexact": true,
+          "passed": true,
+          "quality_approved": false
+        },
+        "independent_decode": "Decode both native segments using the pinned Wan VAE, then verify A[:125]+B[1:129] and the independently re-encoded image anchor."
+      },
+      "png_audio_container": {
+        "original_record_sha256": "724e0affc649d5a063736e953b2b2f4be7c967b1d101771d43220aa8de99dc9f",
+        "checks": {
+          "canonical_png_all_grayscale": true,
+          "selected_native_rgb_to_hq_gray_bitexact": true,
+          "png_only_raw_audio_bitexact": true,
+          "png_only_playback_audio_bitexact": true,
+          "png_only_pcm16_audio_bitexact": true,
+          "ffv1_pixels_bitexact": true,
+          "ffv1_float_audio_bitexact": true,
+          "timestamps_match": true,
+          "audio_packets_continuous": true,
+          "passed": true,
+          "quality_approved": false
+        },
+        "independent_decode": "Reconstruct sound from the retained canonical PNG pixels; compare waveform, lossless pixels/audio and container timing."
+      },
+      "source_generation_manifest_sha256": "8d6dc592373e9f632c773caf5af38ef24b165fcdfb1479694cc3271321e1d976",
+      "hq_export_manifest_sha256": "a1b538bdf26f0fd3935a7bfaa3f635c673fc88c17ee09e3ff23986bbffdd0dea",
+      "lineage_record_sha256": "b11752c3d445293ef079ac3bd319bba2b5428253090c4562980d9d39d9cadf81",
+      "canonical_ordered_rgb16_pixels_sha256": "6a4a567fcd5278445ad887cf954e4e8c23e8b53e7f858d1bd852e0301ba6ce97",
+      "timeline_sha256": "a60df78761c0439f50d142dfd645345f2869ce06ba8129b967a076eaa910123d",
+      "raw_waveform_scope": "Proof applies to original canonical frames and float/PCM audio; MP4 AAC/video compression is lossy.",
+      "human_quality_approved": false
+    },
+    "speedboat": {
+      "candidate": "speedboat-v5-i2v",
+      "preview_sha256": "08a36f10cae624390382010395cf3fbd0a93bad96638df622fcf676aee012d79",
+      "native_lineage": {
+        "original_record_sha256": "639571ac8fb930a53125142538180f0e89cfe545ae039cae74167cd22372501a",
+        "checks": {
+          "source_prefix_decode_bitexact": true,
+          "full_terminal_rgb_bitexact": true,
+          "saved_anchor_rgb_vs_source_frame124_bitexact": true,
+          "saved_anchor_latent_vs_independent_encode_bitexact": true,
+          "continuation_fixed_slice_vs_independent_encode_bitexact": true,
+          "continuation_fixed_slice_vs_saved_anchor_bitexact": true,
+          "passed": true,
+          "quality_approved": false
+        },
+        "independent_decode": "Decode both native segments using the pinned Wan VAE, then verify A[:125]+B[1:129] and the independently re-encoded image anchor."
+      },
+      "png_audio_container": {
+        "original_record_sha256": "f5bb8ec6c88b6c53ac9f4d6e1c494ec3617645b051103c6a2210286a2563919b",
+        "checks": {
+          "canonical_png_all_grayscale": true,
+          "selected_native_rgb_to_hq_gray_bitexact": true,
+          "png_only_raw_audio_bitexact": true,
+          "png_only_playback_audio_bitexact": true,
+          "png_only_pcm16_audio_bitexact": true,
+          "ffv1_pixels_bitexact": true,
+          "ffv1_float_audio_bitexact": true,
+          "timestamps_match": true,
+          "audio_packets_continuous": true,
+          "passed": true,
+          "quality_approved": false
+        },
+        "independent_decode": "Reconstruct sound from the retained canonical PNG pixels; compare waveform, lossless pixels/audio and container timing."
+      },
+      "source_generation_manifest_sha256": "2757908c89bb47e53f5748e7ddc22bbaab2a23987c248b8766ed77b13d440d31",
+      "hq_export_manifest_sha256": "5addc8b6282b0f9023b8d15b571df5793106d95fed6c0345624018fe52488b22",
+      "lineage_record_sha256": "a5cbed654a349b6f930008369891ecb7408309109d411ca7479f73b50ef66ba8",
+      "canonical_ordered_rgb16_pixels_sha256": "0af0c4c1e5d3094335c18fca17822371ee7a23accd1e0daf3b547b19ce5bf211",
+      "timeline_sha256": "a60df78761c0439f50d142dfd645345f2869ce06ba8129b967a076eaa910123d",
+      "raw_waveform_scope": "Proof applies to original canonical frames and float/PCM audio; MP4 AAC/video compression is lossy.",
+      "human_quality_approved": false
+    }
+  }
+}

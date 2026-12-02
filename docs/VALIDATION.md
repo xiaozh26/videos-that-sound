@@ -99,3 +99,13 @@ The only sound is the verified train waveform, played at 0–4.96 and 73.04–78
 ## Environment scope
 
 The pinned primary dependencies, model revisions, and file hashes are recorded in the repository. Transitive Python dependencies are resolved during installation; the environment is not an immutable container image. Local setup logs, the installed package list, environment checks, and reconstruction evidence are retained under `.cache/qa/`, which is excluded from Git.
+
+## Longer demos and historical archive
+
+The three included longer MP4s each contain 248 frames at 25 fps, lasting 9.92 seconds. Their hashes match the original final exports. Each run has six passing native-lineage checks and nine passing PNG/audio/container checks, summarized in [`demos/ten-second/verification.json`](../demos/ten-second/verification.json). These checks do not imply human approval of the motion or sound. Their observed limitations and exact reproduction commands are in the [longer-demo guide](ten-second-demos.md).
+
+The continuation additions were checked on CPU: 185 tests were covered by the full suite and targeted reruns after fixes, with no unresolved failures. Seven additional portability checks passed for the independent verifier scripts, including imports from another working directory. The six packaged configs match their original saved generation configs. This packaging pass did not rerun diffusion or download model weights.
+
+The CPU run on FFmpeg 4.4.2 caught a container issue: limiting output with `-frames:v` could stop the mux before the last PCM packet was written in a two-frame example. Export now validates the exact input frame sequence and lets both finite inputs reach EOF. The lossless pixel-and-waveform recovery check then passed. A separate test now compares FLOAT WAV samples instead of container bytes, because libsndfile can write different timestamps in the WAV header even when the samples are identical. The already generated demonstration MP4s and archived proof records were not rewritten.
+
+The [historical car archive](../archive/unsuccessful-image-diffusion-car/README.md) has separate CPU packaging checks. Its uploaded MP4 is preserved byte for byte, its recovered manifests and timelines are unchanged, its imports resolve inside the isolated archive, and regenerated depth/foreground arrays match both historical SHA-256 hashes. The guide arrays were removed after that check. No historical model regeneration or exact soundtrack reconstruction is claimed: the old canonical frames and exact historical source snapshot are unavailable. See its [validation record](../archive/unsuccessful-image-diffusion-car/metadata/validation.json).

@@ -1,0 +1,48 @@
+{
+  "height": 512,
+  "width": 896,
+  "frames": 253,
+  "seed": 47,
+  "audio_noise_seed": 8442,
+  "audio_noise_dtype": "float16",
+  "audio_width": 1024,
+  "audio_owned_start": 0,
+  "steps": 50,
+  "prompt": {
+    "name": "elephant_approach_trumpet",
+    "image": "One adult elephant walks straight toward a stationary camera on open grassland under balanced overcast daylight, then slows, raises its trunk and trumpets while continuing to face the camera. Use a centered full-body front view with the feet visible and room above the raised trunk. It begins lowering its trunk near the end. One continuous shot with coherent anatomy and ordinary natural photographic tones.",
+    "audio": "An elephant trumpeting loudly."
+  },
+  "image_negative": "frozen pose, walking in place, sliding feet, floating feet, sideways sliding, jumping, rearing, dancing, spinning, extra legs, missing legs, duplicate trunk, forked trunk, changing tusks, duplicate elephant, tiny distant elephant, cropped head, cropped ears, cropped trunk, cropped feet, trunk outside frame, camera shake, abrupt zoom, cuts, fade, cartoon, painting, blurred animal, flickering, text, watermark, side view, profile view, rear view, back view, turning away, turning sideways, transparent elephant, translucent body, ghosted body, overlapping elephants, duplicated body",
+  "audio_negative": "",
+  "image_guidance": 5.0,
+  "audio_guidance": 10.0,
+  "consensus_audio_weight": 0.98,
+  "coupling_start": 0.5,
+  "coupling_end": 1.0,
+  "coupling_every": 3,
+  "video_feedback_gain": 1.0,
+  "video_feedback_max_rms": 0.5,
+  "audio_feedback_gain": 0.25,
+  "audio_feedback_max_rms": 0.5,
+  "vocoder_device": "cpu",
+  "shift": 5.0,
+  "fps": 25,
+  "coupling_enabled": true,
+  "pixel_proposal": {
+    "steps": 12,
+    "max_rms": 0.25,
+    "attempts": 6,
+    "regularization": 0.002
+  },
+  "video_temporal_window": {
+    "latent_frames": 32,
+    "stride": 16,
+    "prompts": [
+      "One adult elephant is shown in a direct front view, facing a stationary camera on open grassland under soft, balanced overcast daylight. The same elephant stays centered and faces the camera throughout, with its ears visible on either side of its head. Use a medium-wide full-body composition with grass clearly visible below its feet and space above the highest raised trunk. Keep the same body proportions, neutral photographic tones, distant low horizon and camera position. The elephant walks straight forward at a slow steady pace, with alternating steps and natural weight transfer. Its trunk hangs down and swings gently in front of its body as its ears sway. It becomes visibly closer and begins to slow near the end, still facing the camera. Keep the entire animal inside the frame.",
+      "One adult elephant is shown in a direct front view, facing a stationary camera on open grassland under soft, balanced overcast daylight. The same elephant stays centered and faces the camera throughout, with its ears visible on either side of its head. Use a medium-wide full-body composition with grass clearly visible below its feet and space above the highest raised trunk. Keep the same body proportions, neutral photographic tones, distant low horizon and camera position. The elephant continues its last few slow forward steps, gradually slows, and settles its feet. Its initially hanging trunk swings forward and curls smoothly upward in front of its head. The trunk rises while the shoulders stay facing the camera, with small natural head and ear movements. Keep the entire animal inside the frame.",
+      "One adult elephant is shown in a direct front view, facing a stationary camera on open grassland under soft, balanced overcast daylight. The same elephant stays centered and faces the camera throughout, with its ears visible on either side of its head. Use a medium-wide full-body composition with grass clearly visible below its feet and space above the highest raised trunk. Keep the same body proportions, neutral photographic tones, distant low horizon and camera position. The elephant completes its upward trunk movement while facing the camera, balanced naturally on its feet. It gives a trumpet call with its trunk raised high and slightly curved, with small expressive head and ear movements. It then begins to relax and lower its trunk, keeping the same frontal orientation. Keep the trunk tip, body and feet inside the frame."
+    ],
+    "mode": "causal_overlap"
+  }
+}

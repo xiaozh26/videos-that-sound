@@ -1,0 +1,40 @@
+{
+  "height": 256,
+  "width": 512,
+  "steps": 75,
+  "image_guidance": 14,
+  "audio_guidance": 10,
+  "image_start_step": 0,
+  "audio_weight": 0.5,
+  "crop_right": 32,
+  "image_negative": "drawing, sketch, illustration, deformed, distorted, blurry, text, watermark, multiple vehicles, toy, oversized dome, balloon",
+  "audio_negative": "",
+  "seeds": [
+    8201
+  ],
+  "prompts": [
+    {
+      "name": "racing_car",
+      "image": "a cinematic photograph of a sleek low sports coupe approaching a stationary roadside camera then turning and driving past, sloping windshield, low roof, realistic wheels, complete single car, grayscale",
+      "audio": "The sound of a racing car engine accelerating and revving on a racetrack.",
+      "depth_control": "outputs/action-guides/racing_car"
+    }
+  ],
+  "frames": 64,
+  "interpolation": 4,
+  "stride": 16,
+  "match_motion_noise_schedule": true,
+  "image_model": "realistic_vision",
+  "audio_reconstruction": "local_waveform_overlap_add",
+  "crossfade_seconds": 0.64,
+  "depth_control": true,
+  "control_strength": 1.3,
+  "controlnet_model": "controlnet_depth_v1",
+  "spatial_audio_guidance": {
+    "foreground_audio_weight": 0.15,
+    "background_audio_weight": 0.7,
+    "mask_sigma": 1.0,
+    "mask_dilation": 2
+  },
+  "playback_column": 384
+}

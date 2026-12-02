@@ -1,0 +1,44 @@
+{
+  "height": 512,
+  "width": 896,
+  "frames": 253,
+  "seed": 46,
+  "audio_noise_seed": 8202,
+  "audio_noise_dtype": "float16",
+  "audio_width": 1024,
+  "audio_owned_start": 0,
+  "steps": 50,
+  "prompt": {
+    "name": "airplane_v8_i2v",
+    "image": "The same passenger jet continues its fast low approach toward the stationary seaside camera. It grows much larger, then banks gently to the right and sweeps close past the viewpoint toward the upper-right sky. The wing line visibly tilts as the complete rigid aircraft follows the curved flight path. Its belly and two engines become visible during the close pass. Keep the same aircraft, lighting, foreground rock and coastline. The camera remains fixed. Show one continuous forward flight without restarting the approach or suddenly changing the aircraft size. The aircraft remains readable until the final moments of its pass.",
+    "audio": "A jet airplane flying overhead."
+  },
+  "image_negative": "stationary aircraft, frozen airplane, hovering, unchanging apparent size, plane staying centered, camera tracking, camera following the aircraft, camera panning, camera zoom, camera orbit, camera shake, moving foreground rock, moving coastline, cuts, teleporting, reversing direction, sideways sliding without perspective change, duplicated aircraft, translucent second aircraft, doubled fuselage, ghosted wings, detached wings, changing aircraft design, warped fuselage, extra wings, missing engines, propellers, extended landing gear, barrel roll, tumbling, cartoon, painting, flickering, severe blur, text, watermark",
+  "audio_negative": "",
+  "image_guidance": 5.0,
+  "audio_guidance": 10.0,
+  "consensus_audio_weight": 0.98,
+  "coupling_start": 0.5,
+  "coupling_end": 1.0,
+  "coupling_every": 3,
+  "video_feedback_gain": 1.0,
+  "video_feedback_max_rms": 0.5,
+  "audio_feedback_gain": 0.25,
+  "audio_feedback_max_rms": 0.5,
+  "vocoder_device": "cpu",
+  "shift": 5.0,
+  "fps": 25,
+  "coupling_enabled": true,
+  "pixel_proposal": {
+    "steps": 12,
+    "max_rms": 0.25,
+    "attempts": 6,
+    "regularization": 0.002
+  },
+  "diagnostic_video_checkpoints": true,
+  "continuation": {
+    "prefix_native": "outputs/ten-second/airplane-v7-joint-prefix/native",
+    "prefix_frames": 125,
+    "generated_frames": 129
+  }
+}

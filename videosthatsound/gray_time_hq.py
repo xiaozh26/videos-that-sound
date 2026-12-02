@@ -174,9 +174,15 @@ def mux_hq_video(sequence, layout, *, lossless=False):
     info = sf.info(audio)
     if info.frames != layout.effective.target_cols*HOP or info.samplerate != SAMPLE_RATE or info.channels != 1:
         raise ValueError('HQ audio does not match the complete present video interval')
+    frame_directory = sequence/('frames' if lossless else 'display')
+    expected_names = [f'{i:04d}.png' for i in range(layout.frames)]
+    if sorted(p.name for p in frame_directory.glob('*.png')) != expected_names:
+        raise ValueError('HQ image sequence must contain exactly the declared contiguous frames')
     command = ['ffmpeg', '-v', 'error', '-nostdin', '-n', '-framerate', str(layout.effective.fps_fraction),
         '-i', str(sequence/('frames/%04d.png' if lossless else 'display/%04d.png')),
-        '-i', str(audio), '-map', '0:v:0', '-map', '1:a:0', '-frames:v', str(layout.frames)]
+        '-i', str(audio), '-map', '0:v:0', '-map', '1:a:0']
+    # Let both finite inputs reach EOF. On older FFmpeg, -frames:v can stop
+    # muxing before the last PCM packet has been written, even at equal lengths.
     command += (['-c:v', 'ffv1', '-level', '3', '-pix_fmt', 'gbrp16le', '-c:a', 'pcm_f32le'] if lossless else
                 ['-c:v', 'libx264', '-crf', '16', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart'])
     command += ['-threads', '2', str(sequence/filename)]
@@ -190,32 +196,37 @@ def mux_hq_video(sequence, layout, *, lossless=False):
     return record
 
 
-def export_hq_gray_time(source, out, *, drop_first=1, vocoder=None, mux=True):
-    """New output from selected native RGB frames; never reads the old WAV."""
+def export_hq_gray_time(source, out, *, drop_first=1, drop_last=0, vocoder=None, mux=True):
+    """Export a retained native frame interval and freshly decode its audio."""
     source, out = inside(source), inside(out)
     if out.exists():
         raise FileExistsError(out)
     if type(drop_first) is not int or drop_first < 0:
         raise ValueError('drop_first must be an explicit nonnegative integer')
+    if type(drop_last) is not int or drop_last < 0:
+        raise ValueError('drop_last must be an explicit nonnegative integer')
     manifest_path = source/'manifest.json'
     original = json.loads(manifest_path.read_text())
     if original.get('native_to_canonical_downsample') != 2:
         raise ValueError('Require the declared native area2 gray-time generation source')
     native_path = source/'terminal_native_rgb.npy'
     native = np.load(native_path, mmap_mode='r', allow_pickle=False)
-    if native.ndim != 4 or native.shape[-1] != 3 or native.shape[1] != 512 or drop_first >= len(native):
+    if native.ndim != 4 or native.shape[-1] != 3 or native.shape[1] != 512:
         raise ValueError('Require completed native RGB FHWC with height512 and at least one retained frame')
+    source_stop = len(native)-drop_last
+    if drop_first >= source_stop:
+        raise ValueError('Trimming must retain at least one native frame')
     if not np.issubdtype(native.dtype, np.floating):
         raise ValueError('Native model RGB must be floating point')
     if tuple(native.shape[:3]) != tuple(original['config'][key] for key in ('frames', 'height', 'width')):
         raise ValueError('Source generation geometry differs from actual native RGB')
     fps = original['config']['fps']
-    layout = HQGrayLayout(frames=len(native)-drop_first, width=native.shape[2], fps=fps)
+    layout = HQGrayLayout(frames=source_stop-drop_first, width=native.shape[2], fps=fps)
     out.mkdir(parents=True)
     (out/'frames').mkdir(); (out/'display').mkdir()
     records = []
     maximum = 0.
-    for index, frame in enumerate(native[drop_first:]):
+    for index, frame in enumerate(native[drop_first:source_stop]):
         if not np.isfinite(frame).all() or frame.min() < 0 or frame.max() > 1:
             raise ValueError('Native RGB must already lie in [0,1]; export does not clamp')
         gray = frame.astype(np.float64).mean(-1)
@@ -234,7 +245,7 @@ def export_hq_gray_time(source, out, *, drop_first=1, vocoder=None, mux=True):
         'source_generation_manifest_sha256': sha_file(manifest_path),
         'source_native_rgb': str(native_path.relative_to(ROOT)), 'source_native_rgb_sha256': sha_file(native_path),
         'source_native_shape': list(native.shape), 'source_start_frame': drop_first,
-        'source_stop_frame_exclusive': len(native), 'retained_source_indices': list(range(drop_first, len(native))),
+        'source_stop_frame_exclusive': source_stop, 'retained_source_indices': list(range(drop_first, source_stop)),
         'dropped_start_seconds': drop_first/float(fps), 'source_video_seconds': len(native)/float(fps),
         'final_video_seconds': float(layout.effective.duration), 'frame_interpolation': False,
         'pixel_operation': 'Full-resolution native RGB float64 arithmetic gray, ordinary round(gray*65535), repeat R=G=B',
@@ -245,6 +256,10 @@ def export_hq_gray_time(source, out, *, drop_first=1, vocoder=None, mux=True):
         'changed_readout_reasons': ['HQ gray quantization precedes decoder area2, unlike old canonical export.',
             'Removing leading frames changes the global FIR reflection boundary and vocoder context.'],
         'no_external_spectrum_overlay_or_terminal_target_projection': True}
+    if drop_last:
+        provenance['dropped_end_seconds'] = drop_last/float(fps)
+        provenance['changed_readout_reasons'].append(
+            'Removing trailing frames changes the global FIR reflection boundary and vocoder context.')
     audio = write_hq_audio(out, decode_hq_audio(out, vocoder))
     preview = mux_hq_video(out, layout) if mux else None
     lossless = mux_hq_video(out, layout, lossless=True) if mux else None

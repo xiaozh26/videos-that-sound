@@ -35,7 +35,13 @@ The audio prior and pretrained vocoder come from [Auffusion-Full-no-adapter](htt
 
 The four short videos are generated outputs of this pipeline. Their prompts, seeds, model revisions, and file hashes are recorded in [`demos/manifest.json`](../demos/manifest.json). The explanatory video uses the train's actual generated frames and reconstructed sound.
 
+The three longer examples use the same pinned pretrained models with an image-conditioned continuation. Their prompts and provenance are in [`demos/ten-second/manifest.json`](../demos/ten-second/manifest.json).
+
 The MP4s are convenient viewing copies. Optional lossless archives preserve the actual grayscale pixels used by the decoder. They are listed separately in [`demos/canonical-assets.json`](../demos/canonical-assets.json), with hashes and the fixed timeline metadata needed for independent reconstruction.
+
+## Historical car experiment
+
+The [unsuccessful car archive](../archive/unsuccessful-image-diffusion-car/README.md) uses a different model combination: Stable Diffusion 1.5 components, Realistic Vision, AnimateDiff, depth ControlNet, and Auffusion. Its separate download manifest pins those upstream repositories and revisions. The archive preserves the Images That Sound vocoder notice, and the pretrained weights retain their upstream terms. Those weights are downloaded separately, not redistributed as original project weights.
 
 ## Dependencies
 

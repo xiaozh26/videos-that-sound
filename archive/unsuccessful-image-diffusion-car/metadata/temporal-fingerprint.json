@@ -1,0 +1,18 @@
+{
+  "uploaded_sha256": "08b8cc8500a760dad00a9b50ab9ad1f88b951bc33664f19734eeeb23b623dd7c",
+  "method": "255 consecutive RGB-mean transition MAEs in the decoded lossy MP4 vs recovered original display-frame metrics",
+  "candidates": {
+    "pilot": {
+      "n": 255,
+      "correlation": 0.9956036888843173,
+      "mae": 0.001937939117059988,
+      "max_abs": 0.004534456878900528
+    },
+    "hardtop": {
+      "n": 255,
+      "correlation": 0.889495798864688,
+      "mae": 0.004728613640455639,
+      "max_abs": 0.01632142812013626
+    }
+  }
+}

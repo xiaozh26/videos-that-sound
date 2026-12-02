@@ -61,6 +61,39 @@ def flow_euler_step(noisy, velocity, sigma, sigma_next):
     return noisy + (sigma_next-sigma)*velocity
 
 
+def condition_known_prefix(latent, timestep, known_prefix):
+    """Clone a native window and mark its clean temporal prefix with t=0.
+
+This follows TI2V token geometry, but more than one known latent temporal slice
+is an experimental extension. It never changes the supplied global/noisy state.
+"""
+    if (not isinstance(latent, torch.Tensor) or latent.ndim != 4 or latent.shape[0] != 48
+            or any(size < 1 for size in latent.shape[1:]) or latent.shape[2] % 2 or latent.shape[3] % 2
+            or not latent.is_floating_point() or not bool(torch.isfinite(latent).all())):
+        raise ValueError('Known-prefix input requires finite native 48-channel CTHW geometry')
+    if (not isinstance(known_prefix, torch.Tensor) or known_prefix.ndim != 4
+            or known_prefix.shape[0] != 48 or known_prefix.shape[2:] != latent.shape[2:]
+            or not 0 < known_prefix.shape[1] < latent.shape[1]
+            or known_prefix.device != latent.device or not known_prefix.is_floating_point()
+            or not bool(torch.isfinite(known_prefix).all())):
+        raise ValueError('Known prefix must be a finite, same-device native prefix leaving a nonempty noisy suffix')
+    if isinstance(timestep, bool) or isinstance(timestep, torch.Tensor) and timestep.dtype == torch.bool:
+        raise ValueError('Known-prefix conditioning requires a numeric flow timestep, not bool')
+    time = torch.as_tensor(timestep, device=latent.device, dtype=torch.float32)
+    if time.numel() != 1 or not bool(torch.isfinite(time).all()) or not 0 < float(time) <= 1000:
+        raise ValueError('Known-prefix conditioning requires one finite timestep in (0,1000]')
+    conditioned = latent.clone()
+    conditioned[:, :known_prefix.shape[1]] = known_prefix.to(dtype=latent.dtype)
+    if not bool(torch.isfinite(conditioned).all()):
+        raise ValueError('Known prefix cannot be represented in the window dtype')
+    spatial_tokens = latent.shape[2] * latent.shape[3] // 4
+    seq_len = latent.shape[1] * spatial_tokens
+    # Clone the expanded scalar before assigning zero to selected patch tokens.
+    token_times = time.reshape(1, 1).expand(1, seq_len).clone()
+    token_times[:, :known_prefix.shape[1] * spatial_tokens] = 0
+    return conditioned, token_times
+
+
 class NativeWan22:
     def __init__(self, model_dir=None, *, device_id=0, t5_cpu=False):
         model_dir=Path(model_dir or ROOT/'models/wan22_ti2v5b').resolve()
@@ -90,18 +123,24 @@ class NativeWan22:
     def prepare_denoiser(self):
         self.pipeline.model.to(self.device)
 
-    def predict_velocity(self, latent, timestep, positive, negative=None, *, guidance_scale=5.):
+    def predict_velocity(self, latent, timestep, positive, negative=None, *, guidance_scale=5., known_prefix=None):
         """Differentiable frozen T2V DiT call; CTHW, 48 channels, t=sigma*1000.
 
         Caller controls torch.no_grad/enable_grad. No offload or random draw is
         hidden here. Call prepare_denoiser() once before a sampling loop.
+        Optional known_prefix is temporary clean native context with token time
+        zero. The caller must discard its predicted velocities; this function
+        does not freeze any coordinates of the global solver state.
         """
         if latent.ndim!=4 or latent.shape[0]!=48 or latent.shape[-1]%2 or latent.shape[-2]%2:
             raise ValueError('Expected48-channel CTHW latent with even spatial shape')
         seq_len=latent.shape[1]*latent.shape[2]*latent.shape[3]//4
-        time=torch.as_tensor(timestep,device=latent.device,dtype=torch.float32)
-        if time.numel()!=1:raise ValueError('Expected a single flow timestep')
-        time=time.reshape(1,1).expand(1,seq_len)
+        if known_prefix is None:
+            time=torch.as_tensor(timestep,device=latent.device,dtype=torch.float32)
+            if time.numel()!=1:raise ValueError('Expected a single flow timestep')
+            time=time.reshape(1,1).expand(1,seq_len)
+        else:
+            latent, time = condition_known_prefix(latent, timestep, known_prefix)
         with torch.autocast('cuda',dtype=self.dtype):
             conditional=self.pipeline.model([latent],t=time,context=positive,seq_len=seq_len)[0]
             if negative is None:return conditional

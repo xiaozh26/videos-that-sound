@@ -1,0 +1,39 @@
+{
+  "height": 512,
+  "width": 896,
+  "frames": 125,
+  "seed": 44,
+  "audio_noise_seed": 8202,
+  "audio_noise_dtype": "float16",
+  "audio_width": 1024,
+  "audio_owned_start": 0,
+  "steps": 50,
+  "prompt": {
+    "name": "speedboat_joint_approach_prefix_for_i2v_continuation",
+    "image": "One white speedboat rapidly approaches a stationary shore camera, advancing diagonally from the upper-left water toward the center. Its hull grows from roughly one quarter to one half of the picture width during this opening approach. The bow visibly lifts and settles over small waves while the whole boat travels forward with changing perspective. A fixed foreground rock in the lower corner and distant shoreline make the travel clear. Balanced daylight, a low dark windshield and two stern engines. Fresh spray stays attached to the stern as a continuous wake lengthens behind the moving hull.",
+    "audio": "A speedboat passing by on water."
+  },
+  "image_negative": "stationary boat, frozen hull, unchanging boat position and size, boat staying centered, only the water moving, camera tracking, camera following the boat, camera pan, camera zoom, camera orbit, camera shake, moving foreground rock, moving shoreline, cuts, teleporting, reversing direction, spinning in place, sideways sliding without perspective change, duplicate boat, doubled hull, ghosted hull, translucent second boat, detached bow, changing hull design, changing windshield, extra engines, boat airborne, sinking, wake ahead of boat, disconnected spray, disconnected wake, wake passing through hull, giant waves, cartoon, painting, flickering, severe blur, text, watermark",
+  "audio_negative": "",
+  "image_guidance": 5.0,
+  "audio_guidance": 10.0,
+  "consensus_audio_weight": 0.98,
+  "coupling_start": 0.5,
+  "coupling_end": 1.0,
+  "coupling_every": 3,
+  "video_feedback_gain": 1.0,
+  "video_feedback_max_rms": 0.5,
+  "audio_feedback_gain": 0.25,
+  "audio_feedback_max_rms": 0.5,
+  "vocoder_device": "cpu",
+  "shift": 5.0,
+  "fps": 25,
+  "coupling_enabled": true,
+  "pixel_proposal": {
+    "steps": 12,
+    "max_rms": 0.25,
+    "attempts": 6,
+    "regularization": 0.002
+  },
+  "diagnostic_video_checkpoints": true
+}

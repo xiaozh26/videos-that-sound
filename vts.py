@@ -45,6 +45,13 @@ def new_output(value):
     return path
 
 
+def nonnegative_int(value):
+    number=int(value)
+    if number<0:
+        raise argparse.ArgumentTypeError('Use a nonnegative integer.')
+    return number
+
+
 def doctor(cpu=False):
     import torch
     checks={'python_3_11':sys.version_info[:2]==(3,11),
@@ -68,14 +75,21 @@ def doctor(cpu=False):
 
 
 def generate(args):
-    from videosthatsound.gray_time_wan_native import run, validate_config
     config_path=Path(args.config) if args.config else ROOT/'configs'/f'{args.demo}.json'
     config=json.loads(config_path.read_text())
-    if args.visual_prompt:config['prompt']['image']=args.visual_prompt
+    if 'continuation' in config:
+        raise ValueError('This is a continuation configuration. Use scripts/continue_joint.py --config PATH --out OUTPUT, not vts.py generate.')
+    from videosthatsound.gray_time_wan_native import run, validate_config
+    if args.visual_prompt:
+        if 'video_temporal_window' in config:
+            raise ValueError('--visual-prompt cannot override a windowed run; edit video_temporal_window.prompts explicitly.')
+        config['prompt']['image']=args.visual_prompt
     if args.audio_prompt:config['prompt']['audio']=args.audio_prompt
     if args.seed is not None:config['seed']=args.seed
     if args.audio_seed is not None:config['audio_noise_seed']=args.audio_seed
     layout,columns=validate_config(config)
+    if args.drop_first+args.drop_last>=config['frames']:
+        raise ValueError('Trimming must retain at least one native frame')
     if args.validate_only:
         print(json.dumps({'valid':True,'generated_frames':config['frames'],
                           'seconds':float(layout.duration),'spectral_columns':columns},indent=2))
@@ -89,7 +103,7 @@ def generate(args):
     # unrelated outputs. Export in a fresh process, retaining that strict guard.
     subprocess.run([sys.executable,str(ROOT/'vts.py'),'export-hq',
                     '--source',str(out/'native'),'--out',str(out/'result'),
-                    '--drop-first',str(args.drop_first)],check=True)
+                    '--drop-first',str(args.drop_first),'--drop-last',str(args.drop_last)],check=True)
     print(f"Ready: {out/'result/video.mp4'}",flush=True)
 
 
@@ -193,7 +207,8 @@ def main():
     p.add_argument('--out',help='New output directory; default outputs/DEMO-new.')
     p.add_argument('--visual-prompt');p.add_argument('--audio-prompt')
     p.add_argument('--seed',type=int);p.add_argument('--audio-seed',type=int)
-    p.add_argument('--drop-first',type=int,default=1,help='HQ export trims one flawed opening frame by default.')
+    p.add_argument('--drop-first',type=nonnegative_int,default=1,help='HQ export trims one flawed opening frame by default.')
+    p.add_argument('--drop-last',type=nonnegative_int,default=0,help='HQ export trims this many ending frames, then decodes fresh audio.')
     p.add_argument('--validate-only',action='store_true',help='Check the config without loading weights.')
     p=sub.add_parser('decode-demo',help='Reconstruct a released demo from lossless frame pixels; CPU works.')
     p.add_argument('demo',choices=['tiger','train','dog','wave'])
@@ -202,7 +217,8 @@ def main():
     p.add_argument('--sequence',type=Path,required=True);p.add_argument('--out',required=True)
     p=sub.add_parser('export-hq',help='Export HQ grayscale frames from a completed native generation.')
     p.add_argument('--source',type=Path,required=True);p.add_argument('--out',required=True)
-    p.add_argument('--drop-first',type=int,default=1)
+    p.add_argument('--drop-first',type=nonnegative_int,default=1)
+    p.add_argument('--drop-last',type=nonnegative_int,default=0,help='Trim ending frames before decoding fresh audio.')
     args=parser.parse_args()
     if args.command=='doctor':doctor(args.cpu)
     elif args.command=='download-models':
@@ -217,7 +233,7 @@ def main():
     elif args.command=='export-hq':
         from videosthatsound.gray_time_hq import export_hq_gray_time
         out=new_output(args.out)
-        export_hq_gray_time(args.source.resolve(),out,drop_first=args.drop_first)
+        export_hq_gray_time(args.source.resolve(),out,drop_first=args.drop_first,drop_last=args.drop_last)
         print(f"Ready: {out/'video.mp4'}")
 
 

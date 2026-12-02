@@ -57,7 +57,7 @@ def _mean_square(value):
 @torch.inference_mode(False)
 @torch.enable_grad()
 def project_native_rgb(rgb, target, layout, *, steps=12, max_rms=.25, attempts=6,
-                       regularization=.002, frame_batch=4):
+                       regularization=.002, frame_batch=4, fixed_prefix_frames=0):
     """True-gradient bounded proposal in the FULL native RGB variable space.
 
     Minimize mean((R(area2(gray RGB))-target)^2) plus native pixel regularization.
@@ -67,6 +67,8 @@ def project_native_rgb(rgb, target, layout, *, steps=12, max_rms=.25, attempts=6
     trust region and gamut hold, but exact target attainment is not promised.
     """
     _validate_native(rgb, layout, frame_batch)
+    if type(fixed_prefix_frames) is not int or not 0 <= fixed_prefix_frames < layout.frames:
+        raise ValueError('fixed_prefix_frames must be an integer from zero through frames-1')
     if type(steps) is not int or not 1 <= steps <= 24 or type(attempts) is not int or not 1 <= attempts <= 10:
         raise ValueError('Require bounded integer optimization/backtracking counts')
     if isinstance(max_rms, bool) or not math.isfinite(max_rms) or not 0 < max_rms <= 1:
@@ -93,6 +95,8 @@ def project_native_rgb(rgb, target, layout, *, steps=12, max_rms=.25, attempts=6
         variable = current.detach().requires_grad_(True)
         objective, data = evaluate(variable)
         gradient, = torch.autograd.grad(objective, variable)
+        if fixed_prefix_frames:
+            gradient[:fixed_prefix_frames].zero_()
         gradient_rms = float(_mean_square(gradient).sqrt())
         if not math.isfinite(gradient_rms):
             raise FloatingPointError('Nonfinite native image gradient')
@@ -112,6 +116,8 @@ def project_native_rgb(rgb, target, layout, *, steps=12, max_rms=.25, attempts=6
                 if distance > max_rms:
                     candidate = base+displacement*(max_rms/float(distance))
                 del displacement
+                if fixed_prefix_frames:
+                    candidate[:fixed_prefix_frames].copy_(base[:fixed_prefix_frames])
                 candidate_objective, candidate_data = evaluate(candidate)
                 trials.append({'step_rms_budget': amount, 'objective': float(candidate_objective),
                                'spectral_mse': float(candidate_data)})
@@ -132,7 +138,7 @@ def project_native_rgb(rgb, target, layout, *, steps=12, max_rms=.25, attempts=6
         pixel_rms = _mean_square(result-base).sqrt()
         if pixel_rms > max_rms+2e-7 or final_data > initial_data+1e-10:
             raise ArithmeticError('Native proposal violated trust region or true-readout descent')
-    return result, {
+    report = {
         'method': 'in_loop_native_rgb_true_area_gray_global_fir_gradient',
         'native_shape': list(rgb.shape), 'canonical_shape': [layout.frames, layout.height, layout.width, 3],
         'view': 'float64 2x2 spatial RGB area mean, then arithmetic RGB gray, then fixed global FIR',
@@ -149,3 +155,10 @@ def project_native_rgb(rgb, target, layout, *, steps=12, max_rms=.25, attempts=6
         'exact_target_agreement_guaranteed': False, 'model_weights_trained': False,
         'terminal_export_operation': False, 'external_media_or_spectrum_read': False,
     }
+    if fixed_prefix_frames:
+        if not torch.equal(result[:fixed_prefix_frames], base[:fixed_prefix_frames]):
+            raise ArithmeticError('Native proposal changed its fixed RGB prefix')
+        report.update(fixed_prefix_frames=fixed_prefix_frames,
+            fixed_prefix_bitexact_to_float32_base=True, full_native_rgb_variable_optimized=False,
+            variable_region='Only the native RGB suffix; objective still uses the full global FIR readout')
+    return result, report

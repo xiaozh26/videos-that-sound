@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 
 import cv2
 import numpy as np
@@ -86,7 +87,8 @@ def test_hq_spatial_mean_retains_quarter_integer_precision():
     assert np.rint(sums/4).max()==0
 
 
-def test_hq_audio_comes_from_only_retained_pngs_and_not_old_media(tmp_path,monkeypatch):
+@pytest.mark.parametrize('drop_first,drop_last',[(1,0),(1,2),(0,2),(0,4)])
+def test_hq_audio_comes_from_only_retained_pngs_and_not_old_media(tmp_path,monkeypatch,drop_first,drop_last):
     monkeypatch.setattr(hq,'ROOT',tmp_path)
     source=tmp_path/'native';source.mkdir()
     native=np.random.default_rng(91).uniform(.1,.9,(5,512,32,3)).astype(np.float32)
@@ -95,10 +97,15 @@ def test_hq_audio_comes_from_only_retained_pngs_and_not_old_media(tmp_path,monke
         'config':{'fps':25,'frames':5,'height':512,'width':32,'prompt':{'image':'test','audio':'test'}}})
     (source/'audio_raw.wav').write_bytes(b'Not a valid input waveform')
     first=TinyVocoder();out=tmp_path/'hq'
-    report=hq.export_hq_gray_time(source,out,drop_first=1,vocoder=first,mux=False)
-    assert report['layout']['frames']==4 and report['provenance']['final_video_seconds']==.16
-    expected=np.rint(native[1:].astype(np.float64).mean(-1)*65535).astype(np.uint16)
-    for i in range(4):
+    report=hq.export_hq_gray_time(source,out,drop_first=drop_first,drop_last=drop_last,vocoder=first,mux=False)
+    stop=len(native)-drop_last;count=stop-drop_first
+    assert report['layout']['frames']==count and report['provenance']['final_video_seconds']==count/25
+    assert report['provenance']['source_start_frame']==drop_first
+    assert report['provenance']['source_stop_frame_exclusive']==stop
+    assert report['provenance']['retained_source_indices']==list(range(drop_first,stop))
+    assert [row['source_frame_index'] for row in report['canonical_pngs']]==list(range(drop_first,stop))
+    expected=np.rint(native[drop_first:stop].astype(np.float64).mean(-1)*65535).astype(np.uint16)
+    for i in range(count):
         actual=read_canonical_pixels(out/'frames'/f'{i:04d}.png')
         np.testing.assert_array_equal(actual[...,0],expected[i])
     minimal=tmp_path/'png_only';minimal.mkdir()
@@ -109,11 +116,139 @@ def test_hq_audio_comes_from_only_retained_pngs_and_not_old_media(tmp_path,monke
     torch.testing.assert_close(first.calls[0],second.calls[0],atol=0,rtol=0)
     np.testing.assert_array_equal(sf.read(out/'audio_float.wav',dtype='float32')[0],decoded['audio'])
     assert not decoded['source']['saved_audio_spectrum_latent_or_source_video_read']
-    changed=minimal/'frames/0001.png';changed.chmod(0o644)
+    changed=minimal/'frames/0000.png';changed.chmod(0o644)
     pixels=read_canonical_pixels(changed);pixels[:,:16]=0;assert cv2.imwrite(str(changed),pixels)
     modified=hq.decode_hq_audio(minimal,TinyVocoder())
     assert not np.array_equal(decoded['spectrum'],modified['spectrum'])
     assert not np.array_equal(decoded['raw'],modified['raw'])
+
+
+def _trim_source(tmp_path,monkeypatch,frames=5):
+    monkeypatch.setattr(hq,'ROOT',tmp_path)
+    source=tmp_path/'native';source.mkdir()
+    # Distinct frame values expose an off-by-one selection at either end.
+    values=np.linspace(.1,.9,frames,dtype=np.float32)
+    native=np.broadcast_to(values[:,None,None,None],(frames,512,16,3)).copy()
+    np.save(source/'terminal_native_rgb.npy',native)
+    hq.write_json(source/'manifest.json',{'native_to_canonical_downsample':2,
+        'config':{'fps':25,'frames':frames,'height':512,'width':16,'prompt':{}}})
+    return source,native
+
+
+def test_hq_zero_tail_default_preserves_pixels_and_audio_samples(tmp_path,monkeypatch):
+    source,_=_trim_source(tmp_path,monkeypatch)
+    default=tmp_path/'default';explicit=tmp_path/'explicit'
+    hq.export_hq_gray_time(source,default,vocoder=TinyVocoder(),mux=False)
+    hq.export_hq_gray_time(source,explicit,drop_last=0,vocoder=TinyVocoder(),mux=False)
+    names=['timeline.json','audio.wav']
+    names += [f'frames/{i:04d}.png' for i in range(4)]
+    for name in names:
+        assert (default/name).read_bytes()==(explicit/name).read_bytes()
+    # libsndfile may write different wall-clock timestamps in FLOAT WAV PEAK
+    # chunks. Compare exact samples, not unrelated container metadata.
+    for name in ['audio_raw.wav','audio_float.wav']:
+        a,rate_a=sf.read(default/name,dtype='float32')
+        b,rate_b=sf.read(explicit/name,dtype='float32')
+        assert rate_a==rate_b==16000
+        np.testing.assert_array_equal(a,b)
+
+
+@pytest.mark.parametrize('drop_last,count,seconds',[(2,250,10.0),(3,249,9.96),(4,248,9.92)])
+def test_hq_long_clip_trim_has_honest_duration_and_source_endpoints(tmp_path,monkeypatch,drop_last,count,seconds):
+    source,native=_trim_source(tmp_path,monkeypatch,frames=253)
+    out=tmp_path/'hq';probe=TinyVocoder()
+    report=hq.export_hq_gray_time(source,out,drop_first=1,drop_last=drop_last,vocoder=probe,mux=False)
+    indices=list(range(1,253-drop_last))
+    assert len(list((out/'frames').glob('*.png')))==count
+    assert report['layout']['frames']==count
+    assert report['provenance']['source_stop_frame_exclusive']==253-drop_last
+    assert report['provenance']['retained_source_indices']==indices
+    assert [row['source_frame_index'] for row in report['canonical_pngs']]==indices
+    assert report['provenance']['final_video_seconds']==seconds
+    assert report['provenance']['dropped_end_seconds']==drop_last/25
+    assert report['provenance']['fresh_audio_from_actual_present_hq_pngs']
+    assert not report['provenance']['previous_waveform_read_or_cropped']
+    assert len(probe.calls)==1 and probe.calls[0].shape[-1]==count*4
+    assert sf.info(out/'audio_float.wav').frames==count*640
+    for saved,original in [(0,1),(count-1,indices[-1])]:
+        expected=np.rint(native[original].astype(np.float64).mean(-1)*65535).astype(np.uint16)
+        np.testing.assert_array_equal(read_canonical_pixels(out/'frames'/f'{saved:04d}.png')[...,0],expected)
+
+
+@pytest.mark.parametrize('first,last',[(-1,0),(0,-1),(True,0),(0,True),(1.0,0),(0,1.0),(0,None),
+                                      (5,0),(0,5),(4,1),(3,3),(0,6)])
+def test_hq_invalid_trim_rejected_before_export_or_vocoding(tmp_path,monkeypatch,first,last):
+    source,_=_trim_source(tmp_path,monkeypatch)
+    out=tmp_path/'invalid';probe=TinyVocoder()
+    with pytest.raises(ValueError,match='nonnegative integer|at least one'):
+        hq.export_hq_gray_time(source,out,drop_first=first,drop_last=last,vocoder=probe,mux=False)
+    assert not out.exists() and not probe.calls
+
+
+@pytest.mark.parametrize('command',['generate','export-hq'])
+@pytest.mark.parametrize('tail',[None,4])
+def test_cli_passes_tail_trim_to_the_fresh_export(tmp_path,monkeypatch,command,tail):
+    import vts
+    from videosthatsound import gray_time_wan_native as generator
+    captured={}
+    monkeypatch.setattr(vts,'new_output',lambda value:tmp_path/'output')
+    monkeypatch.setattr(vts,'doctor',lambda **kwargs:None)
+    monkeypatch.setattr(generator,'run',lambda config,out:None)
+    def capture_process(argv,**kwargs):captured['tail']=int(argv[argv.index('--drop-last')+1])
+    def capture_export(source,out,**kwargs):captured['tail']=kwargs['drop_last']
+    monkeypatch.setattr(vts.subprocess,'run',capture_process)
+    monkeypatch.setattr(hq,'export_hq_gray_time',capture_export)
+    argv=['vts.py',command,'--out','unused']
+    if command=='export-hq':argv += ['--source',str(tmp_path/'source')]
+    if tail is not None:argv += ['--drop-last',str(tail)]
+    monkeypatch.setattr(sys,'argv',argv)
+    vts.main()
+    assert captured['tail']==(0 if tail is None else tail)
+
+
+@pytest.mark.parametrize('command',['generate','export-hq'])
+def test_cli_rejects_negative_tail_trim_before_work(tmp_path,monkeypatch,command):
+    import vts
+    argv=['vts.py',command,'--out','unused','--drop-last','-1']
+    if command=='export-hq':argv += ['--source',str(tmp_path/'source')]
+    monkeypatch.setattr(sys,'argv',argv)
+    with pytest.raises(SystemExit) as error:vts.main()
+    assert error.value.code==2
+
+
+def test_generate_rejects_empty_trim_before_loading_models(monkeypatch):
+    import vts
+    monkeypatch.setattr(sys,'argv',['vts.py','generate','--drop-first','1','--drop-last','124'])
+    def unexpected_doctor(**kwargs):pytest.fail('An invalid interval reached GPU environment setup')
+    monkeypatch.setattr(vts,'doctor',unexpected_doctor)
+    with pytest.raises(ValueError,match='at least one'):vts.main()
+
+
+@pytest.mark.parametrize('windowed',[False,True])
+def test_visual_prompt_override_is_explicit_for_windowed_configs(tmp_path,monkeypatch,windowed):
+    import vts
+    from videosthatsound import gray_time_wan_native as generator
+    config=json.loads((ROOT/'configs/tiger.json').read_text())
+    if windowed:
+        config['video_temporal_window']={'latent_frames':32,'stride':16,'prompts':['The original phase.']}
+    path=tmp_path/'config.json';path.write_text(json.dumps(config))
+    override='A different subject and action.'
+    monkeypatch.setattr(sys,'argv',['vts.py','generate','--config',str(path),'--visual-prompt',override])
+    captured=[]
+    def doctor(**kwargs):
+        if windowed:pytest.fail('Ambiguous window prompt reached model setup')
+    monkeypatch.setattr(vts,'doctor',doctor)
+    monkeypatch.setattr(vts,'new_output',lambda value:tmp_path/'output')
+    monkeypatch.setattr(generator,'run',lambda actual,out:captured.append(actual))
+    monkeypatch.setattr(vts.subprocess,'run',lambda *args,**kwargs:None)
+    if windowed:
+        with pytest.raises(ValueError,match='edit video_temporal_window.prompts explicitly'):
+            vts.main()
+        assert not captured
+    else:
+        vts.main()
+        assert captured[0]['prompt']['image']==override
+    assert json.loads(path.read_text())==config
 
 
 @pytest.mark.skipif(shutil.which('ffmpeg') is None,reason='FFmpeg is not installed')

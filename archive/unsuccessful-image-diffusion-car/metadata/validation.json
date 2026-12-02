@@ -1,0 +1,34 @@
+{
+  "created_utc": "2026-12-02T17:36:48.568511+00:00",
+  "scope": "CPU-only archive packaging checks; no model download, diffusion regeneration, training or historical soundtrack reconstruction.",
+  "checks": {
+    "pilot_manifest.json_unchanged": true,
+    "pilot_timeline.json_unchanged": true,
+    "hardtop_manifest.json_unchanged": true,
+    "hardtop_timeline.json_unchanged": true,
+    "configs_equal_original_manifest_configs": true,
+    "uploaded_demo_sha256_matches": true,
+    "isolated_sampler_and_decoder_imported_from_archive": true,
+    "archive_ROOT_points_to_own_directory": true,
+    "sampler_help_passed": true,
+    "top_level_relative_import_closure_complete": true,
+    "python_sources_parse": true,
+    "shell_syntax_passed": true,
+    "model_download_help_passed": true,
+    "full_animatediff_variant_selected": true,
+    "explicit_single_gpu_index_or_uuid_validation_checked_without_gpu_execution": true,
+    "cpu_regenerated_depth_and_foreground_bitexact_to_historical_files": true,
+    "english_text_scan_passed": true,
+    "preserved_and_adapted_source_hashes_checked": true
+  },
+  "guide_sha256": {
+    "control.npy": "9dab817da84ec49c85dce2585f57e3cc8f49276cc226a23666bc5752085b0c55",
+    "foreground.npy": "dc4fb24224d5922b69aa5c51cb1ad91f38f6302c944d22998ca4105c0b65bbd3"
+  },
+  "guide_test_outputs_removed_after_success": true,
+  "gpu_generation_run": false,
+  "model_weights_downloaded": false,
+  "original_diffusion_result_reproduced_claimed": false,
+  "historical_waveform_reconstructed_claimed": false,
+  "validation_environment": "Existing pinned legacy environment, CUDA_VISIBLE_DEVICES=-1; archive imports explicitly isolated with PYTHONPATH."
+}

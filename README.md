@@ -2,7 +2,7 @@
 
 Our CS180 project explores a simple idea: can a moving video also carry its own sound in the brightness of its frames?
 
-We started from [Images That Sound](https://ificl.github.io/images-that-sound/), where an image also works as a spectrogram. We wanted to bring that idea to video while keeping recognizable subjects, real motion, and a continuous soundtrack. This repo contains the current grayscale version, the code needed to run it, and four short demos.
+We started from [Images That Sound](https://ificl.github.io/images-that-sound/), where an image also works as a spectrogram. We wanted to bring that idea to video while keeping recognizable subjects, real motion, and a continuous soundtrack. This repo contains the current grayscale pipeline, four short demos, three longer demos, and a clearly separated archive of an earlier unsuccessful car experiment.
 
 The model combines pretrained **Wan2.2-TI2V-5B** for video, **Auffusion** for sound guidance, and the original **HiFi-GAN** vocoder for decoding. We keep their weights frozen and change how they interact during generation. There is no separately trained project checkpoint to download: the working model is this inference pipeline, its configs, and the pinned pretrained weights in `models.lock.json`.
 
@@ -27,6 +27,22 @@ Each demo is 4.96 seconds at 25 fps. Click a preview to open its MP4.
 | A dog runs toward the camera with barking sounds. | A wave builds and breaks. Its audio is the weakest of these examples and still sounds fairly noise-like. |
 
 The MP4s are convenient viewing copies. For exact reconstruction, use the lossless files attached to [release v0.1.0](https://github.com/xiaozh26/videos-that-sound/releases/tag/v0.1.0). The decoder command below downloads those files for you.
+
+### Longer demos
+
+These three clips are **9.92 seconds at 25 fps**. They extend a jointly generated opening with an image-conditioned video continuation. Sound is reconstructed once from the complete retained grayscale frame sequence.
+
+| Jet flyby | Elephant approach and call | Speedboat close pass |
+| --- | --- | --- |
+| [![Jet flyby](demos/ten-second/airplane-poster.png)](demos/ten-second/airplane.mp4) | [![Elephant approaching and raising its trunk](demos/ten-second/elephant-poster.png)](demos/ten-second/elephant.mp4) | [![Speedboat approaching through spray](demos/ten-second/speedboat-poster.png)](demos/ten-second/speedboat.mp4) |
+
+These are research demos with visible limitations. The elephant's trunk rises quickly and its tip leaves the frame; the boat is tightly cropped and does not recede as prompted. The airplane's opening sound is less distinctive than its second half. Brightness changes and spectral bands remain. Each clip passed six native-source checks and nine frame/audio/container checks, but these checks establish provenance and reconstruction, not perceptual quality.
+
+The [ten-second guide](docs/ten-second-demos.md) includes generation commands, the exact configs, independent checks, and the differences between the three recipes. [Prompts and provenance](demos/ten-second/manifest.json) and [verification summaries](demos/ten-second/verification.json) are included. These MP4s are viewing copies; to decode exact pixels, use the canonical PNGs produced by the generation commands.
+
+### Earlier unsuccessful attempt
+
+We also kept the [old image-diffusion car experiment](archive/unsuccessful-image-diffusion-car/README.md), including its demo, recovered run records, and preserved implementation. It used an image diffusion backbone with AnimateDiff, then decoded overlapping frame windows separately and crossfaded their waveforms. The sound came from the generated frames, but the overlapping spectra did not agree, and the car changed shape. We label it **unsuccessful** because it did not meet our requirement for a coherent frame-derived soundtrack. It is an archive of the experiment, not the current generation path.
 
 ## Start here if you are on the team
 
@@ -84,6 +100,8 @@ The GPU setup pins PyTorch 2.4.1 with CUDA 12.1 and the FlashAttention build use
 
 There are ready-to-run configs for `tiger`, `train`, `dog`, and `wave`. The visual and audio prompts are separate because they describe different parts of the same event.
 
+For the longer airplane, elephant, and boat examples, follow the separate [opening-and-continuation recipe](docs/ten-second-demos.md).
+
 ```bash
 CUDA_VISIBLE_DEVICES=0 .venv/bin/python vts.py generate \
   --demo tiger \
@@ -109,6 +127,8 @@ You can also copy a JSON file from `configs/` and pass `--config configs/my-demo
 ```
 
 ## How generation works
+
+This section describes the four short demos. The longer demos first generate an opening this way, then use its last image to condition a new block while continuing the audio feedback. They retain the opening and append the continuation; one final latent does not represent the entire longer video. See the [continuation guide](docs/ten-second-demos.md) for that sampling loop.
 
 Diffusion starts from noise and gradually turns it into something that matches a text prompt. At each step, the model predicts how to improve the current noisy state. Wan does this for a whole video, so neighboring frames are considered together. Its temporal attention and video VAE provide the motion; we do not animate a still image by sliding it across the screen or interpolate extra frames afterward.
 
@@ -205,7 +225,7 @@ This is also an important difference from the original Images That Sound method.
 - **Sound quality:** tiger, train, and dog are more recognizable than the wave example. Exact reconstruction proves where the sound came from; it does not guarantee convincing audio or perfect synchronization with every visible motion.
 - **Representation:** the readout is deliberately lossy. It uses all the saved frame pixels, but it removes detail before audio decoding. Re-analyzing the generated waveform is not guaranteed to reproduce the original magnitude matrix exactly.
 
-The HQ export quantizes grayscale pixels before its area average, and trims one frame. Its final readout is freshly computed from those saved pixels; it is not claimed to be bit-identical to the unquantized, full-length prediction used inside diffusion.
+The HQ export quantizes grayscale pixels before its area average. The short demos trim one opening frame; the longer demos trim one opening and four ending frames. The final readout is freshly computed from those saved pixels; it is not claimed to be bit-identical to the unquantized, full-length prediction used inside diffusion.
 
 See [validation notes](docs/VALIDATION.md) for the checks performed on this packaged version.
 
@@ -214,17 +234,21 @@ See [validation notes](docs/VALIDATION.md) for the checks performed on this pack
 | Path | Purpose |
 | --- | --- |
 | `vts.py` | Main commands for generation, decoding, and environment checks |
-| `configs/` | Four demonstration prompts and exact generation parameters |
+| `configs/` | Short demonstration prompts and exact generation parameters |
+| `configs/ten_second/` | Exact opening and continuation configs for the longer demos |
 | `videosthatsound/gray_time_wan_native.py` | Current coupled sampling loop |
 | `videosthatsound/joint_helpers.py` | Native-model interfaces and feedback helpers |
 | `videosthatsound/gray_time_native_view.py` | Differentiable video readout and bounded proposals |
 | `videosthatsound/gray_time_adapter.py` | Global time filtering and resampling |
 | `videosthatsound/gray_time_hq.py` | HQ grayscale export and pixel-only audio decoder |
+| `videosthatsound/joint_continuation.py` | Image-conditioned continuation with a fixed joint prefix |
 | `models.lock.json` | Pretrained revisions, file sizes, and checksums |
-| `demos/` | Four viewing clips, posters, prompts, and the decoding walkthrough |
+| `demos/` | Four short viewing clips, posters, prompts, and the decoding walkthrough |
+| `demos/ten-second/` | Three longer viewing clips, prompts, provenance, and checks |
+| `archive/unsuccessful-image-diffusion-car/` | Isolated historical car method and failure analysis |
 | `tests/` | Small CPU checks for the readout, coupling, and lossless packaging |
 
-Model weights, caches, generated runs, and the downloaded Wan source are ignored by Git. The repo includes only the current pipeline and the selected demonstrations.
+Model weights, caches, generated runs, and the downloaded Wan source are ignored by Git. The historical experiment has its own instructions and environment so it does not change the current pipeline.
 
 ## Credits
 

@@ -1,0 +1,366 @@
+{
+  "schema": "videos_that_sound_ten_second_demo_manifest_v1",
+  "description": "Moving research demos: a jet flyby, elephant approach and call, and speedboat close pass.",
+  "presentation_media": "MP4s and 8-bit PNG posters are viewing copies, not canonical inputs for exact sound reconstruction.",
+  "duration_note": "Each retained video is 248 frames at 25 fps, or 9.92 seconds.",
+  "status": "Final visual inspection and source reconstruction checks complete; user listening and quality approval remain pending.",
+  "human_quality_approved": false,
+  "method_guide": "docs/ten-second-demos.md",
+  "proof_summary": "verification.json",
+  "path_convention": "Media and proof filenames are relative to this directory. Config and guide paths are repository-root-relative.",
+  "demos": {
+    "airplane": {
+      "candidate": "airplane-v8-i2v",
+      "video": {
+        "filename": "airplane.mp4",
+        "bytes": 3648605,
+        "sha256": "33b744c8575562bdff3915d73e2658a1fe461ceecd039b508ad9b8898ab36064"
+      },
+      "poster": {
+        "filename": "airplane-poster.png",
+        "bytes": 137384,
+        "sha256": "f664e976f8ec8ac5ef6548d786615a3f7cf3144abc413c217b9e2a1f3c64778b",
+        "source": "Existing exported 8-bit display frame; copied without alteration.",
+        "retained_frame_index_zero_based": 190,
+        "native_global_frame_index_zero_based": 191,
+        "time_seconds": 7.6
+      },
+      "duration_seconds": 9.92,
+      "frames": 248,
+      "fps": 25,
+      "width": 896,
+      "height": 512,
+      "grayscale": true,
+      "prefix_config": "configs/ten_second/airplane-v7-joint-prefix.json",
+      "prefix_config_sha256": "b80a67d75abe3b9722b769ca32ea1c98094f5fad3512fe89d9fd1ebb9f49808b",
+      "continuation_config": "configs/ten_second/airplane-v8-i2v.json",
+      "continuation_config_sha256": "368fd698c2439f934e73bee6e785edea7c18162484e7189f6660be2e3136e00d",
+      "prompts": {
+        "opening": {
+          "name": "airplane_joint_approach_prefix_for_i2v_continuation",
+          "image": "One silver passenger jet rapidly approaches a stationary seaside camera from medium distance, growing much larger as it flies from the lower-left sky toward the center. Its wingspan more than doubles during this opening approach, with clear forward travel and changing perspective. A wide upward-looking shot from a rocky sea cliff includes a small unmoving rock ledge at the bottom edge and a strip of ocean below the open sky. Balanced natural daylight. The aircraft has two underwing engines and retracted landing gear. Keep one coherent aircraft on a continuous flight path, visibly closing the distance throughout.",
+          "audio": "A jet airplane flying overhead."
+        },
+        "opening_active_visual_prompts": [
+          "One silver passenger jet rapidly approaches a stationary seaside camera from medium distance, growing much larger as it flies from the lower-left sky toward the center. Its wingspan more than doubles during this opening approach, with clear forward travel and changing perspective. A wide upward-looking shot from a rocky sea cliff includes a small unmoving rock ledge at the bottom edge and a strip of ocean below the open sky. Balanced natural daylight. The aircraft has two underwing engines and retracted landing gear. Keep one coherent aircraft on a continuous flight path, visibly closing the distance throughout."
+        ],
+        "opening_visual_prompt_note": "The base image prompt provides actual visual guidance.",
+        "opening_image_negative": "stationary aircraft, frozen airplane, hovering, unchanging apparent size, plane staying centered, camera tracking, camera following the aircraft, camera panning, camera zoom, camera orbit, camera shake, moving foreground rock, moving coastline, cuts, teleporting, reversing direction, sideways sliding without perspective change, duplicated aircraft, translucent second aircraft, doubled fuselage, ghosted wings, detached wings, changing aircraft design, warped fuselage, extra wings, missing engines, propellers, extended landing gear, barrel roll, tumbling, cartoon, painting, flickering, severe blur, text, watermark",
+        "opening_audio_negative": "",
+        "continuation": {
+          "name": "airplane_v8_i2v",
+          "image": "The same passenger jet continues its fast low approach toward the stationary seaside camera. It grows much larger, then banks gently to the right and sweeps close past the viewpoint toward the upper-right sky. The wing line visibly tilts as the complete rigid aircraft follows the curved flight path. Its belly and two engines become visible during the close pass. Keep the same aircraft, lighting, foreground rock and coastline. The camera remains fixed. Show one continuous forward flight without restarting the approach or suddenly changing the aircraft size. The aircraft remains readable until the final moments of its pass.",
+          "audio": "A jet airplane flying overhead."
+        },
+        "continuation_image_negative": "stationary aircraft, frozen airplane, hovering, unchanging apparent size, plane staying centered, camera tracking, camera following the aircraft, camera panning, camera zoom, camera orbit, camera shake, moving foreground rock, moving coastline, cuts, teleporting, reversing direction, sideways sliding without perspective change, duplicated aircraft, translucent second aircraft, doubled fuselage, ghosted wings, detached wings, changing aircraft design, warped fuselage, extra wings, missing engines, propellers, extended landing gear, barrel roll, tumbling, cartoon, painting, flickering, severe blur, text, watermark",
+        "continuation_audio_negative": ""
+      },
+      "generation": {
+        "prefix_frames_available": 125,
+        "prefix_frames_used": 125,
+        "continuation_rgb_frames": 129,
+        "native_timeline": "A[:125] + B[1:129]",
+        "native_frames": 253,
+        "retained_global_interval": [
+          1,
+          249
+        ],
+        "video_seed_opening": 45,
+        "video_seed_continuation": 46,
+        "audio_noise_seed_opening": 8202,
+        "audio_noise_seed_continuation": 8202,
+        "steps_per_generation": 50,
+        "source_prefix_pixels_fixed": true,
+        "actual_rgb_single_image_conditioning": true,
+        "two_independently_decoded_video_segments": true,
+        "frame_interpolation": false,
+        "terminal_spectrum_overlay": false,
+        "new_model_weights_trained": false
+      },
+      "frozen_models": {
+        "video": {
+          "repository": "Wan-AI/Wan2.2-TI2V-5B",
+          "weight_revision": "921dbaf3f1674a56f47e83fb80a34bac8a8f203e",
+          "source_revision": "1ea34ff48f87168174e12956e200b1d908b1c5ff"
+        },
+        "audio": {
+          "repository": "auffusion/auffusion-full-no-adapter",
+          "revision": "a75ebf2e22d76f8b3cdafcd2a42fd4abba43f7ec"
+        }
+      },
+      "audio": "Freshly decoded from retained actual grayscale PNGs: 2x2 area means, whole-video FIR downsampling by112, original log-mel conversion and one HiFiGAN reconstruction. No external WAV or internal audio-state soundtrack.",
+      "observed_motion": "The jet approaches from a distance and grows into a large overhead pass, with the coast staying fixed. The aircraft continues smoothly across the midpoint and leaves through the top edge near the end. The sky becomes darker and the spectral bands stronger at the continuation boundary; the landing gear is visible despite the prompt.",
+      "known_visual_limitations": [
+        "The aircraft is small during the distant opening approach.",
+        "Sky brightness and spectral contrast change at the continuation boundary.",
+        "Strong bands and bright halos reduce detail during the close pass.",
+        "Landing gear is visible despite the retracted-gear prompt.",
+        "The plane exits above the camera rather than being shown receding into the distance."
+      ],
+      "automated_audio_review": {
+        "conclusion": "The new second half is substantially more aircraft-like in automated screening: CLAP ranks jet flyby first at0.641 and AST ending ranks aircraft at0.418. The immutable first half remains a generic-engine or vehicle sound, and the full-clip CLAP view still favors race-car acceleration. This is a verified moving draft with mixed audio identity, not a convincing full-track jet result or a human-approved soundtrack.",
+        "original_record_sha256": "6b29b3c3c54b32708b3cab9080000b9c81b0625ff470a263eedffc0c0be3505e",
+        "human_approved": false
+      },
+      "original_visual_review_sha256": "9222ea6820ac6f1aaef04fce686222f098182e1b899161a517bc6007c4baa151",
+      "source_code_snapshot_sha256": {
+        "scripts/continue_joint.py": "882b78c0e795098793850d688fa14bde023a0dc88d4a79c6a788d019dfe85962",
+        "vts.py": "af28b8aa1afd0115044794c77abea50177674742de17eeea58616bfb5f72c13b",
+        "videosthatsound/joint_continuation.py": "9cee97b2b0bab9784cd8392c15dedb0894b4c0ab5bb8ab2f93ee7fa1fed6ee5c",
+        "videosthatsound/gray_time_wan_native.py": "79e1645da61e79515f3b4a98f4c541057b12345f537a6ab2bf534c6ec4f861d0",
+        "videosthatsound/gray_time_adapter.py": "c3cdfb154349d5f4194f8d607a69716fd3d14ea93959afe6bd87768ef995fd56",
+        "videosthatsound/gray_time_native_view.py": "e951ea5978dc9aed79e2e7babd9d25ec9547c1162a4f6b1462b44a955d8b84ea",
+        "videosthatsound/gray_time_native_export.py": "22ec026cf94f1a4084c6aa236e6db18a2c47d9d4ea5a144ba0ae101682baaa88",
+        "videosthatsound/gray_time_export.py": "1b71785720935d1e07989d944f7d76ce50e8c80b917c5c54374525e4e7c8a6a6",
+        "videosthatsound/joint_helpers.py": "a37821a41b99eb7ead261dc226a1fc461db6459280874683932594e939865c58",
+        "videosthatsound/wan_native.py": "107a7776f8b7fb356b5ffa799d2a641793c4fb9e2b71e308070d3caab51c4bf8",
+        "videosthatsound/temporal_window.py": "70b2214471b39af69573ae761801ab2e14c6a3f1d5d4ded528bd08b2815598d4",
+        "videosthatsound/inference_inputs.py": "e64d183a6e492f84441375da28e0f8fbfed992d0545e60f2a4338d07391c348d",
+        "videosthatsound/models.py": "6db979e80ede8d07b4ec23bb8167bb2e5e501115a8df54c26d07f62006faae29",
+        "videosthatsound/representation.py": "f415b04dd033725f6d71d82e630853aa2d3c5973a4f15353075a10e743cfa06a",
+        "videosthatsound/audio_gain.py": "2ae5552195df1dba16f46a7ddfa29d680440050a6b249d10c0cfb2f57b38c86e",
+        "videosthatsound/audio_level.py": "ce340013e07b2190db3ab5bebef276fabf9462237c709739a15a88f1c3c2ebab",
+        "videosthatsound/color_frames.py": "f3e8b6a1cd1025b2b2874544d9af54541d58a69823ef20069cb41d79094acf33",
+        "videosthatsound/vendor_hifigan.py": "42a2ae044a0e728349a1a7dd71d8c4830e919278babc5ef61100798208aa5b6e"
+      },
+      "verification_summary": "verification.json",
+      "human_quality_approved": false
+    },
+    "elephant": {
+      "candidate": "elephant-v8-i2v",
+      "video": {
+        "filename": "elephant.mp4",
+        "bytes": 7380618,
+        "sha256": "fee7a9ce1e14dfcf1e984f258eb2b635b32845fa14ebb9bb73f5114eba5a0135"
+      },
+      "poster": {
+        "filename": "elephant-poster.png",
+        "bytes": 159503,
+        "sha256": "8417c6ead4c295960b383bb08b86a57b440c73d02c98d115422bcca797492db1",
+        "source": "Existing exported 8-bit display frame; copied without alteration.",
+        "retained_frame_index_zero_based": 60,
+        "native_global_frame_index_zero_based": 61,
+        "time_seconds": 2.4
+      },
+      "duration_seconds": 9.92,
+      "frames": 248,
+      "fps": 25,
+      "width": 896,
+      "height": 512,
+      "grayscale": true,
+      "prefix_config": "configs/ten_second/elephant-v6-causal-front.json",
+      "prefix_config_sha256": "ed17d23a7b9c58738f3ca93aa1b5a1989553ee9d86d1320145a4163bb3e3f4ed",
+      "continuation_config": "configs/ten_second/elephant-v8-i2v.json",
+      "continuation_config_sha256": "e6372d15bb192fb6d98496dd73f7340629bc6e87514c244df8567dd048b25e38",
+      "prompts": {
+        "opening": {
+          "name": "elephant_approach_trumpet",
+          "image": "One adult elephant walks straight toward a stationary camera on open grassland under balanced overcast daylight, then slows, raises its trunk and trumpets while continuing to face the camera. Use a centered full-body front view with the feet visible and room above the raised trunk. It begins lowering its trunk near the end. One continuous shot with coherent anatomy and ordinary natural photographic tones.",
+          "audio": "An elephant trumpeting loudly."
+        },
+        "opening_active_visual_prompts": [
+          "One adult elephant is shown in a direct front view, facing a stationary camera on open grassland under soft, balanced overcast daylight. The same elephant stays centered and faces the camera throughout, with its ears visible on either side of its head. Use a medium-wide full-body composition with grass clearly visible below its feet and space above the highest raised trunk. Keep the same body proportions, neutral photographic tones, distant low horizon and camera position. The elephant walks straight forward at a slow steady pace, with alternating steps and natural weight transfer. Its trunk hangs down and swings gently in front of its body as its ears sway. It becomes visibly closer and begins to slow near the end, still facing the camera. Keep the entire animal inside the frame.",
+          "One adult elephant is shown in a direct front view, facing a stationary camera on open grassland under soft, balanced overcast daylight. The same elephant stays centered and faces the camera throughout, with its ears visible on either side of its head. Use a medium-wide full-body composition with grass clearly visible below its feet and space above the highest raised trunk. Keep the same body proportions, neutral photographic tones, distant low horizon and camera position. The elephant continues its last few slow forward steps, gradually slows, and settles its feet. Its initially hanging trunk swings forward and curls smoothly upward in front of its head. The trunk rises while the shoulders stay facing the camera, with small natural head and ear movements. Keep the entire animal inside the frame.",
+          "One adult elephant is shown in a direct front view, facing a stationary camera on open grassland under soft, balanced overcast daylight. The same elephant stays centered and faces the camera throughout, with its ears visible on either side of its head. Use a medium-wide full-body composition with grass clearly visible below its feet and space above the highest raised trunk. Keep the same body proportions, neutral photographic tones, distant low horizon and camera position. The elephant completes its upward trunk movement while facing the camera, balanced naturally on its feet. It gives a trumpet call with its trunk raised high and slightly curved, with small expressive head and ear movements. It then begins to relax and lower its trunk, keeping the same frontal orientation. Keep the trunk tip, body and feet inside the frame."
+        ],
+        "opening_visual_prompt_note": "Temporal phase prompts provide actual guidance; the base image prompt is descriptive metadata.",
+        "opening_image_negative": "frozen pose, walking in place, sliding feet, floating feet, sideways sliding, jumping, rearing, dancing, spinning, extra legs, missing legs, duplicate trunk, forked trunk, changing tusks, duplicate elephant, tiny distant elephant, cropped head, cropped ears, cropped trunk, cropped feet, trunk outside frame, camera shake, abrupt zoom, cuts, fade, cartoon, painting, blurred animal, flickering, text, watermark, side view, profile view, rear view, back view, turning away, turning sideways, transparent elephant, translucent body, ghosted body, overlapping elephants, duplicated body",
+        "opening_audio_negative": "",
+        "continuation": {
+          "name": "elephant_v8_i2v",
+          "image": "The same elephant takes two more clear forward steps toward the stationary camera, slows down and stops. Its single attached trunk smoothly curls upward in front of its face, lifting its tip just above the forehead. The trunk bends naturally from its existing root throughout this continuous movement. The elephant trumpets with its trunk raised, flaps both ears and reacts with a small natural head and shoulder movement. Preserve the same frontal elephant, skin, tusks, grass and lighting. Realistic wildlife footage, a steady camera, one continuous five-second action. The existing trunk lifts; no new appendage appears.",
+          "audio": "An elephant trumpeting loudly."
+        },
+        "continuation_image_negative": "frozen pose, walking in place, sliding feet, floating feet, sideways sliding, jumping, rearing, dancing, spinning, extra legs, missing legs, duplicate trunk, forked trunk, changing tusks, duplicate elephant, tiny distant elephant, cropped head, cropped ears, cropped trunk, cropped feet, trunk outside frame, camera shake, abrupt zoom, cuts, fade, cartoon, painting, blurred animal, flickering, text, watermark, side view, profile view, rear view, back view, turning away, turning sideways, transparent elephant, translucent body, ghosted body, overlapping elephants, duplicated body",
+        "continuation_audio_negative": ""
+      },
+      "generation": {
+        "prefix_frames_available": 253,
+        "prefix_frames_used": 125,
+        "continuation_rgb_frames": 129,
+        "native_timeline": "A[:125] + B[1:129]",
+        "native_frames": 253,
+        "retained_global_interval": [
+          1,
+          249
+        ],
+        "video_seed_opening": 47,
+        "video_seed_continuation": 48,
+        "audio_noise_seed_opening": 8442,
+        "audio_noise_seed_continuation": 8442,
+        "steps_per_generation": 50,
+        "source_prefix_pixels_fixed": true,
+        "actual_rgb_single_image_conditioning": true,
+        "two_independently_decoded_video_segments": true,
+        "frame_interpolation": false,
+        "terminal_spectrum_overlay": false,
+        "new_model_weights_trained": false,
+        "source_exception": "The exact historical source generated253frames with causal windows. Only its first125 are reused; its visually failed later frames are excluded. A plain125frame rerun is a different recipe."
+      },
+      "frozen_models": {
+        "video": {
+          "repository": "Wan-AI/Wan2.2-TI2V-5B",
+          "weight_revision": "921dbaf3f1674a56f47e83fb80a34bac8a8f203e",
+          "source_revision": "1ea34ff48f87168174e12956e200b1d908b1c5ff"
+        },
+        "audio": {
+          "repository": "auffusion/auffusion-full-no-adapter",
+          "revision": "a75ebf2e22d76f8b3cdafcd2a42fd4abba43f7ec"
+        }
+      },
+      "audio": "Freshly decoded from retained actual grayscale PNGs: 2x2 area means, whole-video FIR downsampling by112, original log-mel conversion and one HiFiGAN reconstruction. No external WAV or internal audio-state soundtrack.",
+      "observed_motion": "The elephant approaches, then its existing trunk curls upward in a clear continuous action. The lift is quick and the raised tip leaves the top edge; spectral bands and brightness pulses remain visible. A brief background artifact occurs at the continuation join, but the animal and field do not jump to a different shot.",
+      "known_visual_limitations": [
+        "The trunk lift occurs quickly, around 6.1 to 6.4 seconds.",
+        "The raised trunk tip extends outside the top edge.",
+        "Global brightness pulses and strong spectral bands affect visual detail.",
+        "A brief vertical background artifact is visible just after the continuation boundary."
+      ],
+      "automated_audio_review": {
+        "conclusion": "Elephant-caption retrieval is substantially stronger in the new second half, while the retained first half remains weaker. Full and both half views rank elephant trumpeting first. AST identifies horn-like or sound-effect timbre and has no elephant category, so it does not independently confirm a real elephant vocalization.",
+        "original_record_sha256": "c894215042db3c7f51119a53c7df897ac5fb88435725ef01946c2dcf4e527ce3",
+        "human_approved": false
+      },
+      "original_visual_review_sha256": "58f6043c51aba13d0f85e6e9d2efb3742a0ee64394bab9698363161f19b066bf",
+      "source_code_snapshot_sha256": {
+        "scripts/continue_joint.py": "882b78c0e795098793850d688fa14bde023a0dc88d4a79c6a788d019dfe85962",
+        "vts.py": "6ec5911b633e3912ad9bc361b9b39c163d1fd2d89b9b5d18fa25d2c0d75c9cdc",
+        "videosthatsound/joint_continuation.py": "9cee97b2b0bab9784cd8392c15dedb0894b4c0ab5bb8ab2f93ee7fa1fed6ee5c",
+        "videosthatsound/gray_time_wan_native.py": "79e1645da61e79515f3b4a98f4c541057b12345f537a6ab2bf534c6ec4f861d0",
+        "videosthatsound/gray_time_adapter.py": "c3cdfb154349d5f4194f8d607a69716fd3d14ea93959afe6bd87768ef995fd56",
+        "videosthatsound/gray_time_native_view.py": "e951ea5978dc9aed79e2e7babd9d25ec9547c1162a4f6b1462b44a955d8b84ea",
+        "videosthatsound/gray_time_native_export.py": "22ec026cf94f1a4084c6aa236e6db18a2c47d9d4ea5a144ba0ae101682baaa88",
+        "videosthatsound/gray_time_export.py": "1b71785720935d1e07989d944f7d76ce50e8c80b917c5c54374525e4e7c8a6a6",
+        "videosthatsound/joint_helpers.py": "a37821a41b99eb7ead261dc226a1fc461db6459280874683932594e939865c58",
+        "videosthatsound/wan_native.py": "107a7776f8b7fb356b5ffa799d2a641793c4fb9e2b71e308070d3caab51c4bf8",
+        "videosthatsound/temporal_window.py": "70b2214471b39af69573ae761801ab2e14c6a3f1d5d4ded528bd08b2815598d4",
+        "videosthatsound/inference_inputs.py": "e64d183a6e492f84441375da28e0f8fbfed992d0545e60f2a4338d07391c348d",
+        "videosthatsound/models.py": "6db979e80ede8d07b4ec23bb8167bb2e5e501115a8df54c26d07f62006faae29",
+        "videosthatsound/representation.py": "f415b04dd033725f6d71d82e630853aa2d3c5973a4f15353075a10e743cfa06a",
+        "videosthatsound/audio_gain.py": "2ae5552195df1dba16f46a7ddfa29d680440050a6b249d10c0cfb2f57b38c86e",
+        "videosthatsound/audio_level.py": "ce340013e07b2190db3ab5bebef276fabf9462237c709739a15a88f1c3c2ebab",
+        "videosthatsound/color_frames.py": "f3e8b6a1cd1025b2b2874544d9af54541d58a69823ef20069cb41d79094acf33",
+        "videosthatsound/vendor_hifigan.py": "42a2ae044a0e728349a1a7dd71d8c4830e919278babc5ef61100798208aa5b6e"
+      },
+      "verification_summary": "verification.json",
+      "human_quality_approved": false
+    },
+    "speedboat": {
+      "candidate": "speedboat-v5-i2v",
+      "video": {
+        "filename": "speedboat.mp4",
+        "bytes": 7051124,
+        "sha256": "08a36f10cae624390382010395cf3fbd0a93bad96638df622fcf676aee012d79"
+      },
+      "poster": {
+        "filename": "speedboat-poster.png",
+        "bytes": 162248,
+        "sha256": "aec003a58d9c60d746fe357fcf1179374bf17439766c7ab94b35a924a08490a8",
+        "source": "Existing exported 8-bit display frame; copied without alteration.",
+        "retained_frame_index_zero_based": 105,
+        "native_global_frame_index_zero_based": 106,
+        "time_seconds": 4.2
+      },
+      "duration_seconds": 9.92,
+      "frames": 248,
+      "fps": 25,
+      "width": 896,
+      "height": 512,
+      "grayscale": true,
+      "prefix_config": "configs/ten_second/speedboat-v4-joint-prefix.json",
+      "prefix_config_sha256": "dd6278bbc015f84f6ca1eb41990f0c4b269ed2b5e381df2e3b8945e49696d984",
+      "continuation_config": "configs/ten_second/speedboat-v5-i2v.json",
+      "continuation_config_sha256": "c73a6f612ae52e5e14222249d8b18abd0e7777259c9aff265aee8d949c7487de",
+      "prompts": {
+        "opening": {
+          "name": "speedboat_joint_approach_prefix_for_i2v_continuation",
+          "image": "One white speedboat rapidly approaches a stationary shore camera, advancing diagonally from the upper-left water toward the center. Its hull grows from roughly one quarter to one half of the picture width during this opening approach. The bow visibly lifts and settles over small waves while the whole boat travels forward with changing perspective. A fixed foreground rock in the lower corner and distant shoreline make the travel clear. Balanced daylight, a low dark windshield and two stern engines. Fresh spray stays attached to the stern as a continuous wake lengthens behind the moving hull.",
+          "audio": "A speedboat passing by on water."
+        },
+        "opening_active_visual_prompts": [
+          "One white speedboat rapidly approaches a stationary shore camera, advancing diagonally from the upper-left water toward the center. Its hull grows from roughly one quarter to one half of the picture width during this opening approach. The bow visibly lifts and settles over small waves while the whole boat travels forward with changing perspective. A fixed foreground rock in the lower corner and distant shoreline make the travel clear. Balanced daylight, a low dark windshield and two stern engines. Fresh spray stays attached to the stern as a continuous wake lengthens behind the moving hull."
+        ],
+        "opening_visual_prompt_note": "The base image prompt provides actual visual guidance.",
+        "opening_image_negative": "stationary boat, frozen hull, unchanging boat position and size, boat staying centered, only the water moving, camera tracking, camera following the boat, camera pan, camera zoom, camera orbit, camera shake, moving foreground rock, moving shoreline, cuts, teleporting, reversing direction, spinning in place, sideways sliding without perspective change, duplicate boat, doubled hull, ghosted hull, translucent second boat, detached bow, changing hull design, changing windshield, extra engines, boat airborne, sinking, wake ahead of boat, disconnected spray, disconnected wake, wake passing through hull, giant waves, cartoon, painting, flickering, severe blur, text, watermark",
+        "opening_audio_negative": "",
+        "continuation": {
+          "name": "speedboat_v5_i2v",
+          "image": "The same speedboat steers into a broad turn toward the right of the picture while continuing forward. Its bow rotates away from the camera, revealing its side and then its rear quarter as it sweeps across the water and begins receding. The entire hull banks naturally into the arc and pitches over small waves. Fresh spray and a curved white wake stay connected to its moving stern. Preserve one consistent boat, windshield and two stern engines, with the same daylight and shoreline. The shore camera stays fixed. Show continuous hull travel and perspective change through the turn, without stopping, reversing or spinning in place.",
+          "audio": "A speedboat passing by on water."
+        },
+        "continuation_image_negative": "stationary boat, frozen hull, unchanging boat position and size, boat staying centered, only the water moving, camera tracking, camera following the boat, camera pan, camera zoom, camera orbit, camera shake, moving foreground rock, moving shoreline, cuts, teleporting, reversing direction, spinning in place, sideways sliding without perspective change, duplicate boat, doubled hull, ghosted hull, translucent second boat, detached bow, changing hull design, changing windshield, extra engines, boat airborne, sinking, wake ahead of boat, disconnected spray, disconnected wake, wake passing through hull, giant waves, cartoon, painting, flickering, severe blur, text, watermark",
+        "continuation_audio_negative": ""
+      },
+      "generation": {
+        "prefix_frames_available": 125,
+        "prefix_frames_used": 125,
+        "continuation_rgb_frames": 129,
+        "native_timeline": "A[:125] + B[1:129]",
+        "native_frames": 253,
+        "retained_global_interval": [
+          1,
+          249
+        ],
+        "video_seed_opening": 44,
+        "video_seed_continuation": 45,
+        "audio_noise_seed_opening": 8202,
+        "audio_noise_seed_continuation": 8202,
+        "steps_per_generation": 50,
+        "source_prefix_pixels_fixed": true,
+        "actual_rgb_single_image_conditioning": true,
+        "two_independently_decoded_video_segments": true,
+        "frame_interpolation": false,
+        "terminal_spectrum_overlay": false,
+        "new_model_weights_trained": false
+      },
+      "frozen_models": {
+        "video": {
+          "repository": "Wan-AI/Wan2.2-TI2V-5B",
+          "weight_revision": "921dbaf3f1674a56f47e83fb80a34bac8a8f203e",
+          "source_revision": "1ea34ff48f87168174e12956e200b1d908b1c5ff"
+        },
+        "audio": {
+          "repository": "auffusion/auffusion-full-no-adapter",
+          "revision": "a75ebf2e22d76f8b3cdafcd2a42fd4abba43f7ec"
+        }
+      },
+      "audio": "Freshly decoded from retained actual grayscale PNGs: 2x2 area means, whole-video FIR downsampling by112, original log-mel conversion and one HiFiGAN reconstruction. No external WAV or internal audio-state soundtrack.",
+      "observed_motion": "The boat approaches, banks and turns through a large close pass with moving spray. Its hull and position continue across the midpoint without a shot reset. The camera follows the boat and the close framing crops part of the hull; it does not visibly recede as prompted. Strong spectral bands and brightness changes remain visible.",
+      "known_visual_limitations": [
+        "Close framing crops the boat during part of the pass.",
+        "The camera follows the boat instead of remaining fully fixed.",
+        "The final action is a close pass, not a visible distant departure as prompted.",
+        "Spectral bands, brightness changes and soft detail affect the hull and water.",
+        "A slight background/texture change occurs at the continuation boundary."
+      ],
+      "automated_audio_review": {
+        "conclusion": "Consistent automated motorboat identity over the whole 9.92 seconds, including both halves and all three local AST windows. Suitable for human inspection; perceptual realism and event synchronization remain unapproved.",
+        "original_record_sha256": "91c7c8546ae478c8f69311a479b95b2207aadcc402672aee60c673420aa5e9bf",
+        "human_approved": false
+      },
+      "original_visual_review_sha256": "eed38afc18a00bb7453bfef29c84ebd72c9f669dcaa3e20bcecf42f78ce54c0c",
+      "source_code_snapshot_sha256": {
+        "scripts/continue_joint.py": "882b78c0e795098793850d688fa14bde023a0dc88d4a79c6a788d019dfe85962",
+        "vts.py": "af28b8aa1afd0115044794c77abea50177674742de17eeea58616bfb5f72c13b",
+        "videosthatsound/joint_continuation.py": "9cee97b2b0bab9784cd8392c15dedb0894b4c0ab5bb8ab2f93ee7fa1fed6ee5c",
+        "videosthatsound/gray_time_wan_native.py": "79e1645da61e79515f3b4a98f4c541057b12345f537a6ab2bf534c6ec4f861d0",
+        "videosthatsound/gray_time_adapter.py": "c3cdfb154349d5f4194f8d607a69716fd3d14ea93959afe6bd87768ef995fd56",
+        "videosthatsound/gray_time_native_view.py": "e951ea5978dc9aed79e2e7babd9d25ec9547c1162a4f6b1462b44a955d8b84ea",
+        "videosthatsound/gray_time_native_export.py": "22ec026cf94f1a4084c6aa236e6db18a2c47d9d4ea5a144ba0ae101682baaa88",
+        "videosthatsound/gray_time_export.py": "1b71785720935d1e07989d944f7d76ce50e8c80b917c5c54374525e4e7c8a6a6",
+        "videosthatsound/joint_helpers.py": "a37821a41b99eb7ead261dc226a1fc461db6459280874683932594e939865c58",
+        "videosthatsound/wan_native.py": "107a7776f8b7fb356b5ffa799d2a641793c4fb9e2b71e308070d3caab51c4bf8",
+        "videosthatsound/temporal_window.py": "70b2214471b39af69573ae761801ab2e14c6a3f1d5d4ded528bd08b2815598d4",
+        "videosthatsound/inference_inputs.py": "e64d183a6e492f84441375da28e0f8fbfed992d0545e60f2a4338d07391c348d",
+        "videosthatsound/models.py": "6db979e80ede8d07b4ec23bb8167bb2e5e501115a8df54c26d07f62006faae29",
+        "videosthatsound/representation.py": "f415b04dd033725f6d71d82e630853aa2d3c5973a4f15353075a10e743cfa06a",
+        "videosthatsound/audio_gain.py": "2ae5552195df1dba16f46a7ddfa29d680440050a6b249d10c0cfb2f57b38c86e",
+        "videosthatsound/audio_level.py": "ce340013e07b2190db3ab5bebef276fabf9462237c709739a15a88f1c3c2ebab",
+        "videosthatsound/color_frames.py": "f3e8b6a1cd1025b2b2874544d9af54541d58a69823ef20069cb41d79094acf33",
+        "videosthatsound/vendor_hifigan.py": "42a2ae044a0e728349a1a7dd71d8c4830e919278babc5ef61100798208aa5b6e"
+      },
+      "verification_summary": "verification.json",
+      "human_quality_approved": false
+    }
+  }
+}

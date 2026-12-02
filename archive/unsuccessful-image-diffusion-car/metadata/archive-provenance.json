@@ -1,0 +1,167 @@
+{
+  "created_utc": "2026-12-02T17:29:23.116429+00:00",
+  "status": "Unsuccessful previous attempt; preserved implementation and recovered historical metadata.",
+  "uploaded_demo_sha256": "08b8cc8500a760dad00a9b50ab9ad1f88b951bc33664f19734eeeb23b623dd7c",
+  "identification": "Strong temporal fingerprint supports the first grayscale pilot; exact original MP4 byte identity is not established.",
+  "historical_source_snapshot_available": false,
+  "historical_canonical_frames_available": false,
+  "historical_audio_recovery_repeated": false,
+  "current_preserved_sources": [
+    {
+      "source_path": "videosthatsound/__init__.py",
+      "archived_path": "videosthatsound/__init__.py",
+      "sha256": "2b33c9a3520836850434a5bd9fa839538109306b3515aec03a0c55ca45b3c73b",
+      "preserved_without_edits": true
+    },
+    {
+      "source_path": "videosthatsound/audio_level.py",
+      "archived_path": "videosthatsound/audio_level.py",
+      "sha256": "ce340013e07b2190db3ab5bebef276fabf9462237c709739a15a88f1c3c2ebab",
+      "preserved_without_edits": true
+    },
+    {
+      "source_path": "videosthatsound/background_consistency.py",
+      "archived_path": "videosthatsound/background_consistency.py",
+      "sha256": "35700bd54772f9c12a18cd096095e298bf4c791cf2c03e81b468b6b88ce3bcb6",
+      "preserved_without_edits": true
+    },
+    {
+      "source_path": "videosthatsound/factorized_guidance.py",
+      "archived_path": "videosthatsound/factorized_guidance.py",
+      "sha256": "55af2ba985e1800ed265f2ef8cd17d5a7e2bd22ff8fbc53d6c88ad888e694b47",
+      "preserved_without_edits": true
+    },
+    {
+      "source_path": "videosthatsound/flow_consistency.py",
+      "archived_path": "videosthatsound/flow_consistency.py",
+      "sha256": "d8f3baaba75473dd7b31af045936d616770f4b25f1229ea77b51beae1f1ba9e0",
+      "preserved_without_edits": true
+    },
+    {
+      "source_path": "videosthatsound/interpolate_motion.py",
+      "archived_path": "videosthatsound/interpolate_motion.py",
+      "sha256": "b9c5a3dcc95b8513bdeed8a1ba5038936be10f91c1164dd668235743e72fc2f1",
+      "preserved_without_edits": true
+    },
+    {
+      "source_path": "videosthatsound/joint_audio_view.py",
+      "archived_path": "videosthatsound/joint_audio_view.py",
+      "sha256": "1572e210c400db079a201b3ab31289540029886e390e6f625eb45d04565ee28f",
+      "preserved_without_edits": true
+    },
+    {
+      "source_path": "videosthatsound/joint_overlap.py",
+      "archived_path": "videosthatsound/joint_overlap.py",
+      "sha256": "b5cb55ed1d8b146e63f40d97567a03e62188b242a6c72aad669bdec82844722e",
+      "preserved_without_edits": true
+    },
+    {
+      "source_path": "videosthatsound/joint_video.py",
+      "archived_path": "videosthatsound/joint_video.py",
+      "preserved_without_edits": false,
+      "original_preserved_file_sha256": "c50e23184a37b9a7568cdabfa724fe4735cb4bcf70efdaef39318b8baf553d23",
+      "archived_sha256": "fa872dc3a933b062884aee4db9a574ec19aab5e8e23d86674bcc8c85dfa7124f",
+      "adaptation": "Made the archive CLI accept one explicitly selected GPU index or UUID and map all branches to that visible device; removed the original machine-specific GPU allowlist. Denoising and decoding arithmetic are unchanged."
+    },
+    {
+      "source_path": "videosthatsound/models.py",
+      "archived_path": "videosthatsound/models.py",
+      "sha256": "05986328595fba2458d2676bfbb6ac3e786c14fbc898c6c7ad02673191aadc5a",
+      "preserved_without_edits": true
+    },
+    {
+      "source_path": "videosthatsound/motion_ablation.py",
+      "archived_path": "videosthatsound/motion_ablation.py",
+      "sha256": "dfd124aabc517852d29766fc806987f7ca1850fea3e9499c4f6483136f327db7",
+      "preserved_without_edits": true
+    },
+    {
+      "source_path": "videosthatsound/overlap.py",
+      "archived_path": "videosthatsound/overlap.py",
+      "sha256": "8e7c6be6c2382d44cd9dd1e8722d63187975fb75e068068e1aee71d6293b32cb",
+      "preserved_without_edits": true
+    },
+    {
+      "source_path": "videosthatsound/prompt_schedule.py",
+      "archived_path": "videosthatsound/prompt_schedule.py",
+      "sha256": "5106d13cf4a19ceb6a3f80c7970ad729c7abfcc0cd0ac51feb53107c09f8dc00",
+      "preserved_without_edits": true
+    },
+    {
+      "source_path": "videosthatsound/recover_audio.py",
+      "archived_path": "videosthatsound/recover_audio.py",
+      "sha256": "dc92191988e0380a3799d5b36c7e7ef9fb0d92ec7d0d325f200d506dae46a579",
+      "preserved_without_edits": true
+    },
+    {
+      "source_path": "videosthatsound/representation.py",
+      "archived_path": "videosthatsound/representation.py",
+      "sha256": "f415b04dd033725f6d71d82e630853aa2d3c5973a4f15353075a10e743cfa06a",
+      "preserved_without_edits": true
+    },
+    {
+      "source_path": "videosthatsound/sample_image.py",
+      "archived_path": "videosthatsound/sample_image.py",
+      "preserved_without_edits": false,
+      "original_preserved_file_sha256": "5bc6398af00cfb06ae2043cbdc5f00e788bb9f06d583039cb9280cb6b4c24047",
+      "archived_sha256": "28be6bc3c4c0ab112b8cbb36e66f372f7af929a60809d8054a7d63bae5d4549b",
+      "adaptation": "Replaced a stale machine-specific output-path error message with an archive-relative message. Output validation arithmetic is unchanged."
+    },
+    {
+      "source_path": "videosthatsound/sample_video.py",
+      "archived_path": "videosthatsound/sample_video.py",
+      "sha256": "5bd270b7ef6c7d69135dbf70f1c465feef73f1ba0c61b8067a49f5dfd2047754",
+      "preserved_without_edits": true
+    },
+    {
+      "source_path": "videosthatsound/vendor_hifigan.py",
+      "archived_path": "videosthatsound/vendor_hifigan.py",
+      "preserved_without_edits": false,
+      "original_preserved_file_sha256": "2bea5fe7ba829f5844b5e5f77adc8bec2a1a2102a4322b1504cafd9a4e16ad10",
+      "archived_sha256": "42a2ae044a0e728349a1a7dd71d8c4830e919278babc5ef61100798208aa5b6e",
+      "adaptation": "Removed one extra blank line at the end of the file; code and license are unchanged."
+    },
+    {
+      "source_path": "videosthatsound/video_audio.py",
+      "archived_path": "videosthatsound/video_audio.py",
+      "sha256": "4b6945dda7fa745bc0e01910d95aaf53de930e27d7768e5aefdfba238396b1ee",
+      "preserved_without_edits": true
+    },
+    {
+      "source_path": "videosthatsound/color_frames.py",
+      "archived_path": "videosthatsound/color_frames.py",
+      "sha256": "f3e8b6a1cd1025b2b2874544d9af54541d58a69823ef20069cb41d79094acf33",
+      "preserved_without_edits": true
+    },
+    {
+      "source_path": "scripts/render_action_guides.py",
+      "archived_path": "scripts/render_action_guides.py",
+      "sha256": "62311477dffe382108249302ed777005923419bf3fdd3144fcd6e9e8edebc188",
+      "preserved_without_edits": true
+    },
+    {
+      "source_path": "scripts/render_geometry_guides.py",
+      "archived_path": "scripts/render_geometry_guides.py",
+      "sha256": "9d83c122546e65e8f5a3602f86c6e7690c93eed4e37bedd2d6611bcb9e525ecb",
+      "preserved_without_edits": true
+    },
+    {
+      "source_path": "scripts/render_stage2.py",
+      "archived_path": "scripts/render_stage2.py",
+      "sha256": "6a8a0cb7363f64e8a762e3c2843cb1bd66646ea9f2413e2823fc1b8e01cd0549",
+      "preserved_without_edits": true
+    }
+  ],
+  "model_weights_in_archive": false,
+  "independently_trained_weights": false,
+  "guide_expected_sha256": {
+    "control.npy": "9dab817da84ec49c85dce2585f57e3cc8f49276cc226a23666bc5752085b0c55",
+    "foreground.npy": "dc4fb24224d5922b69aa5c51cb1ad91f38f6302c944d22998ca4105c0b65bbd3"
+  },
+  "historical_package_digest_note": "Each original manifest source_sha256 hashes all Python files that existed then. The historical directory snapshot was not retained; this archive preserves the currently available implementation files unchanged, not that original whole-directory snapshot.",
+  "adaptations": [
+    "Added isolated setup, pinned-download, guide-verification and runner scripts.",
+    "Changed the stale absolute-path error message in sample_image.py; no generation or decoding arithmetic changed.",
+    "Made the archive reproduction runner require one explicit GPU index or UUID instead of a machine-specific GPU allowlist; only device selection was adapted."
+  ]
+}

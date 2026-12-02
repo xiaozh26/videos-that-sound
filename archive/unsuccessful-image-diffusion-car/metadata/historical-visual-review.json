@@ -1,0 +1,80 @@
+{
+  "created_utc": "2026-11-23T17:56:38.190385+00:00",
+  "method": "Qualitative assistant visual review of saved generated images. Storyboards preserve frame pixels and add only labels/margins.",
+  "audio_reviewed": false,
+  "sequences": [
+    {
+      "scene": "steam_train",
+      "source": "outputs/joint-action-pilots/steam_train/seed_8201",
+      "source_manifest_sha256": "031bc71e41dfd7994c3238a8b682233b16dbab7d9080a72affd94c883355675c",
+      "duration_seconds": 10.24,
+      "inspection_scope": "Actual generated display images, contact sheet, and native-frame storyboard; not merely depth controls. No video playback or human listening judgment is claimed.",
+      "inspected_display_indices": [
+        0,
+        32,
+        51,
+        64,
+        96,
+        102,
+        128,
+        153,
+        160,
+        192,
+        204,
+        224,
+        252,
+        255
+      ],
+      "original_comparison": "outputs/joint-short5/steam_train/seed_6501",
+      "storyboard": "outputs/action-vehicle-review/steam_train-storyboard.jpg",
+      "before_after_figure": "outputs/action-vehicle-review/steam_train-before-after.jpg",
+      "status": "needs visual refinement; not a clear full-action demonstration",
+      "addresses_user_complaint": false,
+      "observations": [
+        "The front of a locomotive is intermittently recognizable and is larger late in the sequence, consistent with approach.",
+        "At0s the foreground is largely hidden by spectral texture. At1.28\u20133.84s it is faint or incomplete, so the audience cannot reliably follow a distant locomotive approaching.",
+        "Visibility remains inconsistent later:5.12s is faint,6.4s is recognizable,7.68s is washed out again, and8.96\u201310.08s show a clearer large front.",
+        "Strong changing horizontal/vertical spectral bands can dominate the moving subject; rails and train details deform."
+      ],
+      "recommendation": "Do not promote as a solved approach example. Strengthen visual foreground protection and dilation; if still weak, start the path closer so the train occupies more latent pixels. Preserve honest timing rather than trimming away the action.",
+      "natural_motion_verified": false
+    },
+    {
+      "scene": "racing_car",
+      "source": "outputs/joint-action-pilots/racing_car/seed_8201",
+      "source_manifest_sha256": "fd92f84afafb7e80242d67184db8a4baa2da154e83e8c4a27c7a9b3735134b0e",
+      "duration_seconds": 10.24,
+      "inspection_scope": "Actual generated display images, contact sheet, and native-frame storyboard; not merely depth controls. No video playback or human listening judgment is claimed.",
+      "inspected_display_indices": [
+        0,
+        32,
+        51,
+        64,
+        96,
+        102,
+        128,
+        153,
+        160,
+        192,
+        204,
+        224,
+        252,
+        255
+      ],
+      "original_comparison": "outputs/joint-short5/racing_car/seed_6501",
+      "storyboard": "outputs/action-vehicle-review/racing_car-storyboard.jpg",
+      "before_after_figure": "outputs/action-vehicle-review/racing_car-before-after.jpg",
+      "status": "clear screen motion improvement; shape consistency remains imperfect",
+      "addresses_user_complaint": true,
+      "observations": [
+        "The car is clearly present in every sampled native frame. It starts small and front-facing in the left part of the image, grows, turns toward a three-quarter/side view, and moves across the lower half toward the right.",
+        "This actual generated sequence visibly changes vehicle position, size, and heading; it avoids the earlier tracking-view appearance of a stationary car.",
+        "Vehicle identity changes appreciably: an initially modern coupe becomes an older/convertible-like car late in the sequence. Wheel designs, roof, and front/rear details vary.",
+        "The final nose reaches beyond the right edge. The depth renderer used512pixels but the sampler crops32pixels, leaving480; full-guide no-clipping does not guarantee playback no-clipping.",
+        "The car ends near the right edge rather than completing a full offscreen exit or returning to the initial pose."
+      ],
+      "recommendation": "Usable for inspection of an approach/turn/pass action with explicit identity-drift caveats. Do not describe it as a perfectly consistent car or infer natural speed/wheel rotation from static snapshots.",
+      "natural_motion_verified": false
+    }
+  ]
+}

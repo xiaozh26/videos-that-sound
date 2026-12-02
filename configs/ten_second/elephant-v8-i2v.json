@@ -1,0 +1,44 @@
+{
+  "height": 512,
+  "width": 896,
+  "frames": 253,
+  "seed": 48,
+  "audio_noise_seed": 8442,
+  "audio_noise_dtype": "float16",
+  "audio_width": 1024,
+  "audio_owned_start": 0,
+  "steps": 50,
+  "prompt": {
+    "name": "elephant_v8_i2v",
+    "image": "The same elephant takes two more clear forward steps toward the stationary camera, slows down and stops. Its single attached trunk smoothly curls upward in front of its face, lifting its tip just above the forehead. The trunk bends naturally from its existing root throughout this continuous movement. The elephant trumpets with its trunk raised, flaps both ears and reacts with a small natural head and shoulder movement. Preserve the same frontal elephant, skin, tusks, grass and lighting. Realistic wildlife footage, a steady camera, one continuous five-second action. The existing trunk lifts; no new appendage appears.",
+    "audio": "An elephant trumpeting loudly."
+  },
+  "image_negative": "frozen pose, walking in place, sliding feet, floating feet, sideways sliding, jumping, rearing, dancing, spinning, extra legs, missing legs, duplicate trunk, forked trunk, changing tusks, duplicate elephant, tiny distant elephant, cropped head, cropped ears, cropped trunk, cropped feet, trunk outside frame, camera shake, abrupt zoom, cuts, fade, cartoon, painting, blurred animal, flickering, text, watermark, side view, profile view, rear view, back view, turning away, turning sideways, transparent elephant, translucent body, ghosted body, overlapping elephants, duplicated body",
+  "audio_negative": "",
+  "image_guidance": 5.0,
+  "audio_guidance": 10.0,
+  "consensus_audio_weight": 0.98,
+  "coupling_start": 0.5,
+  "coupling_end": 1.0,
+  "coupling_every": 3,
+  "video_feedback_gain": 1.0,
+  "video_feedback_max_rms": 0.5,
+  "audio_feedback_gain": 0.25,
+  "audio_feedback_max_rms": 0.5,
+  "vocoder_device": "cpu",
+  "shift": 5.0,
+  "fps": 25,
+  "coupling_enabled": true,
+  "pixel_proposal": {
+    "steps": 12,
+    "max_rms": 0.25,
+    "attempts": 6,
+    "regularization": 0.002
+  },
+  "diagnostic_video_checkpoints": true,
+  "continuation": {
+    "prefix_native": "outputs/ten-second/elephant-v6-causal-front/native",
+    "prefix_frames": 125,
+    "generated_frames": 129
+  }
+}

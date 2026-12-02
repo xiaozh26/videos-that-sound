@@ -1,0 +1,8 @@
+{
+  "source": "outputs/joint-action-refinements/racing_car/seed_8201",
+  "status": "revised action candidate; user inspection pending",
+  "note": "Fixed-camera approach, turn and pass across the frame. A specific hardtop prompt keeps a roof more consistently than the first revision; body details and wheel geometry still fluctuate.",
+  "source_manifest_sha256": "011dde50752a0ba1cceeb45f3374fbbd75b6bfe2f94be3420e1a485daecd1b55",
+  "canonical_pixels_changed": false,
+  "audio_redecoded_from_pixels": false
+}

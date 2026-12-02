@@ -1,0 +1,39 @@
+{
+  "height": 512,
+  "width": 896,
+  "frames": 125,
+  "seed": 45,
+  "audio_noise_seed": 8202,
+  "audio_noise_dtype": "float16",
+  "audio_width": 1024,
+  "audio_owned_start": 0,
+  "steps": 50,
+  "prompt": {
+    "name": "airplane_joint_approach_prefix_for_i2v_continuation",
+    "image": "One silver passenger jet rapidly approaches a stationary seaside camera from medium distance, growing much larger as it flies from the lower-left sky toward the center. Its wingspan more than doubles during this opening approach, with clear forward travel and changing perspective. A wide upward-looking shot from a rocky sea cliff includes a small unmoving rock ledge at the bottom edge and a strip of ocean below the open sky. Balanced natural daylight. The aircraft has two underwing engines and retracted landing gear. Keep one coherent aircraft on a continuous flight path, visibly closing the distance throughout.",
+    "audio": "A jet airplane flying overhead."
+  },
+  "image_negative": "stationary aircraft, frozen airplane, hovering, unchanging apparent size, plane staying centered, camera tracking, camera following the aircraft, camera panning, camera zoom, camera orbit, camera shake, moving foreground rock, moving coastline, cuts, teleporting, reversing direction, sideways sliding without perspective change, duplicated aircraft, translucent second aircraft, doubled fuselage, ghosted wings, detached wings, changing aircraft design, warped fuselage, extra wings, missing engines, propellers, extended landing gear, barrel roll, tumbling, cartoon, painting, flickering, severe blur, text, watermark",
+  "audio_negative": "",
+  "image_guidance": 5.0,
+  "audio_guidance": 10.0,
+  "consensus_audio_weight": 0.98,
+  "coupling_start": 0.5,
+  "coupling_end": 1.0,
+  "coupling_every": 3,
+  "video_feedback_gain": 1.0,
+  "video_feedback_max_rms": 0.5,
+  "audio_feedback_gain": 0.25,
+  "audio_feedback_max_rms": 0.5,
+  "vocoder_device": "cpu",
+  "shift": 5.0,
+  "fps": 25,
+  "coupling_enabled": true,
+  "pixel_proposal": {
+    "steps": 12,
+    "max_rms": 0.25,
+    "attempts": 6,
+    "regularization": 0.002
+  },
+  "diagnostic_video_checkpoints": true
+}

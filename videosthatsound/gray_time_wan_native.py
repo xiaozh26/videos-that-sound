@@ -9,6 +9,7 @@ import json
 import math
 import os
 from pathlib import Path
+import subprocess
 import time
 from datetime import datetime, timezone
 
@@ -24,6 +25,8 @@ from .joint_helpers import (epsilon_with_clean_delta, transport_metrics, bounded
     clean_from_epsilon, contact, CoupledWan, audio_times_for_flow, ddim_arbitrary_step,
     shifted_flow_schedule, flow_equivalent_alpha, project_audio_rgb)
 from .wan_native import flow_clean_from_velocity, flow_velocity_from_clean, flow_euler_step
+from .temporal_window import (validate_temporal_window, fuse_window_velocities,
+    causal_window_velocities, causal_window_plan)
 
 
 def validate_config(cfg):
@@ -41,16 +44,57 @@ def validate_config(cfg):
         raise ValueError('Invalid coupling interval')
     if type(cfg['coupling_enabled']) is not bool or type(cfg['coupling_every']) is not int or cfg['coupling_every'] < 1:
         raise ValueError('Invalid coupling setting')
+    if type(cfg.get('diagnostic_video_checkpoints', False)) is not bool:
+        raise ValueError('diagnostic_video_checkpoints must be a boolean')
     for name in ('video', 'audio'):
         gain, cap = cfg[name+'_feedback_gain'], cfg[name+'_feedback_max_rms']
         if not math.isfinite(gain) or not 0 < gain <= 1 or not math.isfinite(cap) or cap <= 0:
             raise ValueError('Invalid bounded native feedback')
+    if 'video_temporal_window' in cfg:
+        validate_temporal_window(cfg['video_temporal_window'], (cfg['frames']-1)//4+1)
     return layout, owned_width
 
 
 def read_video(rgb, layout):
     # Same arithmetic grayscale used at export, before ordinary PNG rounding.
     return readout_native_rgb(rgb, layout)
+
+
+def write_clean_forecast_checkpoint(preview, directory, *, step, fps):
+    """Silent 8-bit display only, reusing the existing grayscale forecast array.
+
+No model call, random draw, canonical-frame export or audio decoding occurs.
+The supplied array is the same CPU array used for the checkpoint contact sheet.
+"""
+    directory = Path(directory)
+    if (preview.ndim != 4 or preview.shape[-1] != 3 or min(preview.shape[:3]) < 1
+            or preview.shape[1] % 2 or preview.shape[2] % 2
+            or type(step) is not int or step < 1 or not math.isfinite(float(fps)) or float(fps) <= 0):
+        raise ValueError('Invalid clean-forecast display geometry, step or frame rate')
+    gray = preview[..., 0]
+    if not np.isfinite(gray).all():
+        raise ValueError('Clean-forecast display pixels must be finite')
+    pixels = np.ascontiguousarray(np.rint(np.clip(gray, 0, 1) * 255).astype(np.uint8))
+    path = directory/f'step_{step:04d}_intermediate_clean_forecast_silent.mp4'
+    metadata = path.with_suffix('.json')
+    if path.exists() or metadata.exists():
+        raise FileExistsError('Refusing to overwrite a clean-forecast diagnostic')
+    label = 'Intermediate clean forecast; silent diagnostic, not final frames or decoded audio'
+    command = ['ffmpeg', '-v', 'error', '-nostdin', '-n', '-f', 'rawvideo', '-pixel_format', 'gray',
+        '-video_size', f'{pixels.shape[2]}x{pixels.shape[1]}', '-framerate', str(fps), '-i', 'pipe:0',
+        '-an', '-c:v', 'libx264', '-preset', 'fast', '-crf', '18', '-threads', '2',
+        '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-metadata', f'title={label}', str(path)]
+    subprocess.run(command, input=pixels.tobytes(), capture_output=True, check=True)
+    record = {'kind': 'intermediate_clean_forecast_display', 'label': label,
+        'step_one_based': step, 'video': path.name, 'frames': pixels.shape[0],
+        'height': pixels.shape[1], 'width': pixels.shape[2], 'fps': float(fps),
+        'seconds': pixels.shape[0]/float(fps), 'display_bits': 8,
+        'source': 'Already computed grayscale clean-forecast array used for the contact sheet',
+        'extra_model_decode': False, 'final_generated_frames': False,
+        'has_audio': False, 'soundtrack_decoded': False, 'canonical_reconstruction_source': False,
+        'video_sha256': hashlib.sha256(path.read_bytes()).hexdigest()}
+    metadata.write_text(json.dumps(record, indent=2)+'\n')
+    return record
 
 
 def feedback(model, clean_v, clean_a, layout, cfg, owned_width):
@@ -92,6 +136,8 @@ def run(cfg, out):
     if not torch.cuda.is_available():
         raise RuntimeError('Generation requires a CUDA GPU; select it with CUDA_VISIBLE_DEVICES')
     layout, owned_width = validate_config(cfg)
+    window_config = (validate_temporal_window(cfg['video_temporal_window'], (cfg['frames']-1)//4+1)
+                     if 'video_temporal_window' in cfg else None)
     out = Path(out).resolve()
     if out.exists() or not out.is_relative_to(ROOT):
         raise ValueError('Use a new project output')
@@ -99,6 +145,7 @@ def run(cfg, out):
     (out/'source_snapshot').mkdir()
     (out/'checkpoints').mkdir()
     sources = ['videosthatsound/gray_time_wan_native.py', 'videosthatsound/gray_time_adapter.py', 'videosthatsound/gray_time_native_view.py', 'videosthatsound/gray_time_native_export.py', 'videosthatsound/gray_time_export.py', 'videosthatsound/joint_helpers.py', 'videosthatsound/wan_native.py', 'videosthatsound/models.py', 'videosthatsound/representation.py', 'videosthatsound/inference_inputs.py', 'videosthatsound/audio_gain.py', 'videosthatsound/audio_level.py', 'videosthatsound/color_frames.py', 'videosthatsound/vendor_hifigan.py']
+    sources.append('videosthatsound/temporal_window.py')
     hashes = {}
     for name in sources:
         data = (ROOT/name).read_bytes()
@@ -108,7 +155,16 @@ def run(cfg, out):
     guard = install_reference_read_guard(ROOT, out)
     torch.set_num_threads(4)
     model = CoupledWan(audio_enabled=True)
-    positive, negative = model.video.text_context(cfg['prompt']['image'], cfg.get('image_negative', ''), offload=True)
+    if window_config is None:
+        positive, negative = model.video.text_context(cfg['prompt']['image'], cfg.get('image_negative', ''), offload=True)
+    else:
+        window_contexts = []
+        for index, prompt in enumerate(window_config['prompts']):
+            positive, phase_negative = model.video.text_context(prompt, cfg.get('image_negative', ''),
+                offload=index == len(window_config['prompts'])-1)
+            window_contexts.append(positive)
+            if index == 0:
+                negative = phase_negative
     ae = model.audio.embeddings(cfg['prompt']['audio'], cfg.get('audio_negative', ''))
     model.video.prepare_denoiser()
     torch.cuda.empty_cache()
@@ -126,7 +182,19 @@ def run(cfg, out):
     with (out/'sampling_trace.jsonl').open('w') as stream:
         for k in range(cfg['steps']):
             sigma, sigma_next = sigmas[k], sigmas[k+1]
-            velocity = model.video.predict_velocity(z, sigma*1000, positive, negative, guidance_scale=cfg['image_guidance'])
+            if window_config is None:
+                velocity = model.video.predict_velocity(z, sigma*1000, positive, negative, guidance_scale=cfg['image_guidance'])
+            elif window_config.get('mode', 'blend') == 'causal_overlap':
+                velocity = causal_window_velocities(z,
+                    lambda window, index, known: model.video.predict_velocity(window, sigma*1000,
+                        window_contexts[index], negative, guidance_scale=cfg['image_guidance'],
+                        known_prefix=known), sigma,
+                    latent_frames=window_config['latent_frames'], stride=window_config['stride'])
+            else:
+                velocity = fuse_window_velocities(z,
+                    lambda window, index: model.video.predict_velocity(window, sigma*1000,
+                        window_contexts[index], negative, guidance_scale=cfg['image_guidance']),
+                    latent_frames=window_config['latent_frames'], stride=window_config['stride'])
             clean_v = flow_clean_from_velocity(z, velocity, sigma)
             ta = aligned[k]
             progress = k/max(cfg['steps']-1, 1)
@@ -162,12 +230,25 @@ def run(cfg, out):
                 'coupling_active': active, 'consensus': diagnostic,
                 'persistent_native_states': 2, 'video_solver_updates': 1,
                 'audio_solver_updates': int(ta is not None), 'seconds': time.perf_counter()-begin}
+            if window_config is not None:
+                row['video_velocity_prediction_windows'] = len(window_config['starts'])
+                if window_config.get('mode', 'blend') == 'causal_overlap':
+                    row['video_window_mode'] = 'causal_overlap'
             trace.append(row)
             stream.write(json.dumps(row, allow_nan=False)+'\n')
             stream.flush()
             if k == 0 or (k+1) % 10 == 0:
                 preview = native_rgb_view(model.decode_video(clean_v), layout).mean(-1, keepdim=True).expand(-1, -1, -1, 3).cpu().numpy()
                 contact(out/'checkpoints'/f'step_{k+1:04d}.jpg', preview, 'current grayscale clean forecast')
+                if cfg.get('diagnostic_video_checkpoints', False) and (k+1) % 10 == 0:
+                    try:
+                        checkpoint = write_clean_forecast_checkpoint(preview, out/'checkpoints',
+                            step=k+1, fps=layout.fps_fraction)
+                        print(json.dumps({'diagnostic_clean_forecast': checkpoint}), flush=True)
+                    except (OSError, subprocess.CalledProcessError) as error:
+                        # A display-only diagnostic must not discard a costly generation.
+                        print(json.dumps({'diagnostic_clean_forecast_failed': k+1,
+                            'error': str(error), 'sampling_continues': True}), flush=True)
                 print(json.dumps({'step': k, 'coupled': active, 'seconds': time.perf_counter()-begin}), flush=True)
     np.save(out/'final_latent.npy', z.cpu().numpy())
     final = model.decode_video(z).cpu().numpy()
@@ -209,6 +290,34 @@ def run(cfg, out):
             'Different native model coordinates use approximate codec feedback, not a proven joint posterior.',
             'Timing/source fidelity does not establish perceptual tiger identity or mouth-event synchronization.',
             'MP4 is a lossy display copy; PNGs are the authoritative grayscale spectrograms.']}
+    if window_config is not None:
+        manifest['video_temporal_window'] = {
+            **window_config,
+            'experimental': True,
+            'weighting': 'min(j+1, latent_frames-j), normalized by the sum at each global latent time',
+            'same_global_latent_for_all_windows': True,
+            'independent_noise_or_persistent_state_per_window': False,
+            'global_video_solver_updates_per_step': 1,
+            't5_phase_contexts_cached_before_sampling': True,
+            'negative_prompt_policy': 'The unchanged image_negative or native fallback is shared by all phases',
+            'temporal_positions': 'Native local temporal positions per model call, blended at global latent indices',
+            'full_video_audio_feedback_unchanged': True,
+            'rgb_frame_stitching_or_terminal_spectrum_projection': False,
+            'motion_quality_improvement_proven': False,
+        }
+        manifest['limitations'].append(
+            'Temporal-window velocity fusion is experimental; phase continuity and improved motion require visual review.')
+        if window_config.get('mode', 'blend') == 'causal_overlap':
+            manifest['video_temporal_window'].update(
+                weighting='None: each global latent slice is owned by the earliest window that reaches it',
+                ownership=causal_window_plan(z.shape[1], window_config['latent_frames'], window_config['stride']),
+                known_prefix='Fresh same-step clean forecast from already-owned global latent slices; token time zero',
+                prefix_velocity_outputs_discarded=True,
+                global_frames_fixed_or_audio_feedback_masked=False,
+                temporal_positions='Native local temporal positions per call; only newly owned suffix velocities enter the global update',
+                conditioning_status='Experimental teacher-forced native context, not a supported or guaranteed joint posterior')
+            manifest['limitations'].append(
+                'Multi-frame clean-latent prefix conditioning extends the official TI2V first-frame mechanism; distribution compatibility and motion quality are unproven.')
     (out/'manifest.json').write_text(json.dumps(manifest, indent=2, allow_nan=False)+'\n')
     print(json.dumps({'out': str(out), 'seconds': manifest['seconds'], 'final_gap_rms': final_gap}), flush=True)
     return manifest
