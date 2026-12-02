@@ -6,11 +6,11 @@ We started from [Images That Sound](https://ificl.github.io/images-that-sound/),
 
 The model combines pretrained **Wan2.2-TI2V-5B** for video, **Auffusion** for sound guidance, and the original **HiFi-GAN** vocoder for decoding. We keep their weights frozen and change how they interact during generation. There is no separately trained project checkpoint to download: the working model is this inference pipeline, its configs, and the pinned pretrained weights in `models.lock.json`.
 
-## Watch how we decode the sound
+## Watch how we generate the video and decode its sound
 
-[![Animated walkthrough of pixel averaging, filtering, resampling, and soundtrack decoding](demos/decode-preview.gif)](demos/decode-explainer.mp4)
+[![Animated walkthrough of joint video generation and sound reconstructed from grayscale frames](demos/decode-preview.gif)](demos/decode-explainer.mp4)
 
-**[Play the full explanation video with sound](demos/decode-explainer.mp4)** — 52 seconds, English, no voiceover. The animated preview above is silent. The video shows real pixel averaging, frame concatenation, filtering, why we select every 112th column, and the complete spectrogram playing with a moving cursor.
+**[Play the full explanation video with sound](demos/decode-explainer.mp4)** — 78 seconds, English, no voiceover. The animated preview above is silent. Follow the actual train run from text prompts and starting noise through joint denoising, spectral feedback, and saved grayscale frames. Then see how those frames become the soundtrack, including pixel averaging, filtering, the 112-column calculation, and the complete spectrogram playing with a moving cursor.
 
 ## Watch the results
 

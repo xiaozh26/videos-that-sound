@@ -90,6 +90,12 @@ A short end-to-end installation check then ran on a second RTX A6000 using the v
 
 All eight uploaded lossless release assets also matched GitHub's recorded SHA-256 digests and expected sizes.
 
+## Generation and decoding walkthrough
+
+The updated explanation video is 78 seconds, 1,950 frames at 25 fps, and 1920 × 1080. Its generation section uses the actual train prompts, saved starting-noise slices, video predictions from steps 1, 10, 20, 30, 40 and 50, and the recorded feedback arrays from step 50. The displayed temporary target matches `0.98 * current_audio + 0.02 * current_video` from those arrays. The captions distinguish clean predictions, temporary feedback, and final saved frames.
+
+The only sound is the verified train waveform, played at 0–4.96 and 73.04–78 seconds. The pre-AAC copies match the frame-derived source exactly, and the interval between them is silent. Five measurements of the final spectrum cursor match its expected playback position within one pixel. The README's silent animated preview contains 390 frames at 5 fps and covers the same 78 seconds.
+
 ## Environment scope
 
 The pinned primary dependencies, model revisions, and file hashes are recorded in the repository. Transitive Python dependencies are resolved during installation; the environment is not an immutable container image. Local setup logs, the installed package list, environment checks, and reconstruction evidence are retained under `.cache/qa/`, which is excluded from Git.

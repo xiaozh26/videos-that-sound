@@ -240,20 +240,20 @@
   "explainer": {
     "video": {
       "filename": "decode-explainer.mp4",
-      "bytes": 7734838,
-      "sha256": "8d26ba76be02e94b3609973f91b99063c0b931a279eb03ede709529b465c255d"
+      "bytes": 8381569,
+      "sha256": "1010c2a12c225b145add2b4997aa02d5daebbfe436660818c82f5f2366fe2d17"
     },
-    "duration_seconds": 52,
+    "duration_seconds": 78,
     "fps": 25,
     "width": 1920,
     "height": 1080,
     "language": "English",
     "voiceover": false,
     "music": false,
-    "description": "Shows 2x2 pixel averaging, frame concatenation, actual horizontal filtering, the 112-column rate calculation, column selection, and complete-spectrogram playback.",
+    "description": "Shows the actual joint generation process from prompts and noise, saved clean video predictions, temporary spectral feedback inside denoising, final grayscale frames, and their complete soundtrack reconstruction.",
     "why112_seconds": [
-      28,
-      34
+      54,
+      60
     ],
     "audio_intervals_seconds": [
       [
@@ -261,18 +261,35 @@
         4.96
       ],
       [
-        47.04,
-        52
+        73.04,
+        78
       ]
     ],
     "audio_source": "The train example, reconstructed from its actual canonical grayscale pixels.",
-    "not_a_52_second_generated_clip": true,
     "animated_preview": {
       "filename": "decode-preview.gif",
-      "bytes": 4177252,
-      "sha256": "c07d200d7afeb589c287e64ad09340f3b8296799fc1ae4a0052fdea73ec793b4",
+      "bytes": 4431536,
+      "sha256": "23d647b108a07904f179578c239f3c4e75526cebcf59b6e52c3565da1e03af4a",
       "audio": false,
       "purpose": "Visible animated README preview linking to the full explanation video with sound."
-    }
+    },
+    "generation_section_seconds": [
+      5,
+      31
+    ],
+    "decoding_section_seconds": [
+      31,
+      78
+    ],
+    "generation_prediction_steps": [
+      1,
+      10,
+      20,
+      30,
+      40,
+      50
+    ],
+    "generation_feedback_step": 50,
+    "explanatory_video_not_a_long_generated_demo": true
   }
 }
