@@ -1,0 +1,33 @@
+{
+  "source_anchor_native": {
+    "saved_anchor_rgb_vs_independent_preprocess_bitexact": true,
+    "saved_anchor_latent_vs_independent_encode_bitexact": true,
+    "final_first_latent_vs_independent_encode_bitexact": true,
+    "final_first_latent_vs_saved_anchor_bitexact": true,
+    "full_terminal_rgb_bitexact": true,
+    "original_reference_hash_matches": true,
+    "preprocessed_reference_hash_matches": true,
+    "passed": true,
+    "identity_approved": false,
+    "audio_quality_approved": false
+  },
+  "source_proof_sha256": "d6d0625216f0d5247974f2c991b88aea4c58b230c1c1495a058191e9aa1cefee",
+  "png_audio_container": {
+    "canonical_png_all_grayscale": true,
+    "native_rgb_to_png_bitexact": true,
+    "png_only_raw_audio_bitexact": true,
+    "png_only_playback_audio_bitexact": true,
+    "png_only_pcm16_audio_bitexact": true,
+    "ffv1_pixels_bitexact": true,
+    "ffv1_float_audio_bitexact": true,
+    "timestamps_match": true,
+    "audio_packets_continuous": true,
+    "passed": true
+  },
+  "pixel_proof_sha256": "1a2292e44424943eb4508a6cba2ea6c12d39fa644a1cb9dd49eb55e04e8b18df",
+  "ordered_rgb16_pixels_sha256": "2c04d54d30f3ebe4cdfc6b0aaed82cbdfba73d9c2fbf7829c8e89bd41ab2933f",
+  "portable_reference_pixels_bitexact": true,
+  "actual_conditioning_pixels_sha256": "635201ee639fe7cc1f07dbaeafe65e94b7ce7f43df12c86d0f8976571cf3b396",
+  "portable_conditioning_pixels_sha256": "635201ee639fe7cc1f07dbaeafe65e94b7ce7f43df12c86d0f8976571cf3b396",
+  "scope": "Archived exact reconstruction checks; perceptual judgments are separate."
+}

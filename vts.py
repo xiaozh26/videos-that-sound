@@ -79,6 +79,10 @@ def generate(args):
     config=json.loads(config_path.read_text())
     if 'continuation' in config:
         raise ValueError('This is a continuation configuration. Use scripts/continue_joint.py --config PATH --out OUTPUT, not vts.py generate.')
+    if config.get('method') == 'joint_gradtts_reference_v1':
+        raise ValueError('This is a speech/reference configuration. Use scripts/generate_speech_reference.py --config PATH --out OUTPUT.')
+    if 'reference' in config:
+        raise ValueError('This is a reference-image configuration. Use scripts/generate_reference.py --config PATH --out OUTPUT, not vts.py generate.')
     from videosthatsound.gray_time_wan_native import run, validate_config
     if args.visual_prompt:
         if 'video_temporal_window' in config:
@@ -200,7 +204,7 @@ def main():
     p=sub.add_parser('doctor',help='Check the pinned environment and tools.')
     p.add_argument('--cpu',action='store_true')
     p=sub.add_parser('download-models',help='Download and verify pinned pretrained weights and Wan source.')
-    p.add_argument('--only',choices=['all','vocoder'],default='all')
+    p.add_argument('--only',choices=['all','vocoder','wan'],default='all')
     p=sub.add_parser('generate',help='Generate a new joint video and its frame-derived soundtrack.')
     p.add_argument('--demo',choices=['tiger','train','dog','wave'],default='tiger')
     p.add_argument('--config',type=Path,help='Use a custom JSON config instead of a bundled demo.')

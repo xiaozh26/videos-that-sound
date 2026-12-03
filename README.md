@@ -2,15 +2,32 @@
 
 Our CS180 project explores a simple idea: can a moving video also carry its own sound in the brightness of its frames?
 
-We started from [Images That Sound](https://ificl.github.io/images-that-sound/), where an image also works as a spectrogram. We wanted to bring that idea to video while keeping recognizable subjects, real motion, and a continuous soundtrack. This repo contains the current grayscale pipeline, seven short demos, three longer demos, and a clearly separated archive of an earlier unsuccessful car experiment.
+We started from [Images That Sound](https://ificl.github.io/images-that-sound/), where an image also works as a spectrogram. We wanted to bring that idea to video while keeping recognizable subjects, real motion, and a continuous soundtrack. This repo contains seven short environmental-sound demos, a reference-conditioned English speech demo, three longer demos, and a clearly separated archive of an earlier unsuccessful car experiment.
 
-The model combines pretrained **Wan2.2-TI2V-5B** for video, **Auffusion** for sound guidance, and the original **HiFi-GAN** vocoder for decoding. We keep their weights frozen and change how they interact during generation. There is no separately trained project checkpoint to download: the working model is this inference pipeline, its configs, and the pinned pretrained weights in `models.lock.json`.
+Both current branches use pretrained **Wan2.2-TI2V-5B** for video. The environmental-sound branch uses **Auffusion** and its original **HiFi-GAN** decoder. The speech branch uses **Grad-TTS** and its matching speech **HiFi-GAN**, with an adapted grayscale readout. Grad-TTS speaks supplied text; it does not replace the environmental-sound model. We keep the model weights frozen and change how the models interact during generation. The working model is this inference pipeline, its configs, and pinned pretrained weights, rather than a separately trained project checkpoint. The baseline weights are in `models.lock.json`; the optional speech setup is pinned in `scripts/setup_speech.py`.
+
+## English speech from a reference image
+
+[![Professor speaking with a grayscale-frame soundtrack](demos/speech/professor-male-poster.png)](demos/speech/professor-male.mp4)
+
+**[Play the male-voice professor demo](demos/speech/professor-male.mp4)** — 4.96 seconds. A supplied image conditions the appearance, and the generated grayscale frames carry the speech: “In this project, every video frame carries both a picture and a piece of sound.” The voice is a generic pretrained male speaker, not a recording or clone of the person in the image.
+
+The video and speech states denoise together. The final soundtrack is reconstructed from saved grayscale PNGs, without reading the sentence, reference photo or internal speech state during decoding. Visible spectral bands, some hand blur and opening streaks remain; exact lip synchronization is not claimed.
+
+The [speech guide](docs/speech-demo.md) explains the changed readout and gives generation and verification commands. For a CPU-only frame-decoding demo:
+
+```bash
+bash scripts/setup.sh --cpu
+.venv/bin/python scripts/decode_speech_demo.py
+```
+
+This downloads the pinned speech assets and lossless demo, extracts the video pixels, reconstructs the sound, and only then opens the archived waveform for comparison. It writes `outputs/professor-male-decoded/redecoded.mp4` and a verification report.
 
 ## Watch how we generate the video and decode its sound
 
 [![Animated walkthrough of joint video generation and sound reconstructed from grayscale frames](demos/decode-preview.gif)](demos/decode-explainer.mp4)
 
-**[Play the full explanation video with sound](demos/decode-explainer.mp4)** — 78 seconds, English, no voiceover. The animated preview above is silent. Follow the actual train run from text prompts and starting noise through joint denoising, spectral feedback, and saved grayscale frames. Then see how those frames become the soundtrack, including pixel averaging, filtering, the 112-column calculation, and the complete spectrogram playing with a moving cursor.
+**[Play the full explanation video with sound](demos/decode-explainer.mp4)** — 78 seconds, English, no voiceover. This walkthrough covers the environmental-sound branch. The animated preview above is silent. Follow the actual train run from text prompts and starting noise through joint denoising, spectral feedback, and saved grayscale frames. Then see how those frames become the soundtrack, including pixel averaging, filtering, the 112-column calculation, and the complete spectrogram playing with a moving cursor. The speech branch's additional frequency and time adaptation is described in the [speech guide](docs/speech-demo.md).
 
 ## Watch the results
 

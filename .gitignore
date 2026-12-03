@@ -3,6 +3,8 @@
 models/
 outputs/
 third_party/Wan2.2
+third_party/Grad-TTS
+third_party/gradtts-*
 __pycache__/
 *.py[cod]
 .pytest_cache/

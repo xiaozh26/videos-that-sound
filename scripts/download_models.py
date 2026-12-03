@@ -19,7 +19,10 @@ def digest(path):
 def download(which='all'):
     from huggingface_hub import snapshot_download
     lock = json.loads((ROOT/'models.lock.json').read_text())
-    selected = ['auffusion'] if which == 'vocoder' else list(lock['models'])
+    if which not in ('all', 'vocoder', 'wan'):
+        raise ValueError('Choose all, vocoder, or wan')
+    selected = (['auffusion'] if which == 'vocoder' else
+                ['wan22_ti2v5b'] if which == 'wan' else list(lock['models']))
     for name in selected:
         model = lock['models'][name]
         files = {k:v for k,v in model['files'].items()
@@ -43,7 +46,7 @@ def download(which='all'):
         manifest_path.write_text(json.dumps({'repo':model['repo'],'revision':model['revision'],
                                             'files':combined},indent=2)+'\n')
         print(f'Verified {name}: {len(files)} files.',flush=True)
-    if which == 'all':
+    if which in ('all', 'wan'):
         source = lock['wan_source']
         destination = ROOT/source['directory']
         if not destination.exists():
@@ -65,5 +68,5 @@ def download(which='all'):
 
 if __name__ == '__main__':
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--only',choices=['all','vocoder'],default='all')
+    p.add_argument('--only',choices=['all','vocoder','wan'],default='all')
     download(p.parse_args().only)

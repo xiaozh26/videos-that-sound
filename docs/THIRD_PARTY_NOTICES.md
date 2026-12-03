@@ -31,11 +31,19 @@ The audio prior and pretrained vocoder come from [Auffusion-Full-no-adapter](htt
 - See the [pinned upstream model card](https://huggingface.co/auffusion/auffusion-full-no-adapter/blob/a75ebf2e22d76f8b3cdafcd2a42fd4abba43f7ec/README.md) and [license text](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode).
 - Our model download instructions identify the upstream checkpoint and preserve its model card. The repository does not relabel these pretrained weights as MIT or Apache-licensed weights.
 
+## Grad-TTS speech branch
+
+The optional speech branch uses the official [Grad-TTS implementation](https://github.com/huawei-noah/Speech-Backbones/tree/7782c7a223dd25df47b4538698ee9756774e2924/Grad-TTS), its multi-speaker LibriTTS checkpoint, and its matching 80-mel/22.05-kHz HiFi-GAN. Source revision, checkpoint hashes and dependency hashes are pinned in `scripts/setup_speech.py`.
+
+The upstream source is MIT-licensed. The official checkpoint documentation does not clearly assign that same license to the pretrained weights, so we do not relabel or redistribute the weights. Setup downloads them from the official links. The training-only Cython alignment import is made lazy for inference; neural inference operations remain unchanged. The generic pretrained speech voice is not a clone of the person in the reference image. See [the speech setup guide](speech-setup.md).
+
 ## Demonstrations
 
 The four short videos are generated outputs of this pipeline. Their prompts, seeds, model revisions, and file hashes are recorded in [`demos/manifest.json`](../demos/manifest.json). The explanatory video uses the train's actual generated frames and reconstructed sound.
 
 The three longer examples use the same pinned pretrained models with an image-conditioned continuation. Their prompts and provenance are in [`demos/ten-second/manifest.json`](../demos/ten-second/manifest.json).
+
+The reference-conditioned English speech demo is a separate branch under [`demos/speech/`](../demos/speech/), with its own matching decoder and pixel readout. Its reference crop was supplied for the project. It is not represented as a real recording of the depicted person's speech.
 
 The MP4s are convenient viewing copies. Optional lossless archives preserve the actual grayscale pixels used by the decoder. They are listed separately in [`demos/canonical-assets.json`](../demos/canonical-assets.json), with hashes and the fixed timeline metadata needed for independent reconstruction.
 

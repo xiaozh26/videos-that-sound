@@ -1,0 +1,47 @@
+{
+  "height": 512,
+  "width": 896,
+  "frames": 125,
+  "seed": 54,
+  "audio_noise_seed": 37,
+  "steps": 50,
+  "prompt": {
+    "name": "professor_joint_gradtts_male_v1",
+    "image": "The person in the supplied image remains the same recognizable professor throughout this medium close shot: the same thin-rimmed glasses, receding light gray-blond hair, face shape, shoulder width and light checked shirt. Keep his existing microphone in the same hand and preserve both visible hands and upper-body proportions. The professor speaks naturally into the microphone, with small changing mouth shapes, subtle blinking and breathing, a gentle head turn and one brief free-hand gesture before relaxing. Preserve the lecture-stage setting and initial framing. The camera stays stationary, no zoom or cut. No visible animals. Do not invent unseen legs or a full-body view.",
+    "audio": "In this project, every video frame carries both a picture and a piece of sound."
+  },
+  "image_negative": "different person, generic replacement face, changing face shape, face morphing, different glasses, missing glasses, different hairline, beard, changing clothing, extra fingers, fused hands, duplicate person, duplicate microphone, large gestures, running, dancing, full body, invented legs, camera movement, zoom, cuts, cartoon, animal face, dog, tiger, mouth roaring, subtitles, watermark",
+  "image_guidance": 5.0,
+  "consensus_audio_weight": 0.98,
+  "coupling_start": 0.4,
+  "coupling_end": 1.0,
+  "coupling_every": 3,
+  "video_feedback_gain": 1.0,
+  "video_feedback_max_rms": 0.65,
+  "audio_feedback_gain": 0.25,
+  "audio_feedback_max_rms": 0.5,
+  "vocoder_device": "cpu",
+  "shift": 5.0,
+  "fps": 25,
+  "coupling_enabled": true,
+  "pixel_proposal": {
+    "steps": 12,
+    "max_rms": 0.25,
+    "attempts": 6,
+    "regularization": 0.002
+  },
+  "diagnostic_video_checkpoints": true,
+  "reference": {
+    "image": "demos/speech/professor-reference.png",
+    "sha256": "9e163e82a8499e37efa714311aa250ee5953275111e66aaef8a84b0105f291c7",
+    "crop_box": null,
+    "resize": "lanczos"
+  },
+  "method": "joint_gradtts_reference_v1",
+  "speech": {
+    "manifest": "models/audio-quality/gradtts-7782c7a223dd/manifest.json",
+    "text": "In this project, every video frame carries both a picture and a piece of sound.",
+    "speaker_id": 0,
+    "temperature": 1.5
+  }
+}
