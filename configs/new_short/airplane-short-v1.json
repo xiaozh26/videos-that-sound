@@ -1,0 +1,39 @@
+{
+  "height": 512,
+  "width": 896,
+  "frames": 125,
+  "seed": 45,
+  "audio_noise_seed": 8202,
+  "audio_noise_dtype": "float16",
+  "audio_width": 1024,
+  "audio_owned_start": 0,
+  "steps": 50,
+  "prompt": {
+    "name": "jet_approach_and_bank",
+    "image": "One passenger jet flies rapidly toward a completely stationary camera beside a coastal runway. A medium-distance three-quarter frontal view begins with the complete airplane occupying about one quarter of the picture width. The same airplane approaches visibly, grows to over half the width, then banks smoothly and passes diagonally toward the right. Its nose, fuselage, wings and engine nacelles change perspective together along one continuous three-dimensional flight path. The bank exposes more of one wing and the underside while the landing gear stays retracted. A dark coastal hillside and textured gray sea remain fixed behind it, with only a narrow strip of softly overcast sky. Realistic aviation documentary photography, neutral daylight, one coherent aircraft, clear forward travel and natural aerodynamic motion.",
+    "audio": "A jet airplane flying overhead."
+  },
+  "image_negative": "tiny distant aircraft, stationary airplane, frozen wings, constant size, tracking camera, panning camera, zoom, repeated aircraft, doubled fuselage, extra wings, detached wings, helicopter, propeller, cropped airplane, large blank white sky, slide animation, morphing aircraft, cartoon, illustration, cuts, text, watermark",
+  "audio_negative": "",
+  "image_guidance": 5.0,
+  "audio_guidance": 10.0,
+  "consensus_audio_weight": 0.98,
+  "coupling_start": 0.4,
+  "coupling_end": 1.0,
+  "coupling_every": 3,
+  "video_feedback_gain": 1.0,
+  "video_feedback_max_rms": 0.65,
+  "audio_feedback_gain": 0.25,
+  "audio_feedback_max_rms": 0.5,
+  "vocoder_device": "cpu",
+  "shift": 5.0,
+  "fps": 25,
+  "coupling_enabled": true,
+  "pixel_proposal": {
+    "steps": 12,
+    "max_rms": 0.35,
+    "attempts": 6,
+    "regularization": 0.002
+  },
+  "diagnostic_video_checkpoints": true
+}

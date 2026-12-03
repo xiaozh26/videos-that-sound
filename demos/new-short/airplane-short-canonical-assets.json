@@ -1,0 +1,25 @@
+{
+  "schema": "environmental-canonical-assets-v1",
+  "repository": "xiaozh26/videos-that-sound",
+  "release_tag": "v0.2.2-demos",
+  "video": {
+    "filename": "airplane-short-exact.mkv",
+    "bytes": 70219654,
+    "sha256": "3500994bdf9693118ac46b223e7c08814744d66e66ee5789fea7afc06e787eeb",
+    "url": "https://github.com/xiaozh26/videos-that-sound/releases/download/v0.2.2-demos/airplane-short-exact.mkv"
+  },
+  "timeline": {
+    "filename": "airplane-short-timeline.json",
+    "bytes": 2746,
+    "sha256": "ed7d028e9b3b3c3fb989484b534414fe097bcd90ca217c7a3c345f04eb5c5b4c",
+    "url": "https://github.com/xiaozh26/videos-that-sound/releases/download/v0.2.2-demos/airplane-short-timeline.json"
+  },
+  "expected": {
+    "frames": 123,
+    "fps": 25,
+    "audio_samples": 78720,
+    "sample_rate": 16000,
+    "rgb48le_sha256": "c9f9b9f621f2e576384f0925dd94f046b8dd4f4c01e455c1c1243b62e5bbcef1"
+  },
+  "note": "Read only extracted lossless video pixels and the fixed timeline to reconstruct audio. The unchanged native source replay and nine canonical frame/audio/container checks passed; packaging reuses those frozen proofs without rerunning inference or decoding."
+}

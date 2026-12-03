@@ -2,7 +2,7 @@
 
 Our CS180 project explores a simple idea: can a moving video also carry its own sound in the brightness of its frames?
 
-We started from [Images That Sound](https://ificl.github.io/images-that-sound/), where an image also works as a spectrogram. We wanted to bring that idea to video while keeping recognizable subjects, real motion, and a continuous soundtrack. This repo contains eight short environmental-sound demos, a reference-conditioned English speech intro, three longer demos, and a clearly separated archive of an earlier unsuccessful car experiment.
+We started from [Images That Sound](https://ificl.github.io/images-that-sound/), where an image also works as a spectrogram. We wanted to bring that idea to video while keeping recognizable subjects, real motion, and a continuous soundtrack. This repo contains ten short environmental-sound demos, a reference-conditioned English speech intro, three longer demos, and a clearly separated archive of an earlier unsuccessful car experiment.
 
 Both current branches use pretrained **Wan2.2-TI2V-5B** for video. The environmental-sound branch uses **Auffusion** and its original **HiFi-GAN** decoder. The speech branch uses **Grad-TTS** and its matching speech **HiFi-GAN**, with an adapted grayscale readout. Grad-TTS speaks supplied text; it does not replace the environmental-sound model. We keep the model weights frozen and change how the models interact during generation. The working model is this inference pipeline, its configs, and pinned pretrained weights, rather than a separately trained project checkpoint. The baseline weights are in `models.lock.json`; the optional speech setup is pinned in `scripts/setup_speech.py`.
 
@@ -31,7 +31,7 @@ This downloads the pinned speech assets and lossless demo, extracts the video pi
 
 ## Watch the results
 
-Each demo is 4.96 seconds at 25 fps. Click a preview to open its MP4.
+These four original demos are 4.96 seconds at 25 fps. Click a preview to open its MP4.
 
 | Tiger | Train |
 | --- | --- |
@@ -45,9 +45,9 @@ Each demo is 4.96 seconds at 25 fps. Click a preview to open its MP4.
 
 The MP4s are convenient viewing copies. For exact reconstruction, use the lossless files attached to [release v0.1.0](https://github.com/xiaozh26/videos-that-sound/releases/tag/v0.1.0). The decoder command below downloads those files for you.
 
-### Four more short scenes
+### Six more short scenes
 
-These use the same joint generation and grayscale-frame decoder, with new prompts and seeds. Each lasts 4.96 seconds.
+These use the same joint generation and grayscale-frame decoder, with new prompts and seeds. The car, castle, birds and bear last 4.96 seconds; the airplane and pig last 4.92 seconds.
 
 | Racing car | Castle and cannon |
 | --- | --- |
@@ -59,9 +59,16 @@ These use the same joint generation and grayscale-frame decoder, with new prompt
 | [![Birds opening their beaks and wings](demos/new-short/forest-birds-poster.png)](demos/new-short/forest-birds.mp4) | [![Brown bear turning its head and opening its jaw](demos/new-short/brown-bear-poster.png)](demos/new-short/brown-bear.mp4) |
 | Head, beak and wing movement. | A head turn and widening jaw with a growling soundtrack. |
 
+| Airplane | Pig |
+| --- | --- |
+| [![Airplane approaching a coastal runway](demos/new-short/airplane-short-poster.png)](demos/new-short/airplane-short.mp4) | [![Pig turning its head and sniffing](demos/new-short/pig-poster.png)](demos/new-short/pig.mp4) |
+| A landing-style approach with visible size and perspective changes. | Head turns, sniffing and small posture adjustments. |
+
 The castle is a compact fortress, and the opening cannon sound does not have a clear matched visible flash. Fast bird movements sometimes blur or reach the frame edge; the car's close pass also crops its rear. The bear's mouth stays partly open at the end, and its growl is not unambiguously bear-specific. Spectral bands and brightness changes remain visible.
 
-The [generation guide](docs/new-short-demos.md) gives the commands for all four. Their [manifest](demos/new-short/manifest.json) records the actual prompts, seeds, hashes, and observed limitations; [verification results](demos/new-short/verification.json) record the separate source and soundtrack checks. The bear passes all nine PNG/audio/container checks, including exact soundtrack reconstruction from the saved frames. Its independent final-latent-to-RGB replay has a small unresolved numerical mismatch, so that source check is **not a pass**. The guide gives the measured errors and retries.
+The airplane approaches with its landing gear down; it does not complete the requested bank or flyby. Its opening is small and dark, and the sound is more generically engine-like in parts. The pig mostly sniffs in place rather than walking forward, with cropped opening hooves and pronounced brightness pulses. Automatic audio checks support pig sounds more consistently than jet sounds; they do not establish precise synchronization.
+
+The [generation guide](docs/new-short-demos.md) gives the commands for all six, including lossless frame-only decoding for the airplane, pig and bear. Their [manifest](demos/new-short/manifest.json) records the actual prompts, seeds, hashes, and observed limitations; [verification results](demos/new-short/verification.json) record the separate source and soundtrack checks. The airplane and pig each pass the original native-source check and all nine checks on their published frames, sound and lossless container. The bear also passes all nine PNG/audio/container checks, but its independent final-latent-to-RGB replay has a small unresolved numerical mismatch, so that source check is **not a pass**. The guide gives the measured errors and retries.
 
 These are lossy viewing copies. Generate the canonical PNGs with the supplied configs to repeat the exact-pixel decoding checks. A successful reconstruction check does not establish realistic sound or precise event synchronization.
 
@@ -135,7 +142,7 @@ The GPU setup pins PyTorch 2.4.1 with CUDA 12.1 and the FlashAttention build use
 
 ### Change the prompts
 
-There are ready-to-run configs for `tiger`, `train`, `dog`, and `wave`, plus the [four additional scenes](docs/new-short-demos.md). The visual and audio prompts are separate because they describe different parts of the same event.
+There are ready-to-run configs for `tiger`, `train`, `dog`, and `wave`, plus the [six additional scenes](docs/new-short-demos.md). The visual and audio prompts are separate because they describe different parts of the same event.
 
 For the longer airplane, elephant, and boat examples, follow the separate [opening-and-continuation recipe](docs/ten-second-demos.md).
 
@@ -177,7 +184,7 @@ Our main change is to let the video and audio models communicate during that pro
 4. **Build a shared target for this step.** The demo configs use `0.98 × audio prediction + 0.02 × video readout`. This is a target calculated from the current predictions; it is not a prerecorded sound or a fixed external spectrum.
 5. **Feed small corrections back into both branches.** We make bounded changes to the temporary clean predictions. We encode the original and corrected predictions with each model's own VAE, then use the difference between those encodings to adjust its latent update. Both branches then continue denoising.
 
-The default runs use 50 steps. Feedback starts halfway through the process and is applied every three steps, including the final eligible step. The castle and bear configs start earlier, at 40%, with larger correction caps. Letting the video form its basic composition first helped preserve a visible subject and motion. The correction strength is limited so a single update does not completely replace the model's prediction.
+The default runs use 50 steps. Feedback starts halfway through the process and is applied every three steps, including the final eligible step. The castle, bear, short airplane and pig configs start earlier, at 40%, with larger correction caps. Letting the video form its basic composition first helped preserve a visible subject and motion. The correction strength is limited so a single update does not completely replace the model's prediction.
 
 Wan uses a flow-matching update, while Auffusion uses a diffusion update. They also have different latent formats: 48 channels for Wan and 4 for Auffusion. We therefore keep **two native latent states** and exchange information through their decoded predictions. We do not average those incompatible latents together.
 
@@ -262,7 +269,7 @@ This is also an important difference from the original Images That Sound method.
 - **Sound quality:** tiger, train, and dog are more recognizable than the wave example. Exact reconstruction proves where the sound came from; it does not guarantee convincing audio or perfect synchronization with every visible motion.
 - **Representation:** the readout is deliberately lossy. It uses all the saved frame pixels, but it removes detail before audio decoding. Re-analyzing the generated waveform is not guaranteed to reproduce the original magnitude matrix exactly.
 
-The HQ export quantizes grayscale pixels before its area average. The short demos trim one opening frame; the longer demos trim one opening and four ending frames. The final readout is freshly computed from those saved pixels; it is not claimed to be bit-identical to the unquantized, full-length prediction used inside diffusion.
+The HQ export quantizes grayscale pixels before its area average. The short demos trim one opening frame; the short airplane and pig also trim one ending frame to remove an isolated visual artifact. The longer demos trim one opening and four ending frames. Each export freshly computes the full soundtrack from its retained pixels, rather than cropping an earlier WAV. It is not claimed to be bit-identical to the unquantized, full-length prediction used inside diffusion.
 
 See [validation notes](docs/VALIDATION.md) for the checks performed on this packaged version.
 
@@ -281,7 +288,7 @@ See [validation notes](docs/VALIDATION.md) for the checks performed on this pack
 | `videosthatsound/joint_continuation.py` | Image-conditioned continuation with a fixed joint prefix |
 | `models.lock.json` | Pretrained revisions, file sizes, and checksums |
 | `demos/` | Original short viewing clips, posters, prompts, and the decoding walkthrough |
-| `demos/new-short/` | Car, castle, birds and bear clips, prompts and verification records |
+| `demos/new-short/` | Six additional short clips, prompts and verification records |
 | `demos/speech/` | Current professor intro, reference image and speech verification records |
 | `demos/ten-second/` | Three longer viewing clips, prompts, provenance, and checks |
 | `archive/unsuccessful-image-diffusion-car/` | Isolated historical car method and failure analysis |

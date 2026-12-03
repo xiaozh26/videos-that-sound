@@ -1,0 +1,25 @@
+{
+  "schema": "environmental-canonical-assets-v1",
+  "repository": "xiaozh26/videos-that-sound",
+  "release_tag": "v0.2.2-demos",
+  "video": {
+    "filename": "pig-exact.mkv",
+    "bytes": 82306012,
+    "sha256": "ab8c1d4530a09b544b768fa32d4a578c5395b5e5c5238ddde4d65603b46bfe17",
+    "url": "https://github.com/xiaozh26/videos-that-sound/releases/download/v0.2.2-demos/pig-exact.mkv"
+  },
+  "timeline": {
+    "filename": "pig-timeline.json",
+    "bytes": 2746,
+    "sha256": "ed7d028e9b3b3c3fb989484b534414fe097bcd90ca217c7a3c345f04eb5c5b4c",
+    "url": "https://github.com/xiaozh26/videos-that-sound/releases/download/v0.2.2-demos/pig-timeline.json"
+  },
+  "expected": {
+    "frames": 123,
+    "fps": 25,
+    "audio_samples": 78720,
+    "sample_rate": 16000,
+    "rgb48le_sha256": "35041c79d6ca01b0085ff9f41f72eef10c34700bad749d38eb5df64fe403991c"
+  },
+  "note": "Read only extracted lossless video pixels and the fixed timeline to reconstruct audio. The unchanged native source replay and nine canonical frame/audio/container checks passed; packaging reuses those frozen proofs without rerunning inference or decoding."
+}

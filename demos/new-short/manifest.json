@@ -1,9 +1,7 @@
 {
   "schema": "videos-that-sound-new-short-v1",
-  "description": "Current jointly generated grayscale model, four additional short scenes.",
-  "duration_seconds": 4.96,
+  "description": "Current jointly generated grayscale model, six additional short scenes.",
   "native_frames": 125,
-  "retained_frames": 124,
   "fps": 25,
   "sound_source": "Whole-track reconstruction from actual retained 16-bit grayscale PNGs.",
   "mp4_notice": "Lossy viewing copies. Exact reconstruction uses canonical generated PNGs and timeline.",
@@ -38,7 +36,11 @@
         "filename": "racing-car-poster.png",
         "source_retained_frame": 78,
         "sha256": "d7b21443e2285ad7c5419362e6bfe5cafcba46d957eec5cb0f01e2a571cb22f9"
-      }
+      },
+      "duration_seconds": 4.96,
+      "native_frames": 125,
+      "retained_frames": 124,
+      "fps": 25
     },
     "castle-cannon": {
       "title": "Castle cannon",
@@ -69,7 +71,11 @@
         "filename": "castle-cannon-poster.png",
         "source_retained_frame": 78,
         "sha256": "86225cd05f417b76f8507b5715bc956ee02a97e26518ef91df8c13e1deb7f262"
-      }
+      },
+      "duration_seconds": 4.96,
+      "native_frames": 125,
+      "retained_frames": 124,
+      "fps": 25
     },
     "forest-birds": {
       "title": "Forest birds",
@@ -100,7 +106,11 @@
         "filename": "forest-birds-poster.png",
         "source_retained_frame": 34,
         "sha256": "e5c7f47130f6702dea1c83a8484858e80596875e92429a30ab80f5aec05e1d1e"
-      }
+      },
+      "duration_seconds": 4.96,
+      "native_frames": 125,
+      "retained_frames": 124,
+      "fps": 25
     },
     "brown-bear": {
       "title": "Brown bear roaring",
@@ -138,7 +148,107 @@
         "filename": "brown-bear-poster.png",
         "source_retained_frame": 94,
         "sha256": "903110e63be780fd22a381d53d79f62eecbb2900ca0a07597e2a4615d6befd0b"
-      }
+      },
+      "duration_seconds": 4.96,
+      "native_frames": 125,
+      "retained_frames": 124,
+      "fps": 25
+    },
+    "airplane-short": {
+      "title": "Airplane approaching",
+      "source_run": "outputs/new-short/airplane-short-v1-trimmed",
+      "native_source_run": "outputs/new-short/airplane-short-v1",
+      "config": "configs/new_short/airplane-short-v1.json",
+      "config_sha256": "1975f929a7951acedd83b7ef4923eb479aba5b7d18186e3dea902fe1cd73e9cf",
+      "prompt": {
+        "name": "jet_approach_and_bank",
+        "image": "One passenger jet flies rapidly toward a completely stationary camera beside a coastal runway. A medium-distance three-quarter frontal view begins with the complete airplane occupying about one quarter of the picture width. The same airplane approaches visibly, grows to over half the width, then banks smoothly and passes diagonally toward the right. Its nose, fuselage, wings and engine nacelles change perspective together along one continuous three-dimensional flight path. The bank exposes more of one wing and the underside while the landing gear stays retracted. A dark coastal hillside and textured gray sea remain fixed behind it, with only a narrow strip of softly overcast sky. Realistic aviation documentary photography, neutral daylight, one coherent aircraft, clear forward travel and natural aerodynamic motion.",
+        "audio": "A jet airplane flying overhead."
+      },
+      "image_negative": "tiny distant aircraft, stationary airplane, frozen wings, constant size, tracking camera, panning camera, zoom, repeated aircraft, doubled fuselage, extra wings, detached wings, helicopter, propeller, cropped airplane, large blank white sky, slide animation, morphing aircraft, cartoon, illustration, cuts, text, watermark",
+      "audio_negative": "",
+      "video_seed": 45,
+      "audio_seed": 8202,
+      "duration_seconds": 4.92,
+      "native_frames": 125,
+      "retained_frames": 123,
+      "fps": 25,
+      "drop_first": 1,
+      "drop_last": 1,
+      "observations": [
+        "One coherent passenger aircraft approaches and descends, grows in the frame and changes from a near-frontal toward a more side-on view.",
+        "Wings, tail, engines and extended landing gear remain connected and recognizable. The action reads as a landing approach, not a pronounced banking flyby.",
+        "The retained last frame no longer has the sudden dark right-edge patch seen in the removed original final frame.",
+        "The opening aircraft is relatively small, and the upper sky remains dark.",
+        "Strong horizontal spectral bands and brightness changes remain, with some softened or sheared window detail.",
+        "The requested pronounced bank, retracted landing gear and completed flyby were not achieved; no touchdown is shown.",
+        "Actual audio retains some aircraft evidence, but automatic half-clip comparisons favor generic engines and event scores include helicopter-like or gong-like timbre. Convincing jet identity still requires listening review.",
+        "Fresh PNG-only reconstruction exactly reproduces raw and playback audio. Full-clip target similarity is stronger than either half; short-window labels remain generic engine-like. Automatic scores are fallible diagnostics, not subjective listening approval."
+      ],
+      "publication_approved_by_user": true,
+      "approval_scope": "The user selected this exact trimmed clip for publication. The recorded visual and audio limitations remain.",
+      "human_quality_approved": false,
+      "video": {
+        "filename": "airplane-short.mp4",
+        "bytes": 1758444,
+        "sha256": "ace05f04118994728dbbf7798d601df860d9cf7ec7daab68a5fec25c042b848f"
+      },
+      "poster": {
+        "filename": "airplane-short-poster.png",
+        "source_retained_frame": 110,
+        "sha256": "85f20253391011679c6016be484b43137fcc04136c301b2f769d9fe4c084f4f4"
+      },
+      "canonical_assets": "airplane-short-canonical-assets.json",
+      "canonical_checksums": "airplane-short-canonical-SHA256SUMS"
+    },
+    "pig": {
+      "title": "Pig snuffling",
+      "source_run": "outputs/new-short/pig-v1-trimmed",
+      "native_source_run": "outputs/new-short/pig-v1",
+      "config": "configs/new_short/pig-v1.json",
+      "config_sha256": "fc2c3d32ac37def8d11ce6d01fead099cbcae8afbbae1744268da5e396849f52",
+      "prompt": {
+        "name": "pig_steps_and_snuffling",
+        "image": "A realistic fixed-camera farm documentary shot of one adult domestic pig walking a short distance toward the camera on a textured dirt path. The complete pig occupies about half the picture width in a three-quarter frontal view, with its broad body, short legs, floppy ears and rounded snout clearly visible. The pig takes two deliberate alternating steps, shifting its body weight naturally. It then lowers and turns its head slightly to sniff the ground, moving its snout and mouth as it snuffles and grunts. Its ears give small natural flicks, and the same pig anatomy stays consistent. Keep all four feet and the snout inside the frame with room around the animal. Soft neutral daylight, a moderately dark wooden fence and shaded farm foliage behind the pig, pale dry earth below. One continuous shot with readable leg, head and ear movement.",
+        "audio": "A pig oinking and grunting repeatedly."
+      },
+      "image_negative": "tiny distant pig, cropped feet, cropped snout, piglet, wild boar, dog, duplicate animals, extra legs, disconnected head, deformed snout, fixed legs, frozen animal, sliding pig, running out of frame, tracking camera, pan, zoom, bright blank sky, cartoon, painting, cuts, subtitles, text, watermark",
+      "audio_negative": "",
+      "video_seed": 59,
+      "audio_seed": 8442,
+      "duration_seconds": 4.92,
+      "native_frames": 125,
+      "retained_frames": 123,
+      "fps": 25,
+      "drop_first": 1,
+      "drop_last": 1,
+      "observations": [
+        "One recognizable pig lowers and turns its head, changes ear position, and makes small foreleg and posture adjustments while sniffing.",
+        "The head, snout, ears and visible forelegs remain connected to one coherent body; the fence and ground composition stay broadly stable.",
+        "The pig stays near the same position and size. The actual action is mostly sniffing in place, not a demonstrated two-step forward walk.",
+        "The retained last frame no longer has the sudden dark right-edge patch seen in the removed original final frame.",
+        "The opening hooves are cropped; later feet become visible, while rear legs are mostly hidden by the frontal body.",
+        "Strong horizontal spectral bands and substantial scene-wide brightness pulses remain throughout the clip. Some bright intervals wash out the pale body, and darker intervals obscure face detail.",
+        "Forward travel is weak; the requested clear alternating two-step approach was not established.",
+        "Automatic audio checks strongly support pig-like grunts, but this is not subjective listening approval or proof that individual grunts align with specific mouth motions.",
+        "Fresh PNG-only reconstruction exactly reproduces raw and playback audio. The pig target ranks strongly over the full clip and both halves. These are automatic retrieval/event diagnostics; human listening quality and precise event synchronization remain separate."
+      ],
+      "publication_approved_by_user": true,
+      "approval_scope": "The user selected this exact trimmed clip for publication. The recorded visual and audio limitations remain.",
+      "human_quality_approved": false,
+      "video": {
+        "filename": "pig.mp4",
+        "bytes": 4451500,
+        "sha256": "447899f5e6f2499eb356679f0e3a62941c1d7d97b520110affe20c4154895693"
+      },
+      "poster": {
+        "filename": "pig-poster.png",
+        "source_retained_frame": 65,
+        "sha256": "4a6eec4608407e5edd16a2f352d7d94d384d8c9e0d5b0fa531088efbf5894470"
+      },
+      "canonical_assets": "pig-canonical-assets.json",
+      "canonical_checksums": "pig-canonical-SHA256SUMS"
     }
-  }
+  },
+  "timing_notice": "See each demo for exact retained frame count and duration; the collection includes 4.92-second and 4.96-second exports."
 }
