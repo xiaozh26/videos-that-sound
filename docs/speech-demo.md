@@ -2,11 +2,11 @@
 
 The speech demo asks the same basic question as our environmental-sound videos: can the generated pictures also carry the sound? We wanted a recognizable person speaking English, which was difficult with Auffusion's general sound prompts. Grad-TTS gives us a speech-specific diffusion model that can be conditioned on an actual sentence.
 
-The [male-voice result](../demos/speech/professor-male.mp4) uses the supplied reference crop and this text:
+The [professor intro](../demos/speech/professor-male.mp4) uses the supplied reference crop and this conditioning text:
 
-> In this project, every video frame carries both a picture and a piece of sound.
+> Our video frames carry their own sound. This is such a cool project!
 
-The pretrained speaker index is 0. The pinned upstream training list maps this index to LibriSpeech speaker 254, annotated male. This selects a generic existing voice; it does not clone the reference person's voice or apply pitch shifting. The actual visual prompt, seeds and correction strengths are in [the config](../configs/speech/professor-male.json).
+The pretrained speaker index is 0. The pinned upstream training list maps this index to LibriSpeech speaker 254, annotated male. This selects a generic existing voice; it does not clone the reference person's voice or apply pitch shifting. The actual visual prompt, seeds and correction strengths are in [the intro config](../configs/speech/professor-intro.json). The earlier male-voice sentence is preserved in [release v0.2.0-speech](https://github.com/xiaozh26/videos-that-sound/releases/tag/v0.2.0-speech).
 
 ## Generate it
 
@@ -17,7 +17,7 @@ bash scripts/setup.sh --gpu
 .venv/bin/python vts.py download-models --only wan
 .venv/bin/python scripts/setup_speech.py
 CUDA_VISIBLE_DEVICES=0 .venv/bin/python scripts/generate_speech_reference.py \
-  --config configs/speech/professor-male.json \
+  --config configs/speech/professor-intro.json \
   --out outputs/my-professor
 ```
 
@@ -82,6 +82,6 @@ The packaged [manifest](../demos/speech/manifest.json) and [verification summary
 
 ## What this experiment does and does not show
 
-The male rerun changes the pretrained speaker from 50 to 0 while keeping the sentence, photo conditioning, video seed and joint-generation settings. The first move from the old environmental-sound pipeline to speech changed more: the audio generator, matching vocoder, frequency/time readout, speech solver, coupling strengths and conditioning-frame boundary handling. It is not an ablation isolating one component.
+This intro keeps the generic male speaker, photo conditioning and generation settings of the earlier male example, and supplies the new project-introduction sentence. The first move from the old environmental-sound pipeline to speech changed more: the audio generator, matching vocoder, frequency/time readout, speech solver, coupling strengths and conditioning-frame boundary handling. It is not an ablation isolating one component.
 
-The frame-derived speech and image still compete for the same gray brightness. Visible bands and brightness changes remain, and some hands blur during movement. The model prompts speaking gestures but does not solve phoneme-level lip synchronization. A reconstruction check proves where the sound came from, rather than certifying natural speech, perfect identity preservation or exact lip timing.
+The frame-derived speech and image still compete for the same gray brightness. Visible bands and brightness changes remain, and hand and face details soften during the turn. The requested sentence is conditioning, not a guarantee of perfect pronunciation: the automatic recognizer heard the opening “Our” as “On,” while recovering “This is such a cool project” exactly. The model prompts speaking gestures but does not solve phoneme-level lip synchronization. A reconstruction check proves where the sound came from, rather than certifying natural speech, perfect identity preservation or exact lip timing.

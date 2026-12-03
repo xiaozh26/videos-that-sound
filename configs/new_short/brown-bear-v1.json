@@ -1,0 +1,39 @@
+{
+  "height": 512,
+  "width": 896,
+  "frames": 125,
+  "seed": 56,
+  "audio_noise_seed": 8202,
+  "audio_noise_dtype": "float16",
+  "audio_width": 1024,
+  "audio_owned_start": 0,
+  "steps": 50,
+  "prompt": {
+    "name": "brown_bear_head_lift_and_roar",
+    "image": "A realistic fixed-camera wildlife documentary medium close-up of one large brown bear in a shaded forest clearing. The bear has a broad rounded head, small round ears, a long heavy muzzle and thick brown fur. Keep the entire head, both ears, neck, broad shoulders and upper chest centered with generous space around them. The bear starts with its mouth closed and its head slightly lowered, then noticeably raises its head and shoulders, draws back its lips and opens the same connected lower jaw wide in one sustained deep roar. The tongue and teeth become visible, the throat and chest move with the effort, and the head gives a small natural downward nod. The jaw then closes and the neck relaxes toward the end. Both forelegs support the body naturally; the same bear anatomy and fur remain consistent. Soft side daylight makes the face readable, with moderately dark leaves behind the head and pale dry earth below. Clear articulated jaw, head and shoulder movement, natural animal behavior, one continuous shot.",
+    "audio": "A brown bear growling and roaring."
+  },
+  "image_negative": "tiger, lion, dog, long pointed ears, cropped head, cropped ears, cropped chin, head outside frame, tiny distant bear, static image, frozen jaw, sliding animal, separate moving mouth, duplicate bear, second head, extra legs, deformed jaw, human teeth, changing species, camera movement, pan, zoom, cuts, cartoon, painting, blur, text, subtitles, watermark",
+  "audio_negative": "",
+  "image_guidance": 5.0,
+  "audio_guidance": 10.0,
+  "consensus_audio_weight": 0.98,
+  "coupling_start": 0.4,
+  "coupling_end": 1.0,
+  "coupling_every": 3,
+  "video_feedback_gain": 1.0,
+  "video_feedback_max_rms": 0.65,
+  "audio_feedback_gain": 0.25,
+  "audio_feedback_max_rms": 0.5,
+  "vocoder_device": "cpu",
+  "shift": 5.0,
+  "fps": 25,
+  "coupling_enabled": true,
+  "pixel_proposal": {
+    "steps": 12,
+    "max_rms": 0.35,
+    "attempts": 6,
+    "regularization": 0.002
+  },
+  "diagnostic_video_checkpoints": true
+}

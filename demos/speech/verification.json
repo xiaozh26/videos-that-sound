@@ -11,7 +11,7 @@
     "identity_approved": false,
     "audio_quality_approved": false
   },
-  "source_proof_sha256": "d6d0625216f0d5247974f2c991b88aea4c58b230c1c1495a058191e9aa1cefee",
+  "source_proof_sha256": "0c55cbb0de90fb320581d46ab5d9f7eed291fd9b4c249f1d4f406d02fb733033",
   "png_audio_container": {
     "canonical_png_all_grayscale": true,
     "native_rgb_to_png_bitexact": true,
@@ -24,8 +24,8 @@
     "audio_packets_continuous": true,
     "passed": true
   },
-  "pixel_proof_sha256": "1a2292e44424943eb4508a6cba2ea6c12d39fa644a1cb9dd49eb55e04e8b18df",
-  "ordered_rgb16_pixels_sha256": "2c04d54d30f3ebe4cdfc6b0aaed82cbdfba73d9c2fbf7829c8e89bd41ab2933f",
+  "pixel_proof_sha256": "91c37fc6e6113862efb546e2ed5faf38eb30e2295f29f82e36341a4b88196c99",
+  "ordered_rgb16_pixels_sha256": "d2a8774932387421739575bec8863840fd3d77848b9521fb651e14bd9258194e",
   "portable_reference_pixels_bitexact": true,
   "actual_conditioning_pixels_sha256": "635201ee639fe7cc1f07dbaeafe65e94b7ce7f43df12c86d0f8976571cf3b396",
   "portable_conditioning_pixels_sha256": "635201ee639fe7cc1f07dbaeafe65e94b7ce7f43df12c86d0f8976571cf3b396",

@@ -1,0 +1,25 @@
+{
+  "schema": "environmental-canonical-assets-v1",
+  "repository": "xiaozh26/videos-that-sound",
+  "release_tag": "v0.2.1-speech",
+  "video": {
+    "filename": "brown-bear-exact.mkv",
+    "bytes": 89806687,
+    "sha256": "9779f3710c45c28a788fc3e6cf4b3f3c77f683478115e115d40b936525528e1b",
+    "url": "https://github.com/xiaozh26/videos-that-sound/releases/download/v0.2.1-speech/brown-bear-exact.mkv"
+  },
+  "timeline": {
+    "filename": "brown-bear-timeline.json",
+    "bytes": 2746,
+    "sha256": "5caf914f24a827ed143bfcde9fe009e2eaa1b772e291e92da9f853729b13c056",
+    "url": "https://github.com/xiaozh26/videos-that-sound/releases/download/v0.2.1-speech/brown-bear-timeline.json"
+  },
+  "expected": {
+    "frames": 124,
+    "fps": 25,
+    "audio_samples": 79360,
+    "sample_rate": 16000,
+    "rgb48le_sha256": "a092fcf631d6219cc46af96b2794c9bc160992555d51bae6e960194c42bceaeb"
+  },
+  "note": "Read only the extracted video pixels and fixed timeline to reconstruct audio. The lossless archive preserves the canonical output; fresh final-latent VAE replay had a small unresolved numerical difference."
+}

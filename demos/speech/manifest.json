@@ -6,20 +6,20 @@
   "native_frames": 125,
   "retained_frames": 124,
   "fps": 25,
-  "config": "configs/speech/professor-male.json",
-  "config_sha256": "8bda652dc87e1636a192b56b9938db8a4f534648d90442d02a09dad990ca1b39",
-  "actual_generation_config_sha256": "f954717736e1bd595b9ecc38b4ba0bb802154924b8756ae97304e86936a3d95b",
+  "config": "configs/speech/professor-intro.json",
+  "config_sha256": "191e12f8f0fc202f22e09c6f164afc972406980722b677425737f0c5cadc0940",
+  "actual_generation_config_sha256": "6e01cb4dbec0edee5176ff7aa1c7de59989006648075549500f5aa0209782aaf",
   "prompt": {
-    "name": "professor_joint_gradtts_male_v1",
+    "name": "professor_joint_gradtts_male_cool_v2",
     "image": "The person in the supplied image remains the same recognizable professor throughout this medium close shot: the same thin-rimmed glasses, receding light gray-blond hair, face shape, shoulder width and light checked shirt. Keep his existing microphone in the same hand and preserve both visible hands and upper-body proportions. The professor speaks naturally into the microphone, with small changing mouth shapes, subtle blinking and breathing, a gentle head turn and one brief free-hand gesture before relaxing. Preserve the lecture-stage setting and initial framing. The camera stays stationary, no zoom or cut. No visible animals. Do not invent unseen legs or a full-body view.",
-    "audio": "In this project, every video frame carries both a picture and a piece of sound."
+    "audio": "Our video frames carry their own sound. This is such a cool project!"
   },
   "image_negative": "different person, generic replacement face, changing face shape, face morphing, different glasses, missing glasses, different hairline, beard, changing clothing, extra fingers, fused hands, duplicate person, duplicate microphone, large gestures, running, dancing, full body, invented legs, camera movement, zoom, cuts, cartoon, animal face, dog, tiger, mouth roaring, subtitles, watermark",
   "video_seed": 54,
   "speech_seed": 37,
   "speech": {
     "manifest": "models/audio-quality/gradtts-7782c7a223dd/manifest.json",
-    "text": "In this project, every video frame carries both a picture and a piece of sound.",
+    "text": "Our video frames carry their own sound. This is such a cool project!",
     "speaker_id": 0,
     "temperature": 1.5
   },
@@ -117,7 +117,7 @@
   },
   "generation_source_sha256": {
     "scripts/continue_joint.py": "882b78c0e795098793850d688fa14bde023a0dc88d4a79c6a788d019dfe85962",
-    "vts.py": "21e3a3d3895e0972d11a121abd6d55be26371505a934b5e7c49f509476f368d0",
+    "vts.py": "64064a431b4dcab58b3a712d6570bfcf7783ec3a0e30da43fed27163a963feeb",
     "videosthatsound/joint_continuation.py": "9cee97b2b0bab9784cd8392c15dedb0894b4c0ab5bb8ab2f93ee7fa1fed6ee5c",
     "videosthatsound/gray_time_wan_native.py": "79e1645da61e79515f3b4a98f4c541057b12345f537a6ab2bf534c6ec4f861d0",
     "videosthatsound/gray_time_adapter.py": "c3cdfb154349d5f4194f8d607a69716fd3d14ea93959afe6bd87768ef995fd56",
@@ -146,31 +146,33 @@
   },
   "video": {
     "file": "professor-male.mp4",
-    "bytes": 3076782,
-    "sha256": "b725507231e1edb9dd5d521718f1731ba0cfd52ada7804a01046ef4d4952cf55"
+    "bytes": 3042623,
+    "sha256": "8d0963b0fd0e1912e7e3f1b984c9e2a3b4af4d5d19794fa9334eeb3121df3c39"
   },
   "poster": {
     "file": "professor-male-poster.png",
     "retained_frame": 41,
-    "sha256": "b056b5a79d51859fd16851e84e485d055bb098ca7890e28acb285b05238b8f82"
+    "sha256": "93fb55dc3399b5c5a3244158b956c01f636dc6030c80f19a6cbf05877ea1715c"
   },
   "sound_source": "Fresh whole-track reconstruction from retained physical grayscale PNGs; no transcript or live speech state is a decoder input.",
   "voice": "Generic pretrained male speaker0, not a voice clone or real recording of the reference person.",
   "observations_en": [
-    "The supplied face shape, thin-rimmed glasses, receding gray hairline, checked shirt, shoulder width and microphone remain recognizable across the generated views.",
-    "The free hand gestures, the mouth changes shape, and the head and upper body turn right during the second half; the body is not a translated still frame.",
-    "The stationary camera and visible upper-body composition remain consistent with the reference crop."
+    "The supplied face shape, glasses, receding gray hairline, checked shirt, shoulder proportions and microphone remain recognizable in the generated views.",
+    "Visible changes of mouth shape, a free-hand gesture, and a rightward head and upper-body turn give the clip articulated motion.",
+    "The camera remains stationary and the visible upper-body composition remains close to the reference crop."
   ],
   "limitations_en": [
-    "Horizontal spectral bands and brightness changes are visible, particularly in the first retained frame and near the ending.",
-    "The moving hand and some facial details are blurred during motion.",
-    "The mouth is guided to speak, but phoneme-level lip synchronization is not enforced.",
-    "The sound uses a generic pretrained male-labeled dataset speaker, not the photographed person's actual voice.",
-    "The reference does not show the lower body; unseen legs and full-body identity are not evaluated."
+    "Horizontal spectral bands and brightness changes remain visible, especially in the first retained frame and near the ending.",
+    "Moving hand and face details soften during the turn.",
+    "The speaking mouth is prompt-guided; phoneme-level lip synchronization is not enforced.",
+    "The voice is a generic pretrained male speaker and is not the photographed person's actual voice.",
+    "The source excludes the lower body, so unseen legs and full-body identity were not evaluated."
   ],
-  "audio_observation_en": "The actual PNG-derived audio was detected as English across the full clip and both halves (automatic language scores 0.995, 0.982 and 0.993). Speech ranked first in both semantic classifiers throughout; the English recognizer recovered most of the intended sentence, with uncertainty around video frame. These automatic checks support speech identity and do not substitute for listening review.",
-  "human_approved_this_male_clip": false,
+  "audio_observation_en": "Fresh PNG-only reconstruction exactly reproduces the saved raw and playback audio. Automatic English probabilities are 0.993, 0.983 and 0.993 for the whole clip and its halves. Speech is the leading class throughout, and male speech scores above female speech. The recognizer recovers the requested line with \u201cOur\u201d heard as \u201cOn,\u201d and recovers \u201cThis is such a cool project\u201d exactly. These are automatic checks; human listening approval and lip synchronization remain separate.",
   "lip_synchronization_claimed": false,
   "mp4_notice": "Lossy viewing copy; the release FFV1 archive preserves the actual decoding pixels.",
-  "new_explanation_video_included": false
+  "new_explanation_video_included": false,
+  "publication_approved_by_user": true,
+  "approval_scope": "The user selected this exact project-introduction clip for publication; no separate perceptual rating was recorded.",
+  "human_perceptual_rating_recorded": false
 }

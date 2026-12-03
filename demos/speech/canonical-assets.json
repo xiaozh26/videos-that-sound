@@ -1,12 +1,12 @@
 {
   "schema": "joint-speech-canonical-assets-v1",
   "repository": "xiaozh26/videos-that-sound",
-  "release_tag": "v0.2.0-speech",
+  "release_tag": "v0.2.1-speech",
   "video": {
     "filename": "professor-male-exact.mkv",
-    "bytes": 77916203,
-    "sha256": "c0dd11f16102a9278ad0d1d1e4ad69c0f47ff2b8bd7fdc75e4aef2bc983c40fb",
-    "url": "https://github.com/xiaozh26/videos-that-sound/releases/download/v0.2.0-speech/professor-male-exact.mkv"
+    "bytes": 78415545,
+    "sha256": "3bfa39d9bac49d35886751c081c83504cd5f8a06eda73ae959bef37262a5174c",
+    "url": "https://github.com/xiaozh26/videos-that-sound/releases/download/v0.2.1-speech/professor-male-exact.mkv"
   },
   "timeline": {
     "path": "demos/speech/timeline.json",
@@ -17,7 +17,7 @@
     "fps": 25,
     "audio_samples": 109368,
     "sample_rate": 22050,
-    "rgb48le_sha256": "2c04d54d30f3ebe4cdfc6b0aaed82cbdfba73d9c2fbf7829c8e89bd41ab2933f"
+    "rgb48le_sha256": "d2a8774932387421739575bec8863840fd3d77848b9521fb651e14bd9258194e"
   },
   "note": "Extract video pixels first. Reconstruct from PNGs and fixed timeline before reading archived audio for comparison."
 }
