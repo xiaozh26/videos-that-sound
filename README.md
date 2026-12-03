@@ -2,7 +2,7 @@
 
 Our CS180 project explores a simple idea: can a moving video also carry its own sound in the brightness of its frames?
 
-We started from [Images That Sound](https://ificl.github.io/images-that-sound/), where an image also works as a spectrogram. We wanted to bring that idea to video while keeping recognizable subjects, real motion, and a continuous soundtrack. This repo contains the current grayscale pipeline, four short demos, three longer demos, and a clearly separated archive of an earlier unsuccessful car experiment.
+We started from [Images That Sound](https://ificl.github.io/images-that-sound/), where an image also works as a spectrogram. We wanted to bring that idea to video while keeping recognizable subjects, real motion, and a continuous soundtrack. This repo contains the current grayscale pipeline, seven short demos, three longer demos, and a clearly separated archive of an earlier unsuccessful car experiment.
 
 The model combines pretrained **Wan2.2-TI2V-5B** for video, **Auffusion** for sound guidance, and the original **HiFi-GAN** vocoder for decoding. We keep their weights frozen and change how they interact during generation. There is no separately trained project checkpoint to download: the working model is this inference pipeline, its configs, and the pinned pretrained weights in `models.lock.json`.
 
@@ -27,6 +27,19 @@ Each demo is 4.96 seconds at 25 fps. Click a preview to open its MP4.
 | A dog runs toward the camera with barking sounds. | A wave builds and breaks. Its audio is the weakest of these examples and still sounds fairly noise-like. |
 
 The MP4s are convenient viewing copies. For exact reconstruction, use the lossless files attached to [release v0.1.0](https://github.com/xiaozh26/videos-that-sound/releases/tag/v0.1.0). The decoder command below downloads those files for you.
+
+### Three more short scenes
+
+These use the same joint generation and grayscale-frame decoder, with new prompts and seeds. Each lasts 4.96 seconds.
+
+| Racing car | Castle and cannon | Forest birds |
+| --- | --- | --- |
+| [![Racing car approaching and passing](demos/new-short/racing-car-poster.png)](demos/new-short/racing-car.mp4) | [![Distant castle with cannon smoke](demos/new-short/castle-cannon-poster.png)](demos/new-short/castle-cannon.mp4) | [![Birds opening their beaks and wings](demos/new-short/forest-birds-poster.png)](demos/new-short/forest-birds.mp4) |
+| An approach and close pass. | An exterior camera glide and rampart smoke. | Head, beak and wing movement. |
+
+The castle is a compact fortress, and the opening cannon sound does not have a clear matched visible flash. Fast bird movements sometimes blur or reach the frame edge; the car's close pass also crops its rear. Spectral bands and brightness changes remain visible.
+
+The [generation guide](docs/new-short-demos.md) gives the commands for all three. Their [manifest](demos/new-short/manifest.json) records the actual prompts, seeds, hashes, and observed limitations; [verification results](demos/new-short/verification.json) check the native frames and their reconstructed sound. These are lossy viewing copies. Generate the canonical PNGs with the supplied configs to repeat the exact-pixel decoding checks. A successful reconstruction check does not establish realistic sound or precise event synchronization.
 
 ### Longer demos
 
@@ -98,7 +111,7 @@ The GPU setup pins PyTorch 2.4.1 with CUDA 12.1 and the FlashAttention build use
 
 ### Change the prompts
 
-There are ready-to-run configs for `tiger`, `train`, `dog`, and `wave`. The visual and audio prompts are separate because they describe different parts of the same event.
+There are ready-to-run configs for `tiger`, `train`, `dog`, and `wave`, plus the [three additional scenes](docs/new-short-demos.md). The visual and audio prompts are separate because they describe different parts of the same event.
 
 For the longer airplane, elephant, and boat examples, follow the separate [opening-and-continuation recipe](docs/ten-second-demos.md).
 
@@ -128,7 +141,7 @@ You can also copy a JSON file from `configs/` and pass `--config configs/my-demo
 
 ## How generation works
 
-This section describes the four short demos. The longer demos first generate an opening this way, then use its last image to condition a new block while continuing the audio feedback. They retain the opening and append the continuation; one final latent does not represent the entire longer video. See the [continuation guide](docs/ten-second-demos.md) for that sampling loop.
+This section describes the short demos. The longer demos first generate an opening this way, then use its last image to condition a new block while continuing the audio feedback. They retain the opening and append the continuation; one final latent does not represent the entire longer video. See the [continuation guide](docs/ten-second-demos.md) for that sampling loop.
 
 Diffusion starts from noise and gradually turns it into something that matches a text prompt. At each step, the model predicts how to improve the current noisy state. Wan does this for a whole video, so neighboring frames are considered together. Its temporal attention and video VAE provide the motion; we do not animate a still image by sliding it across the screen or interpolate extra frames afterward.
 

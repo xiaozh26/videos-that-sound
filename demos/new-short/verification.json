@@ -1,0 +1,62 @@
+{
+  "racing-car": {
+    "native_rgb_bitexact": true,
+    "native_proof_sha256": "90ad5c1d4fcdbf66decc3e918df3db80e9837976f23c23a2e7d97f648197f19e",
+    "png_audio_container_summary": {
+      "canonical_png_all_grayscale": true,
+      "selected_native_rgb_to_hq_gray_bitexact": true,
+      "png_only_raw_audio_bitexact": true,
+      "png_only_playback_audio_bitexact": true,
+      "png_only_pcm16_audio_bitexact": true,
+      "ffv1_pixels_bitexact": true,
+      "ffv1_float_audio_bitexact": true,
+      "timestamps_match": true,
+      "audio_packets_continuous": true,
+      "passed": true,
+      "quality_approved": false
+    },
+    "png_proof_sha256": "b386f96345367a941918624674ac5d68dce6f87732032272b0e1417cbb28a70c",
+    "canonical_rgb16_sha256": "e870e75e6770f610606f28a5d042bdaa2d893d7eb3e99b2cbf120522fa356277",
+    "perceptual_quality_approval_claimed": false
+  },
+  "castle-cannon": {
+    "native_rgb_bitexact": true,
+    "native_proof_sha256": "f9c32170e7a299d32f00e01bbca76a15c026448ecac42c5adffb4aadcbc665d4",
+    "png_audio_container_summary": {
+      "canonical_png_all_grayscale": true,
+      "selected_native_rgb_to_hq_gray_bitexact": true,
+      "png_only_raw_audio_bitexact": true,
+      "png_only_playback_audio_bitexact": true,
+      "png_only_pcm16_audio_bitexact": true,
+      "ffv1_pixels_bitexact": true,
+      "ffv1_float_audio_bitexact": true,
+      "timestamps_match": true,
+      "audio_packets_continuous": true,
+      "passed": true,
+      "quality_approved": false
+    },
+    "png_proof_sha256": "df93f284505bd8ebf0d8c5601dc5477d3f7f6ce1d9af54c32d0a2a6378ac20dc",
+    "canonical_rgb16_sha256": "97b1a9e50a99cf2ef7d8f8aeb98478c487750be447efe058ded2daea70f5bdef",
+    "perceptual_quality_approval_claimed": false
+  },
+  "forest-birds": {
+    "native_rgb_bitexact": true,
+    "native_proof_sha256": "d44b447ac06249a45c84c00f7c2079a795dcf76f4389a353d1f01f8d065ee3d2",
+    "png_audio_container_summary": {
+      "canonical_png_all_grayscale": true,
+      "selected_native_rgb_to_hq_gray_bitexact": true,
+      "png_only_raw_audio_bitexact": true,
+      "png_only_playback_audio_bitexact": true,
+      "png_only_pcm16_audio_bitexact": true,
+      "ffv1_pixels_bitexact": true,
+      "ffv1_float_audio_bitexact": true,
+      "timestamps_match": true,
+      "audio_packets_continuous": true,
+      "passed": true,
+      "quality_approved": false
+    },
+    "png_proof_sha256": "617e2f9127ed21a8b75c964d008e3e659cf819a992d7a32135a9a72f140d7b09",
+    "canonical_rgb16_sha256": "e8afe77dc0e5bc73b96d365b9690479b06e2f169bba7a52888f6b18d0c33b74d",
+    "perceptual_quality_approval_claimed": false
+  }
+}

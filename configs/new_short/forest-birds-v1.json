@@ -1,0 +1,39 @@
+{
+  "height": 512,
+  "width": 896,
+  "frames": 125,
+  "seed": 51,
+  "audio_noise_seed": 8202,
+  "audio_noise_dtype": "float16",
+  "audio_width": 1024,
+  "audio_owned_start": 0,
+  "steps": 50,
+  "prompt": {
+    "name": "forest_songbirds_hop_and_flutter",
+    "image": "A realistic wildlife documentary medium shot of two small songbirds on a mossy branch in a leafy forest. The birds are large enough to see their heads, feet and individual wing feathers clearly, and both remain in frame. One robin in the foreground hops twice along the branch toward the other bird, crouches, then opens both wings and makes a short flutter onto a neighboring branch just above it. Its wings flap visibly, its feet leave the branch and grasp the new perch, and it folds its wings after landing. The second songbird turns its head and opens its beak to sing. Keep the same two birds with natural anatomy throughout. The branches remain fixed, with dark leaves behind the birds and soft dappled daylight illuminating their feathers. Clear articulated hops, wingbeats and landing, a still camera, one continuous natural shot.",
+    "audio": "Birds chirping and singing in a forest."
+  },
+  "image_negative": "static image, frozen bird, sliding bird, floating without wingbeats, duplicate bird, changing species, extra wings, fused wings, warped beak, detached feet, disappearing branches, tiny distant birds, camera pan, camera zoom, cuts, cartoon, painting, text, watermark",
+  "audio_negative": "",
+  "image_guidance": 5.0,
+  "audio_guidance": 10.0,
+  "consensus_audio_weight": 0.98,
+  "coupling_start": 0.5,
+  "coupling_end": 1.0,
+  "coupling_every": 3,
+  "video_feedback_gain": 1.0,
+  "video_feedback_max_rms": 0.5,
+  "audio_feedback_gain": 0.25,
+  "audio_feedback_max_rms": 0.5,
+  "vocoder_device": "cpu",
+  "shift": 5.0,
+  "fps": 25,
+  "coupling_enabled": true,
+  "pixel_proposal": {
+    "steps": 12,
+    "max_rms": 0.25,
+    "attempts": 6,
+    "regularization": 0.002
+  },
+  "diagnostic_video_checkpoints": true
+}

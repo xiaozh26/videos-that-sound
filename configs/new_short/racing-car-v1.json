@@ -1,0 +1,39 @@
+{
+  "height": 512,
+  "width": 896,
+  "frames": 125,
+  "seed": 49,
+  "audio_noise_seed": 8202,
+  "audio_noise_dtype": "float16",
+  "audio_width": 1024,
+  "audio_owned_start": 0,
+  "steps": 50,
+  "prompt": {
+    "name": "racing_car_approach_and_corner",
+    "image": "One realistic dark silver closed-roof sports coupe drives quickly around a broad bend on an asphalt racetrack. A stationary low roadside camera sees the complete car from a front three-quarter angle. The car is already moving and clearly visible at the start, occupying about one third of the picture width. It follows the curve diagonally toward the camera, becomes substantially larger, then steers across the foreground toward the right while remaining visible. Its front wheels turn into the bend, all four tires stay in contact with the road, and the wheels spin continuously. The body leans slightly with the turn and reflections move across its solid metal panels. Keep one consistent car with a closed roof, connected wheels and a rigid body throughout. Pale asphalt in the foreground, dark trees behind the track, neutral overcast daylight. Clear changes of position, scale and viewing angle caused by driving through the scene, a fixed background, one continuous shot, no camera movement.",
+    "audio": "A racing car engine accelerating and driving past."
+  },
+  "image_negative": "stationary car, parked car, still image, frozen wheels, sliding sideways, drifting, floating car, wheel detachment, changing car model, convertible, folding roof, duplicate car, extra wheels, disappearing car, camera tracking, camera pan, camera zoom, cuts, cartoon, illustration, blurry subject, text, watermark",
+  "audio_negative": "",
+  "image_guidance": 5.0,
+  "audio_guidance": 10.0,
+  "consensus_audio_weight": 0.98,
+  "coupling_start": 0.5,
+  "coupling_end": 1.0,
+  "coupling_every": 3,
+  "video_feedback_gain": 1.0,
+  "video_feedback_max_rms": 0.5,
+  "audio_feedback_gain": 0.25,
+  "audio_feedback_max_rms": 0.5,
+  "vocoder_device": "cpu",
+  "shift": 5.0,
+  "fps": 25,
+  "coupling_enabled": true,
+  "pixel_proposal": {
+    "steps": 12,
+    "max_rms": 0.25,
+    "attempts": 6,
+    "regularization": 0.002
+  },
+  "diagnostic_video_checkpoints": true
+}

@@ -1,0 +1,106 @@
+{
+  "schema": "videos-that-sound-new-short-v1",
+  "description": "Current jointly generated grayscale model, three additional short scenes.",
+  "duration_seconds": 4.96,
+  "native_frames": 125,
+  "retained_frames": 124,
+  "fps": 25,
+  "sound_source": "Whole-track reconstruction from actual retained 16-bit grayscale PNGs.",
+  "mp4_notice": "Lossy viewing copies. Exact reconstruction uses canonical generated PNGs and timeline.",
+  "human_quality_approved": false,
+  "demos": {
+    "racing-car": {
+      "title": "Racing car",
+      "source_run": "outputs/new-short/racing-car-v1",
+      "config": "configs/new_short/racing-car-v1.json",
+      "config_sha256": "bde448e66a8d126d2057823b3dd28801dd7c7d0cd717b4ba8dca56bedb49d198",
+      "prompt": {
+        "name": "racing_car_approach_and_corner",
+        "image": "One realistic dark silver closed-roof sports coupe drives quickly around a broad bend on an asphalt racetrack. A stationary low roadside camera sees the complete car from a front three-quarter angle. The car is already moving and clearly visible at the start, occupying about one third of the picture width. It follows the curve diagonally toward the camera, becomes substantially larger, then steers across the foreground toward the right while remaining visible. Its front wheels turn into the bend, all four tires stay in contact with the road, and the wheels spin continuously. The body leans slightly with the turn and reflections move across its solid metal panels. Keep one consistent car with a closed roof, connected wheels and a rigid body throughout. Pale asphalt in the foreground, dark trees behind the track, neutral overcast daylight. Clear changes of position, scale and viewing angle caused by driving through the scene, a fixed background, one continuous shot, no camera movement.",
+        "audio": "A racing car engine accelerating and driving past."
+      },
+      "image_negative": "stationary car, parked car, still image, frozen wheels, sliding sideways, drifting, floating car, wheel detachment, changing car model, convertible, folding roof, duplicate car, extra wheels, disappearing car, camera tracking, camera pan, camera zoom, cuts, cartoon, illustration, blurry subject, text, watermark",
+      "audio_negative": "",
+      "video_seed": 49,
+      "audio_seed": 8202,
+      "observations": [
+        "The coupe approaches, grows substantially and turns from a front view into a side-on pass.",
+        "The camera tracks the car, despite the requested fixed camera. The opening briefly shows only the road and the rear is cropped near the end.",
+        "Horizontal spectral bands remain visible and weaken tire-contact shadows and lower-body contrast.",
+        "Independent reconstruction passed for all 125 native frames and all nine frame/audio/container checks. Automated audio screening supports a car engine throughout; the opening is less distinctive than the second half. Human listening approval is not claimed."
+      ],
+      "video": {
+        "filename": "racing-car.mp4",
+        "bytes": 3148446,
+        "sha256": "49ea94ef75d849439edf66cd2309552567523cb6d5bc17b03eb39f3308e9f8e6"
+      },
+      "poster": {
+        "filename": "racing-car-poster.png",
+        "source_retained_frame": 78,
+        "sha256": "d7b21443e2285ad7c5419362e6bfe5cafcba46d957eec5cb0f01e2a571cb22f9"
+      }
+    },
+    "castle-cannon": {
+      "title": "Castle cannon",
+      "source_run": "outputs/new-short/castle-exterior-v4",
+      "config": "configs/new_short/castle-exterior-v4.json",
+      "config_sha256": "01f20e6331b1f04cce6a4dc01bedad44e9815091f51f3b6f547d82127f4a9556",
+      "prompt": {
+        "name": "castle_exterior_wooded_mountain_barrage",
+        "image": "A wide realistic exterior documentary shot of a detailed medieval stone fortress in a wooded mountain valley. The complete castle occupies the central two-thirds of the picture, with readable light-gray walls, crenellations, towers and a gate. It stands on a low hill against a much higher forest-covered mountain: neutral dark-green trees and wooded slopes fill the entire upper background, with no sky visible. Pale stone, gravel and a winding path fill the lower foreground. Soft overcast daylight makes the stone castle clear and evenly exposed, while the woodland behind it is a moderately darker gray. Small cannons on the exterior ramparts are already beginning to fire as the shot opens, and fire repeatedly during the shot. Brief flashes and compact puffs of smoke appear at the gun ports, then the smoke expands outward into the open air in front of the darker wooded slope. The camera glides smoothly sideways along a shallow arc, keeping the whole castle centered with generous margins at both sides. A few nearby branches and rocks move faster than the distant fortress, gradually revealing another wall and producing natural depth parallax. The castle stays rigid and recognizable, no towers are cropped, and the shot remains continuous. Photorealistic weathered stone and mountain vegetation, normal daylight exposure, one quiet cinematic camera move with animated rampart smoke.",
+        "audio": "Several deep cannon shots boom one after another, with long rumbling echoes, outdoor artillery cannon fire throughout. No music."
+      },
+      "image_negative": "visible sky, bright white sky, black sky, nighttime, dusk, silhouette, underexposure, unreadable castle, glowing white walls, interior courtyard, close-up cannon, giant foreground cannon, cropped castle, tower touching border, changing architecture, collapsing castle, burning building, frozen smoke, flat image translation, still photograph, abrupt camera motion, jump cuts, cartoon, toy castle, miniature model, text, watermark",
+      "audio_negative": "",
+      "video_seed": 50,
+      "audio_seed": 8202,
+      "observations": [
+        "A complete compact stone fortress remains visible from outside against a wooded hillside. The camera glides sideways with foreground/background parallax, and several smoke puffs expand from the ramparts.",
+        "The building is smaller and simpler than the imposing castle requested in the prompt. Horizontal spectral bands and brightness changes remain visible.",
+        "Clear smoke activity mainly appears in the second half. The opening audio blast does not have a clear matched visible firing event; precise audiovisual event synchronization is not established.",
+        "All 125 native RGB frames match an independent final-latent decode, and all nine PNG/audio/container checks pass. Actual audio screening identifies explosions throughout, with generic gunfire competing in the first half. Human listening approval is not claimed."
+      ],
+      "video": {
+        "filename": "castle-cannon.mp4",
+        "bytes": 7117508,
+        "sha256": "b838230b5ba7f7a6fc89263da0759130a2658911158c54e2fa1302f2f0a632b9"
+      },
+      "poster": {
+        "filename": "castle-cannon-poster.png",
+        "source_retained_frame": 78,
+        "sha256": "86225cd05f417b76f8507b5715bc956ee02a97e26518ef91df8c13e1deb7f262"
+      }
+    },
+    "forest-birds": {
+      "title": "Forest birds",
+      "source_run": "outputs/new-short/forest-birds-v1",
+      "config": "configs/new_short/forest-birds-v1.json",
+      "config_sha256": "1e08b0194b9f8c87ee71db7d315db25a0ab6c57ebf0ac33b674609c33ffe7ed9",
+      "prompt": {
+        "name": "forest_songbirds_hop_and_flutter",
+        "image": "A realistic wildlife documentary medium shot of two small songbirds on a mossy branch in a leafy forest. The birds are large enough to see their heads, feet and individual wing feathers clearly, and both remain in frame. One robin in the foreground hops twice along the branch toward the other bird, crouches, then opens both wings and makes a short flutter onto a neighboring branch just above it. Its wings flap visibly, its feet leave the branch and grasp the new perch, and it folds its wings after landing. The second songbird turns its head and opens its beak to sing. Keep the same two birds with natural anatomy throughout. The branches remain fixed, with dark leaves behind the birds and soft dappled daylight illuminating their feathers. Clear articulated hops, wingbeats and landing, a still camera, one continuous natural shot.",
+        "audio": "Birds chirping and singing in a forest."
+      },
+      "image_negative": "static image, frozen bird, sliding bird, floating without wingbeats, duplicate bird, changing species, extra wings, fused wings, warped beak, detached feet, disappearing branches, tiny distant birds, camera pan, camera zoom, cuts, cartoon, painting, text, watermark",
+      "audio_negative": "",
+      "video_seed": 51,
+      "audio_seed": 8202,
+      "observations": [
+        "Two identifiable birds turn their heads and open their beaks; the near bird repeatedly spreads its wings in short flutters.",
+        "The branch scene stays coherent, but the near bird and wing tips are sometimes cropped. Fast poses can blur, and a separate upper-branch landing is not clearly completed.",
+        "Horizontal spectral bands remain visible across the animals and background. Exact beak-to-chirp timing has not been established.",
+        "All 125 native RGB frames match their independently decoded final latent. All nine PNG/audio/container checks pass. Automated screening identifies bird calls throughout; human listening approval is not claimed."
+      ],
+      "video": {
+        "filename": "forest-birds.mp4",
+        "bytes": 4304413,
+        "sha256": "e7c800929de891ba0b897f5dea7401eb87c8803729aa0955b77f6116235ff602"
+      },
+      "poster": {
+        "filename": "forest-birds-poster.png",
+        "source_retained_frame": 34,
+        "sha256": "e5c7f47130f6702dea1c83a8484858e80596875e92429a30ab80f5aec05e1d1e"
+      }
+    }
+  }
+}

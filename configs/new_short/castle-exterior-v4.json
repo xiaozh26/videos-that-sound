@@ -1,0 +1,39 @@
+{
+  "height": 512,
+  "width": 896,
+  "frames": 125,
+  "seed": 50,
+  "audio_noise_seed": 8202,
+  "audio_noise_dtype": "float16",
+  "audio_width": 1024,
+  "audio_owned_start": 0,
+  "steps": 50,
+  "prompt": {
+    "name": "castle_exterior_wooded_mountain_barrage",
+    "image": "A wide realistic exterior documentary shot of a detailed medieval stone fortress in a wooded mountain valley. The complete castle occupies the central two-thirds of the picture, with readable light-gray walls, crenellations, towers and a gate. It stands on a low hill against a much higher forest-covered mountain: neutral dark-green trees and wooded slopes fill the entire upper background, with no sky visible. Pale stone, gravel and a winding path fill the lower foreground. Soft overcast daylight makes the stone castle clear and evenly exposed, while the woodland behind it is a moderately darker gray. Small cannons on the exterior ramparts are already beginning to fire as the shot opens, and fire repeatedly during the shot. Brief flashes and compact puffs of smoke appear at the gun ports, then the smoke expands outward into the open air in front of the darker wooded slope. The camera glides smoothly sideways along a shallow arc, keeping the whole castle centered with generous margins at both sides. A few nearby branches and rocks move faster than the distant fortress, gradually revealing another wall and producing natural depth parallax. The castle stays rigid and recognizable, no towers are cropped, and the shot remains continuous. Photorealistic weathered stone and mountain vegetation, normal daylight exposure, one quiet cinematic camera move with animated rampart smoke.",
+    "audio": "Several deep cannon shots boom one after another, with long rumbling echoes, outdoor artillery cannon fire throughout. No music."
+  },
+  "image_negative": "visible sky, bright white sky, black sky, nighttime, dusk, silhouette, underexposure, unreadable castle, glowing white walls, interior courtyard, close-up cannon, giant foreground cannon, cropped castle, tower touching border, changing architecture, collapsing castle, burning building, frozen smoke, flat image translation, still photograph, abrupt camera motion, jump cuts, cartoon, toy castle, miniature model, text, watermark",
+  "audio_negative": "",
+  "image_guidance": 5.0,
+  "audio_guidance": 10.0,
+  "consensus_audio_weight": 0.98,
+  "coupling_start": 0.4,
+  "coupling_end": 1.0,
+  "coupling_every": 3,
+  "video_feedback_gain": 1.0,
+  "video_feedback_max_rms": 0.65,
+  "audio_feedback_gain": 0.25,
+  "audio_feedback_max_rms": 0.5,
+  "vocoder_device": "cpu",
+  "shift": 5.0,
+  "fps": 25,
+  "coupling_enabled": true,
+  "pixel_proposal": {
+    "steps": 12,
+    "max_rms": 0.35,
+    "attempts": 6,
+    "regularization": 0.002
+  },
+  "diagnostic_video_checkpoints": true
+}
