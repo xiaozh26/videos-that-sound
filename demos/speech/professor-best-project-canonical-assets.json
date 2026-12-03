@@ -1,0 +1,26 @@
+{
+  "schema": "joint-speech-canonical-assets-v1",
+  "repository": "xiaozh26/videos-that-sound",
+  "release_tag": "v0.2.3-demos",
+  "video": {
+    "filename": "professor-best-project-exact.mkv",
+    "bytes": 78351279,
+    "sha256": "947140ce6b84c5b3c546d82dab389a0ccc7bdf7627ca2a7fbbc2f9a6db67df8d",
+    "url": "https://github.com/xiaozh26/videos-that-sound/releases/download/v0.2.3-demos/professor-best-project-exact.mkv"
+  },
+  "timeline": {
+    "path": "demos/speech/professor-best-project-timeline.json",
+    "filename": "professor-best-project-timeline.json",
+    "bytes": 3800,
+    "sha256": "ef6e88a17b982651bce5d5329f44fcbf99207306de2b7a865afa1f2b18d9ab32",
+    "url": "https://github.com/xiaozh26/videos-that-sound/releases/download/v0.2.3-demos/professor-best-project-timeline.json"
+  },
+  "expected": {
+    "frames": 124,
+    "fps": 25,
+    "audio_samples": 109368,
+    "sample_rate": 22050,
+    "rgb48le_sha256": "7c5857c54e7e9754d286c3f06bf34604cb6956b9d6b9fceab18dab679f814b51"
+  },
+  "note": "Extract the video pixels first. Reconstruct speech from PNGs and the fixed timeline before opening archived audio for comparison."
+}

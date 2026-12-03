@@ -1,0 +1,89 @@
+{
+  "created_utc": "2026-12-03T21:04:08.068544+00:00",
+  "cpu_tests": {
+    "command": "CUDA_VISIBLE_DEVICES='' .venv/bin/python -m pytest -q scripts/baselines/tests",
+    "passed": 4,
+    "failed": 0,
+    "scope": [
+      "Global sample-center alignment and cross-frame interpolation",
+      "Alpha0/alpha1 limiting cases",
+      "Mocked final capture preserves the returned tensor and records exact latent/spectrum",
+      "Duplicate final capture and wrong archive are rejected"
+    ]
+  },
+  "generation_validate_only_passed": true,
+  "archive_decodes": {
+    "025": {
+      "pixels_bitexact": true,
+      "pixel_stream_sha256": "8886ada4a4b0da5c78f99951182b403e8f6743deb6fbff1544590394f29be130",
+      "raw_waveform_sha256": "9841a8280e1176b7a3f004cb87b3fb7a8807192d73cb818cf2acc392f3782fbf",
+      "playback_waveform_sha256": "1fe9f0dd5b2ddfbb5eab581e8d7a5a4cd312800b783ae5ae4ba3f97ee0981c7d",
+      "raw_waveform_matches_pinned_hash": true,
+      "playback_waveform_matches_pinned_hash": true,
+      "waveform_bitexact": true,
+      "maximum_waveform_error": 0.0,
+      "waveform_rmse": 0.0,
+      "numerical_tolerance": 1e-05,
+      "within_numerical_tolerance": true,
+      "archive_audio_read_after_pixel_only_synthesis": true,
+      "gpu_used": false,
+      "note": "Pixels must match exactly; small CPU-kernel waveform differences are reported separately."
+    },
+    "050": {
+      "pixels_bitexact": true,
+      "pixel_stream_sha256": "b7676c3bf8add3350007d6858c837d4e92822936b63072f66fe671b950a616d4",
+      "raw_waveform_sha256": "c4e04c791046444989ca717f6c03a111c3dde4f56c35a0dc2de9f5d745cbcf36",
+      "playback_waveform_sha256": "5275698ea8befc9fe687d0052258df0b01f04c41d2cc8732ab9ebe1110d9a6a4",
+      "raw_waveform_matches_pinned_hash": true,
+      "playback_waveform_matches_pinned_hash": true,
+      "waveform_bitexact": true,
+      "maximum_waveform_error": 0.0,
+      "waveform_rmse": 0.0,
+      "numerical_tolerance": 1e-05,
+      "within_numerical_tolerance": true,
+      "archive_audio_read_after_pixel_only_synthesis": true,
+      "gpu_used": false,
+      "note": "Pixels must match exactly; small CPU-kernel waveform differences are reported separately."
+    },
+    "075": {
+      "pixels_bitexact": true,
+      "pixel_stream_sha256": "2e6b8dd284e741cdf57a611ccc7226d1d80d2a7d9a494e2e3a569090ab260653",
+      "raw_waveform_sha256": "97ff61154a5be612830057575a1f2e6dbb2add2e6679c07509a791312a35d26c",
+      "playback_waveform_sha256": "4e038c97836d48dbc315797f49e7b80ee6fccf229d13e8bc7e904caf9715b142",
+      "raw_waveform_matches_pinned_hash": true,
+      "playback_waveform_matches_pinned_hash": true,
+      "waveform_bitexact": true,
+      "maximum_waveform_error": 0.0,
+      "waveform_rmse": 0.0,
+      "numerical_tolerance": 1e-05,
+      "within_numerical_tolerance": true,
+      "archive_audio_read_after_pixel_only_synthesis": true,
+      "gpu_used": false,
+      "note": "Pixels must match exactly; small CPU-kernel waveform differences are reported separately."
+    }
+  },
+  "canonical_joint_reference_decode": {
+    "pixels_bitexact": true,
+    "pixel_stream_sha256": "194abef7b79777275631af38ec95281ab60e11309e39d5ff447d1d91d1e04472",
+    "raw_waveform_sha256": "004d5f0a1f7a6ec2e217cd6d0cfdf17627a5815e1e38d5c5fcc7c99aa0c4547a",
+    "playback_waveform_sha256": "cdceee31d4113880694adf7e6edd593b338ff5ce8355a42e28ae132d34d4144a",
+    "raw_waveform_matches_pinned_hash": true,
+    "playback_waveform_matches_pinned_hash": true,
+    "waveform_bitexact": true,
+    "maximum_waveform_error": 0.0,
+    "waveform_rmse": 0.0,
+    "numerical_tolerance": 1e-05,
+    "within_numerical_tolerance": true,
+    "archive_audio_read_after_pixel_only_synthesis": true,
+    "gpu_used": false,
+    "note": "Pixels must match exactly; small CPU-kernel waveform differences are reported separately."
+  },
+  "gpu_used": false,
+  "new_diffusion_generation_run": false,
+  "portable_sources_sha256": {
+    "scripts/baselines/build_review.py": "2aef02f342c49e6167c067742e24e5d1e398c189036f80589eb4e62a37177cf1",
+    "scripts/baselines/compose_train.py": "8f1e6a771033d7a0526e5b1ae43c8e6aaebda267c624b658eaf232564c40ac1f",
+    "scripts/baselines/generate_independent_train.py": "37c85b89cde2722809723798afd7d16ddae725e26e85dd6d333c96319e1c03c3",
+    "scripts/baselines/decode_demo.py": "1f1b968988d831a1e952a81758832ecc9ddf1f5f9deb84d2406c4e02de691a3f"
+  }
+}

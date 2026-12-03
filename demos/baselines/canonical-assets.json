@@ -1,0 +1,97 @@
+{
+  "schema": "frame_decoded_naive_train_baselines_v1",
+  "repository": "xiaozh26/videos-that-sound",
+  "release_tag": "v0.2.3-demos",
+  "demos": {
+    "025": {
+      "alpha": 0.25,
+      "role": "Independent video and spectrum, terminal pixel blend, soundtrack freshly decoded from the resulting frames",
+      "preview": "demos/baselines/train-overlay-025.mp4",
+      "expected": {
+        "frames": 124,
+        "height": 512,
+        "width": 896,
+        "fps": 25,
+        "duration_seconds": 4.96,
+        "audio_sample_rate": 16000,
+        "audio_samples": 79360,
+        "rgb48le_sha256": "8886ada4a4b0da5c78f99951182b403e8f6743deb6fbff1544590394f29be130",
+        "raw_audio_f32le_sha256": "9841a8280e1176b7a3f004cb87b3fb7a8807192d73cb818cf2acc392f3782fbf",
+        "playback_audio_f32le_sha256": "1fe9f0dd5b2ddfbb5eab581e8d7a5a4cd312800b783ae5ae4ba3f97ee0981c7d"
+      },
+      "video": {
+        "filename": "train-overlay-025-exact.mkv",
+        "bytes": 77743205,
+        "sha256": "4059bc3cf81921a4143c6518b499ced85b360fe2a88194c29271ab462d93f614",
+        "url": "https://github.com/xiaozh26/videos-that-sound/releases/download/v0.2.3-demos/train-overlay-025-exact.mkv"
+      },
+      "timeline": {
+        "filename": "train-overlay-025-timeline.json",
+        "bytes": 2746,
+        "sha256": "5caf914f24a827ed143bfcde9fe009e2eaa1b772e291e92da9f853729b13c056",
+        "url": "https://github.com/xiaozh26/videos-that-sound/releases/download/v0.2.3-demos/train-overlay-025-timeline.json",
+        "path": "demos/baselines/train-overlay-025-timeline.json"
+      }
+    },
+    "050": {
+      "alpha": 0.5,
+      "role": "Independent video and spectrum, terminal pixel blend, soundtrack freshly decoded from the resulting frames",
+      "preview": "demos/baselines/train-overlay-050.mp4",
+      "expected": {
+        "frames": 124,
+        "height": 512,
+        "width": 896,
+        "fps": 25,
+        "duration_seconds": 4.96,
+        "audio_sample_rate": 16000,
+        "audio_samples": 79360,
+        "rgb48le_sha256": "b7676c3bf8add3350007d6858c837d4e92822936b63072f66fe671b950a616d4",
+        "raw_audio_f32le_sha256": "c4e04c791046444989ca717f6c03a111c3dde4f56c35a0dc2de9f5d745cbcf36",
+        "playback_audio_f32le_sha256": "5275698ea8befc9fe687d0052258df0b01f04c41d2cc8732ab9ebe1110d9a6a4"
+      },
+      "video": {
+        "filename": "train-overlay-050-exact.mkv",
+        "bytes": 73607723,
+        "sha256": "3640c20b48a106c67d28895e7a4c009c6fa522ac2e0cf7907fdbd19d35ffde54",
+        "url": "https://github.com/xiaozh26/videos-that-sound/releases/download/v0.2.3-demos/train-overlay-050-exact.mkv"
+      },
+      "timeline": {
+        "filename": "train-overlay-050-timeline.json",
+        "bytes": 2746,
+        "sha256": "5caf914f24a827ed143bfcde9fe009e2eaa1b772e291e92da9f853729b13c056",
+        "url": "https://github.com/xiaozh26/videos-that-sound/releases/download/v0.2.3-demos/train-overlay-050-timeline.json",
+        "path": "demos/baselines/train-overlay-050-timeline.json"
+      }
+    },
+    "075": {
+      "alpha": 0.75,
+      "role": "Independent video and spectrum, terminal pixel blend, soundtrack freshly decoded from the resulting frames",
+      "preview": "demos/baselines/train-overlay-075.mp4",
+      "expected": {
+        "frames": 124,
+        "height": 512,
+        "width": 896,
+        "fps": 25,
+        "duration_seconds": 4.96,
+        "audio_sample_rate": 16000,
+        "audio_samples": 79360,
+        "rgb48le_sha256": "2e6b8dd284e741cdf57a611ccc7226d1d80d2a7d9a494e2e3a569090ab260653",
+        "raw_audio_f32le_sha256": "97ff61154a5be612830057575a1f2e6dbb2add2e6679c07509a791312a35d26c",
+        "playback_audio_f32le_sha256": "4e038c97836d48dbc315797f49e7b80ee6fccf229d13e8bc7e904caf9715b142"
+      },
+      "video": {
+        "filename": "train-overlay-075-exact.mkv",
+        "bytes": 66085536,
+        "sha256": "3e1f7fa03016fb8f65471a5727403c8557dd2fa0bed76aac4d6f2b3ed060fb1f",
+        "url": "https://github.com/xiaozh26/videos-that-sound/releases/download/v0.2.3-demos/train-overlay-075-exact.mkv"
+      },
+      "timeline": {
+        "filename": "train-overlay-075-timeline.json",
+        "bytes": 2746,
+        "sha256": "5caf914f24a827ed143bfcde9fe009e2eaa1b772e291e92da9f853729b13c056",
+        "url": "https://github.com/xiaozh26/videos-that-sound/releases/download/v0.2.3-demos/train-overlay-075-timeline.json",
+        "path": "demos/baselines/train-overlay-075-timeline.json"
+      }
+    }
+  }
+}

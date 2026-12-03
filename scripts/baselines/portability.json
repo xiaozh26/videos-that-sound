@@ -1,0 +1,38 @@
+{
+  "created_utc": "2026-12-03T21:04:08.068389+00:00",
+  "sources": [
+    {
+      "original_snapshot": "scripts/baselines/original-sources/generate_independent_train.py",
+      "original_sha256": "b17eadb30aae0087c3c0bc3db6e0657b3c3eb4cf3abdfb8c85d9fe43cc000fe9",
+      "matches_experiment_record": true,
+      "portable_entry_point": "scripts/baselines/generate_independent_train.py",
+      "portable_sha256": "37c85b89cde2722809723798afd7d16ddae725e26e85dd6d333c96319e1c03c3",
+      "byte_identical": false
+    },
+    {
+      "original_snapshot": "scripts/baselines/original-sources/compose_train.py",
+      "original_sha256": "365fd740bbdef8202d41be8f969d9192ded19670028070116c8cf0a1e71524c0",
+      "matches_experiment_record": true,
+      "portable_entry_point": "scripts/baselines/compose_train.py",
+      "portable_sha256": "8f1e6a771033d7a0526e5b1ae43c8e6aaebda267c624b658eaf232564c40ac1f",
+      "byte_identical": false
+    }
+  ],
+  "adaptations": [
+    "Resolve every runnable path from the clean repository root.",
+    "Accept one explicitly selected GPU index or UUID instead of a machine-specific GPU1 requirement.",
+    "Use a verified pinned joint-train archive or a clean generated joint result instead of requiring the outer historical native-source directory.",
+    "When original generation arrays are absent, compare fresh initial-noise hashes against the preserved published control evidence and identify that distinction.",
+    "Make the separate external-audio diagnostic mux optional; the review gallery contains only frame-decoded results.",
+    "Provide a CPU-only pinned-archive decoder, a portable gallery builder and small mocked-capture tests."
+  ],
+  "unchanged_math": [
+    "Published train configuration except coupling_enabled=false",
+    "Independent video/audio sampling and final read-only audio capture",
+    "Global linear interpolation sample centers and fixed alpha0/.25/.5/.75/1 arithmetic",
+    "Actual saved PNG area2/globalFIR/original HiFiGAN decoding"
+  ],
+  "model_weights_trained": false,
+  "portable_generation_rerun_for_publication": false,
+  "source_snapshots_are_not_runnable_entrypoints": true
+}

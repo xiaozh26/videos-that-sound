@@ -1,0 +1,38 @@
+{
+  "height": 512,
+  "width": 896,
+  "frames": 125,
+  "seed": 42,
+  "audio_noise_seed": 8202,
+  "audio_noise_dtype": "float16",
+  "audio_width": 1024,
+  "audio_owned_start": 0,
+  "steps": 50,
+  "prompt": {
+    "name": "steam_train_approaching",
+    "image": "A realistic cinematic railway documentary shot from a completely stationary low trackside camera. One black steam locomotive is already moving toward the camera on a gentle diagonal railway curve through a dark wooded valley. At the start the locomotive is in the middle distance, with both its front and left side clearly visible. It continuously rolls closer along the rails, becoming substantially larger in the frame by the end. Its large wheels visibly rotate and the connecting rods cycle naturally. Dense white steam rises from the smokestack and trails backward while smaller jets of steam billow beside the wheels. Keep the locomotive front, smokestack, wheels and track visible throughout, with space above the smoke. Dark trees in the upper background, lighter gravel and steel rails below. Strong perspective and realistic mechanical movement, one continuous shot, fixed camera, no camera movement.",
+    "audio": "A steam train chugging and rattling on railway tracks."
+  },
+  "image_negative": "static locomotive, stationary wheels, sideways sliding, reversed motion, floating wheels, broken rails, warped train, duplicate locomotive, toy train, cartoon, painting, camera pan, camera zoom, cuts, flickering, blur, text, watermark",
+  "audio_negative": "",
+  "image_guidance": 5.0,
+  "audio_guidance": 10.0,
+  "consensus_audio_weight": 0.98,
+  "coupling_start": 0.5,
+  "coupling_end": 1.0,
+  "coupling_every": 3,
+  "video_feedback_gain": 1.0,
+  "video_feedback_max_rms": 0.5,
+  "audio_feedback_gain": 0.25,
+  "audio_feedback_max_rms": 0.5,
+  "vocoder_device": "cpu",
+  "shift": 5.0,
+  "fps": 25,
+  "coupling_enabled": false,
+  "pixel_proposal": {
+    "steps": 12,
+    "max_rms": 0.25,
+    "attempts": 6,
+    "regularization": 0.002
+  }
+}

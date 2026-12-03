@@ -2,11 +2,11 @@
 
 The speech demo asks the same basic question as our environmental-sound videos: can the generated pictures also carry the sound? We wanted a recognizable person speaking English, which was difficult with Auffusion's general sound prompts. Grad-TTS gives us a speech-specific diffusion model that can be conditioned on an actual sentence.
 
-The [professor intro](../demos/speech/professor-male.mp4) uses the supplied reference crop and this conditioning text:
+The [current professor demo](../demos/speech/professor-best-project.mp4) uses the supplied reference crop and this conditioning text:
 
-> Our video frames carry their own sound. This is such a cool project!
+> This is the best project I have ever seen. They should all get an A plus in the class.
 
-The pretrained speaker index is 0. The pinned upstream training list maps this index to LibriSpeech speaker 254, annotated male. This selects a generic existing voice; it does not clone the reference person's voice or apply pitch shifting. The actual visual prompt, seeds and correction strengths are in [the intro config](../configs/speech/professor-intro.json). The earlier male-voice sentence is preserved in [release v0.2.0-speech](https://github.com/xiaozh26/videos-that-sound/releases/tag/v0.2.0-speech).
+The pretrained speaker index is 0. The pinned upstream training list maps this index to LibriSpeech speaker 254, annotated male. This selects a generic existing voice; it does not clone the reference person's voice or apply pitch shifting. This is a synthetic demonstration, not an actual quotation or recording of the person. The actual visual prompt, seeds and correction strengths are in [the current config](../configs/speech/professor-best-project-v2.json). The [previous project intro](../demos/speech/professor-male.mp4) and [its config](../configs/speech/professor-intro.json) remain available.
 
 ## Generate it
 
@@ -16,8 +16,8 @@ From a fresh checkout with an available NVIDIA GPU:
 bash scripts/setup.sh --gpu
 .venv/bin/python vts.py download-models --only wan
 .venv/bin/python scripts/setup_speech.py
-CUDA_VISIBLE_DEVICES=0 .venv/bin/python scripts/generate_speech_reference.py \
-  --config configs/speech/professor-intro.json \
+CUDA_VISIBLE_DEVICES=1 .venv/bin/python scripts/generate_speech_reference.py \
+  --config configs/speech/professor-best-project-v2.json \
   --out outputs/my-professor
 ```
 
@@ -30,6 +30,8 @@ The published reference PNG is the exact ordinary crop and resize used by the or
 ## What happens inside the model
 
 Wan encodes the reference image into the first conditioning slice of its video latent. That slice stays fixed. The remaining video coordinates start from seeded noise. Grad-TTS uses the sentence and pretrained speaker embedding to predict a conditioning mean and text durations, then initializes its own noisy speech state. A text-conditioned mean is not a completed recording or a final external spectrogram.
+
+This two-sentence line naturally predicts about 5.02 seconds of speech. Fitting it to the 4.96-second video uses a duration scale of about 0.991, so the pacing stays close to the model's natural prediction. The durations are set before diffusion; the exported soundtrack is not slowed down afterward.
 
 Both models keep denoising. On selected steps, we decode the current video prediction, read its gray pixels as a speech spectrum, and compare that spectrum with Grad-TTS's current clean prediction. A weighted consensus guides bounded corrections to both states. The video correction passes through Wan's own VAE; the speech correction enters Grad-TTS's native score update. Their noise levels are aligned, but their internal states are separate and have different shapes.
 
@@ -59,8 +61,10 @@ To try the published lossless demo on CPU without generating anything:
 
 ```bash
 bash scripts/setup.sh --cpu
-.venv/bin/python scripts/decode_speech_demo.py
+.venv/bin/python scripts/decode_speech_demo.py --demo professor-best-project
 ```
+
+Use `--demo professor-male` to reconstruct the previous project intro. Both commands download a pinned lossless archive and verify its pixels and reconstructed waveform. The new exact archive is in [release v0.2.3-demos](https://github.com/xiaozh26/videos-that-sound/releases/tag/v0.2.3-demos).
 
 To check your own generated PNGs:
 
@@ -73,15 +77,15 @@ CUDA_VISIBLE_DEVICES="" .venv/bin/python scripts/decode_speech_gray_frames.py \
 This reconstructs from PNGs first. Only afterward does it open the source RGB, saved WAV and FFV1 container to compare their pixels, waveform samples and timing. A separate check reopens the source image, re-encodes its conditioning slice and decodes the final video latent:
 
 ```bash
-CUDA_VISIBLE_DEVICES=0 .venv/bin/python scripts/verify_joint_reference.py \
+CUDA_VISIBLE_DEVICES=1 .venv/bin/python scripts/verify_joint_reference.py \
   --sequence outputs/my-professor/native \
   --out outputs/my-professor/native/independent-verification/reference.json
 ```
 
-The packaged [manifest](../demos/speech/manifest.json) and [verification summary](../demos/speech/verification.json) record the exact delivered clip. See [speech setup](speech-setup.md) for pinned sources, weights and isolated dependencies.
+The packaged [manifest](../demos/speech/professor-best-project-manifest.json) and [verification summary](../demos/speech/professor-best-project-verification.json) record the exact delivered clip. See [speech setup](speech-setup.md) for pinned sources, weights and isolated dependencies.
 
 ## What this experiment does and does not show
 
-This intro keeps the generic male speaker, photo conditioning and generation settings of the earlier male example, and supplies the new project-introduction sentence. The first move from the old environmental-sound pipeline to speech changed more: the audio generator, matching vocoder, frequency/time readout, speech solver, coupling strengths and conditioning-frame boundary handling. It is not an ablation isolating one component.
+This clip keeps the generic male speaker, photo conditioning and generation settings of the previous intro, and changes the supplied sentence. The first move from the environmental-sound pipeline to speech changed more: the audio generator, matching vocoder, frequency/time readout, speech solver, coupling strengths and conditioning-frame boundary handling. It is not an ablation isolating one component.
 
-The frame-derived speech and image still compete for the same gray brightness. Visible bands and brightness changes remain, and hand and face details soften during the turn. The requested sentence is conditioning, not a guarantee of perfect pronunciation: the automatic recognizer heard the opening “Our” as “On,” while recovering “This is such a cool project” exactly. The model prompts speaking gestures but does not solve phoneme-level lip synchronization. A reconstruction check proves where the sound came from, rather than certifying natural speech, perfect identity preservation or exact lip timing.
+The frame-derived speech and image still compete for the same gray brightness. Visible bands and brightness changes remain, and hand and face details soften during the turn. Listening feedback found both sentences understandable, with “A plus” slightly unclear. Full-clip automatic transcription also confused that phrase, while recovering the first sentence exactly; a shorter context crop recognized the grade. These checks do not establish perfect pronunciation. The model prompts speaking gestures but does not solve phoneme-level lip synchronization. A reconstruction check proves where the sound came from, rather than certifying natural speech, perfect identity preservation or exact lip timing.

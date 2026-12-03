@@ -2,26 +2,26 @@
 
 Our CS180 project explores a simple idea: can a moving video also carry its own sound in the brightness of its frames?
 
-We started from [Images That Sound](https://ificl.github.io/images-that-sound/), where an image also works as a spectrogram. We wanted to bring that idea to video while keeping recognizable subjects, real motion, and a continuous soundtrack. This repo contains ten short environmental-sound demos, a reference-conditioned English speech intro, three longer demos, and a clearly separated archive of an earlier unsuccessful car experiment.
+We started from [Images That Sound](https://ificl.github.io/images-that-sound/), where an image also works as a spectrogram. We wanted to bring that idea to video while keeping recognizable subjects, real motion, and a continuous soundtrack. This repo contains ten short environmental-sound demos, reference-conditioned English speech, three longer demos, a controlled train-overlay comparison, and a clearly separated archive of an earlier unsuccessful car experiment.
 
 Both current branches use pretrained **Wan2.2-TI2V-5B** for video. The environmental-sound branch uses **Auffusion** and its original **HiFi-GAN** decoder. The speech branch uses **Grad-TTS** and its matching speech **HiFi-GAN**, with an adapted grayscale readout. Grad-TTS speaks supplied text; it does not replace the environmental-sound model. We keep the model weights frozen and change how the models interact during generation. The working model is this inference pipeline, its configs, and pinned pretrained weights, rather than a separately trained project checkpoint. The baseline weights are in `models.lock.json`; the optional speech setup is pinned in `scripts/setup_speech.py`.
 
 ## English speech from a reference image
 
-[![Professor speaking with a grayscale-frame soundtrack](demos/speech/professor-male-poster.png)](demos/speech/professor-male.mp4)
+[![Professor speaking with a grayscale-frame soundtrack](demos/speech/professor-best-project-poster.png)](demos/speech/professor-best-project.mp4)
 
-**[Play the professor intro](demos/speech/professor-male.mp4)** — 4.96 seconds. A supplied image conditions the appearance. The requested line is: “Our video frames carry their own sound. This is such a cool project!” The generated grayscale frames carry the speech. The voice is a generic pretrained male speaker, not a recording or clone of the person in the image.
+**[Play the professor demo](demos/speech/professor-best-project.mp4)** — 4.96 seconds. The requested line is: “This is the best project I have ever seen. They should all get an A plus in the class.” A supplied image conditions the appearance, and the generated grayscale frames carry the speech. This is a synthetic project demo with a generic pretrained male voice, not an actual quotation, recording, or voice clone of the person in the image.
 
-The video and speech states denoise together. The final soundtrack is reconstructed from saved grayscale PNGs, without reading the sentence, reference photo or internal speech state during decoding. Visible spectral bands, some hand blur and opening streaks remain; pronunciation and exact lip synchronization are not guaranteed. The earlier sentence is still available in [release v0.2.0-speech](https://github.com/xiaozh26/videos-that-sound/releases/tag/v0.2.0-speech).
+The video and speech states denoise together. The final soundtrack is reconstructed from saved grayscale PNGs, without reading the sentence, reference photo or internal speech state during decoding. This longer line fits close to the speech model's natural five-second duration. The words “A plus” remain slightly soft, and visible bands, brightness changes and hand blur remain. Exact lip synchronization is not enforced. The [previous project intro](demos/speech/professor-male.mp4) is also preserved.
 
 The [speech guide](docs/speech-demo.md) explains the changed readout and gives generation and verification commands. For a CPU-only frame-decoding demo:
 
 ```bash
 bash scripts/setup.sh --cpu
-.venv/bin/python scripts/decode_speech_demo.py
+.venv/bin/python scripts/decode_speech_demo.py --demo professor-best-project
 ```
 
-This downloads the pinned speech assets and lossless demo, extracts the video pixels, reconstructs the sound, and only then opens the archived waveform for comparison. It writes `outputs/professor-male-decoded/redecoded.mp4` and a verification report.
+This downloads the pinned speech assets and lossless demo, extracts the video pixels, reconstructs the sound, and only then opens the archived waveform for comparison. It writes `outputs/professor-best-project-decoded/redecoded.mp4` and a verification report. The exact archive is attached to [release v0.2.3-demos](https://github.com/xiaozh26/videos-that-sound/releases/tag/v0.2.3-demos).
 
 ## Watch how we generate the video and decode its sound
 
@@ -71,6 +71,20 @@ The airplane approaches with its landing gear down; it does not complete the req
 The [generation guide](docs/new-short-demos.md) gives the commands for all six, including lossless frame-only decoding for the airplane, pig and bear. Their [manifest](demos/new-short/manifest.json) records the actual prompts, seeds, hashes, and observed limitations; [verification results](demos/new-short/verification.json) record the separate source and soundtrack checks. The airplane and pig each pass the original native-source check and all nine checks on their published frames, sound and lossless container. The bear also passes all nine PNG/audio/container checks, but its independent final-latent-to-RGB replay has a small unresolved numerical mismatch, so that source check is **not a pass**. The guide gives the measured errors and retries.
 
 These are lossy viewing copies. Generate the canonical PNGs with the supplied configs to repeat the exact-pixel decoding checks. A successful reconstruction check does not establish realistic sound or precise event synchronization.
+
+### A direct-overlay baseline, still decoded from frames
+
+We also tried the obvious shortcut: generate a train video and a train spectrogram independently, paste the spectrum onto the finished video, then decode sound from the resulting grayscale frames. These are deliberately **post-generation overlays**, separate from our joint method. Each plays its own freshly frame-decoded soundtrack.
+
+| 25% spectrum | 50% spectrum | 75% spectrum |
+| --- | --- | --- |
+| [![25 percent train overlay](demos/baselines/train-overlay-025-poster.png)](demos/baselines/train-overlay-025.mp4) | [![50 percent train overlay](demos/baselines/train-overlay-050-poster.png)](demos/baselines/train-overlay-050.mp4) | [![75 percent train overlay](demos/baselines/train-overlay-075-poster.png)](demos/baselines/train-overlay-075.mp4) |
+
+Compare them with the [unchanged jointly generated train](demos/train.mp4). The prompts, seeds, initial noise, duration and frame decoder match; the independent run disables all feedback during denoising. Every preset blend strength is included.
+
+The difficulty is that the decoder reads ordinary scene brightness as sound information too. A weak overlay keeps the scene visible but distorts the spectrum. A strong overlay preserves more of the spectrum while washing out the train's contrast. Our joint method gives both models time to adjust during generation, instead of combining two finished results. In this example it preserves stronger train-sound evidence than these three blends, but that does not make it universally better than independent sound generation.
+
+Read [why direct overlays struggle, and how joint generation differs](docs/overlay-vs-joint.md) for the same-time visual comparison, the pixel-mixing explanation, measured results and limitations. The [baseline guide](scripts/baselines/README.md) gives generation and CPU reconstruction commands and exact prompts. The [local comparison page](demos/baselines/index.html) shows all four frame-decoded videos together. Lossless overlays and their timelines are attached to [release v0.2.3-demos](https://github.com/xiaozh26/videos-that-sound/releases/tag/v0.2.3-demos).
 
 ### Longer demos
 
@@ -289,7 +303,9 @@ See [validation notes](docs/VALIDATION.md) for the checks performed on this pack
 | `models.lock.json` | Pretrained revisions, file sizes, and checksums |
 | `demos/` | Original short viewing clips, posters, prompts, and the decoding walkthrough |
 | `demos/new-short/` | Six additional short clips, prompts and verification records |
-| `demos/speech/` | Current professor intro, reference image and speech verification records |
+| `demos/speech/` | Professor speech demos, reference image and verification records |
+| `demos/baselines/` | Frame-decoded train overlays, visual comparison and reconstruction records |
+| `scripts/baselines/` | Independent generation, terminal blending and published-baseline decoding |
 | `demos/ten-second/` | Three longer viewing clips, prompts, provenance, and checks |
 | `archive/unsuccessful-image-diffusion-car/` | Isolated historical car method and failure analysis |
 | `tests/` | Small CPU checks for the readout, coupling, and lossless packaging |

@@ -1,0 +1,24 @@
+{
+  "page_sha256": "5b0289dc35fba82cfcdbf6a3c337c43be97838f0c3a861f79301b102a5cb89ae",
+  "players": 4,
+  "links": [
+    "../../configs/train.json",
+    "../train-poster.jpg",
+    "../train.mp4",
+    "train-overlay-025-manifest.json",
+    "train-overlay-025-poster.png",
+    "train-overlay-025.mp4",
+    "train-overlay-050-manifest.json",
+    "train-overlay-050-poster.png",
+    "train-overlay-050.mp4",
+    "train-overlay-075-manifest.json",
+    "train-overlay-075-poster.png",
+    "train-overlay-075.mp4",
+    "../../scripts/baselines/README.md",
+    "../../scripts/baselines/configs/train-independent-v1.json"
+  ],
+  "all_local_links_exist": true,
+  "external_mux_player_present": false,
+  "media_regenerated": false,
+  "gpu_used": false
+}

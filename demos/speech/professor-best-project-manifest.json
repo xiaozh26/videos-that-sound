@@ -1,0 +1,192 @@
+{
+  "schema": "joint-speech-professor-release-v1",
+  "title": "Professor: best project and A-plus demonstration",
+  "method": "joint_gradtts_reference_v1",
+  "duration_seconds": 4.96,
+  "native_frames": 125,
+  "retained_frames": 124,
+  "fps": 25,
+  "config": "configs/speech/professor-best-project-v2.json",
+  "config_sha256": "21c96f780c7c99f37b36cddf1c8620ae42266a6fb4628686c0638fb75a60f71e",
+  "actual_generation_config_sha256": "21c96f780c7c99f37b36cddf1c8620ae42266a6fb4628686c0638fb75a60f71e",
+  "prompt": {
+    "name": "professor_joint_gradtts_male_best_v2",
+    "image": "The person in the supplied image remains the same recognizable professor throughout this medium close shot: the same thin-rimmed glasses, receding light gray-blond hair, face shape, shoulder width and light checked shirt. Keep his existing microphone in the same hand and preserve both visible hands and upper-body proportions. The professor speaks naturally into the microphone, with small changing mouth shapes, subtle blinking and breathing, a gentle head turn and one brief free-hand gesture before relaxing. Preserve the lecture-stage setting and initial framing. The camera stays stationary, no zoom or cut. No visible animals. Do not invent unseen legs or a full-body view.",
+    "audio": "This is the best project I have ever seen. They should all get an A plus in the class."
+  },
+  "image_negative": "different person, generic replacement face, changing face shape, face morphing, different glasses, missing glasses, different hairline, beard, changing clothing, extra fingers, fused hands, duplicate person, duplicate microphone, large gestures, running, dancing, full body, invented legs, camera movement, zoom, cuts, cartoon, animal face, dog, tiger, mouth roaring, subtitles, watermark",
+  "video_seed": 54,
+  "speech_seed": 37,
+  "speech": {
+    "manifest": "models/audio-quality/gradtts-7782c7a223dd/manifest.json",
+    "text": "This is the best project I have ever seen. They should all get an A plus in the class.",
+    "speaker_id": 0,
+    "temperature": 1.5
+  },
+  "speech_duration": {
+    "predicted_columns": 432,
+    "retained_target_columns": 428,
+    "length_scale": 0.9913194444444444,
+    "policy": "Existing official duration scaling to the retained video duration; no phrase-specific timing modification."
+  },
+  "portable_reference": {
+    "file": "professor-reference.png",
+    "sha256": "9e163e82a8499e37efa714311aa250ee5953275111e66aaef8a84b0105f291c7",
+    "matches_actual_conditioning_pixels": true,
+    "preparation": "Existing exact ordinary crop/resize of the supplied reference; no generated repaint"
+  },
+  "model_provenance": {
+    "wan": {
+      "source_revision": "1ea34ff48f87168174e12956e200b1d908b1c5ff",
+      "weight_revision": "921dbaf3f1674a56f47e83fb80a34bac8a8f203e",
+      "backbone": "Official Wan2.2-TI2V-5B",
+      "vae_channels": 48,
+      "vae_stride_time_height_width": [
+        4,
+        16,
+        16
+      ],
+      "patch_size": [
+        1,
+        2,
+        2
+      ],
+      "prediction": "flow velocity; z0=z_sigma-sigma*velocity",
+      "vae_normalization": "upstream48-channel mean and inverse std",
+      "video_model_weights_trainable": false,
+      "audio_model_loaded": false,
+      "package_import": "nativeTI2V only; skips eager optional S2V/Animate imports",
+      "gradient_interface": "encode_video/decode_video/predict_velocity retain input autograd; native_video is upstream no-grad control"
+    },
+    "gradtts": {
+      "source_revision": "7782c7a223dd25df47b4538698ee9756774e2924",
+      "manifest": "models/audio-quality/gradtts-7782c7a223dd/manifest.json",
+      "manifest_sha256": "61d23a72f282373f3d7e17a77a848c7495347f3a5e68c3d74048208e3f74940c",
+      "checkpoint": {
+        "path": "models/audio-quality/gradtts-7782c7a223dd/grad-tts-libri-tts.pt",
+        "sha256": "148ec9e2735592332e8d2308e5f91d50d1aa9bf72873c780bea72c10e883ef2b",
+        "bytes": 59672849,
+        "url": "https://drive.google.com/uc?export=download&id=14JxcJJ4_t3p38YI2LPDXcinauk76Lj4g"
+      },
+      "source_patch_notes": [
+        {
+          "file": "model/tts.py",
+          "change": "Move training-only monotonic_align import inside compute_loss; inference forward and neural operations are unchanged.",
+          "original_sha256": "bc629badffebf6c738003f7b7d3373de429fba68fce6340e29fc0ff949c83a0d",
+          "patched_sha256": "5f001bc0ed8abbf9a7652cea6ad758b67037dca1ce0eeaa7213c4de86096fe23"
+        }
+      ],
+      "source_sha256": {
+        "data.py": "4626475d68983b419b3f44ba44335332abeab3b7c3e8bfdcd7eda1636653f228",
+        "hifi-gan/env.py": "64cae098db26cba55b7a8369f54fa0c0acd75f08b83950f571e22b8bd678677f",
+        "hifi-gan/meldataset.py": "6b56b6815190f774a1df82d34ad492051d64fed84bb8292a8edc872d869d688e",
+        "hifi-gan/models.py": "659ff1fc035c93c50d219f1138908ab91cc09d0f80693656774c2e2640d03a35",
+        "hifi-gan/xutils.py": "b11cf9164aeb356045f257540e70359b79e9c2bf7f14ccc9ce9f58562dd97eff",
+        "inference.py": "bea98b34d0b0368d40ef393463467a835917daba2dc67bbdf2e315f11288d5d7",
+        "model/__init__.py": "893dc02690ff57e70bbe5a44fa08e7b50e1296e02791f3d275221d0094c34fc2",
+        "model/base.py": "152ca04beddc4166473e3694c4e8b746b9a37277621ad04ea19d0c391ab20fd8",
+        "model/diffusion.py": "a054117d2aff9e88b59937c202ebe3f0f230f67670aaae2a2c4a074429eb5b60",
+        "model/monotonic_align/__init__.py": "580486f1b04d5e5c1ef657dcc685bce8ed8010cff7b06141dc8178d30ae5e5cb",
+        "model/monotonic_align/setup.py": "2339944c3df701ffb8dadce348498b45b2dc2441a04c0d78ec18abe5a9a664fa",
+        "model/text_encoder.py": "af4d5408ae535c8c327bea58a1c06f9574e348a005bf903eefb9e091597c9262",
+        "model/tts.py": "5f001bc0ed8abbf9a7652cea6ad758b67037dca1ce0eeaa7213c4de86096fe23",
+        "model/utils.py": "af1b3b03953c869b77f62de4e4a9699043f42ac769e8d3bb075826f2a6dceaef",
+        "params.py": "41d19e69a185ac2d275da41f89756f5e38873c0fa056806424785bc3e5b563dd",
+        "text/__init__.py": "e3cc3c9c5aa42ba497026a9303be1e232e2c431462312a8ffe67022522058051",
+        "text/cleaners.py": "3ce71d4cddc557699ead10208932a44655225b432dcdbaeb705f42d87347156e",
+        "text/cmudict.py": "f28e635790c28b956a6bd93b3363ceb7b3f31f8e3a6cedea1ee5425b51afecc5",
+        "text/numbers.py": "edba4f18bc07fced4492ee0e626993911469f573252da9f1d63a1a47d07c5d06",
+        "text/symbols.py": "1c7426f9497b6076ec582e2ecd55ce34bd1c18a1d2da8a04c59239c1f4e5a2cc",
+        "train.py": "fecd1ff73209329ba15b92f1a22172cff05f1a87eefc8644aaa4c6cf6d26e419",
+        "train_multi_speaker.py": "52d072cee8e58e7477b537261c439ad8a4efb54777c06e0dd635c2ad0a843ee3",
+        "utils.py": "2a02d0b34d8d04608435b9a8d0a5fef472588624ec885516f87f09108994a529"
+      },
+      "cmu_dictionary_sha256": "00808e2681a39fc0648fb129d36b25569f5fe8aa263520a4db2d405e712ec3a5",
+      "native_state": "Unbounded natural-log80-bin mel spectrogram",
+      "model_weights_trainable": false,
+      "text_conditioning_is_finished_spectrum": false,
+      "new_speech_voice_is_reference_person_voice": false
+    },
+    "vocoder": {
+      "manifest": "models/audio-quality/gradtts-7782c7a223dd/manifest.json",
+      "manifest_sha256": "61d23a72f282373f3d7e17a77a848c7495347f3a5e68c3d74048208e3f74940c",
+      "source_revision": "7782c7a223dd25df47b4538698ee9756774e2924",
+      "vocoder": "models/audio-quality/gradtts-7782c7a223dd/hifigan.pt",
+      "vocoder_sha256": "64aa99598e561596c69cb86f738890a8400fac97d367159ba6ee1bbb9e348cde",
+      "vocoder_config": "models/audio-quality/gradtts-7782c7a223dd/hifigan-config.json",
+      "vocoder_config_sha256": "cd6e191e81b217328429e4802ed738a7f623f3d7d84919a9289c54522b6215a3",
+      "sample_rate": 22050,
+      "hop_samples": 256,
+      "mel_bins": 80,
+      "text_or_gradtts_weights_loaded": false
+    }
+  },
+  "generation_source_sha256": {
+    "scripts/continue_joint.py": "882b78c0e795098793850d688fa14bde023a0dc88d4a79c6a788d019dfe85962",
+    "vts.py": "64064a431b4dcab58b3a712d6570bfcf7783ec3a0e30da43fed27163a963feeb",
+    "videosthatsound/joint_continuation.py": "9cee97b2b0bab9784cd8392c15dedb0894b4c0ab5bb8ab2f93ee7fa1fed6ee5c",
+    "videosthatsound/gray_time_wan_native.py": "79e1645da61e79515f3b4a98f4c541057b12345f537a6ab2bf534c6ec4f861d0",
+    "videosthatsound/gray_time_adapter.py": "c3cdfb154349d5f4194f8d607a69716fd3d14ea93959afe6bd87768ef995fd56",
+    "videosthatsound/gray_time_native_view.py": "e951ea5978dc9aed79e2e7babd9d25ec9547c1162a4f6b1462b44a955d8b84ea",
+    "videosthatsound/gray_time_native_export.py": "22ec026cf94f1a4084c6aa236e6db18a2c47d9d4ea5a144ba0ae101682baaa88",
+    "videosthatsound/gray_time_export.py": "1b71785720935d1e07989d944f7d76ce50e8c80b917c5c54374525e4e7c8a6a6",
+    "videosthatsound/joint_helpers.py": "a37821a41b99eb7ead261dc226a1fc461db6459280874683932594e939865c58",
+    "videosthatsound/wan_native.py": "107a7776f8b7fb356b5ffa799d2a641793c4fb9e2b71e308070d3caab51c4bf8",
+    "videosthatsound/temporal_window.py": "70b2214471b39af69573ae761801ab2e14c6a3f1d5d4ded528bd08b2815598d4",
+    "videosthatsound/inference_inputs.py": "e64d183a6e492f84441375da28e0f8fbfed992d0545e60f2a4338d07391c348d",
+    "videosthatsound/models.py": "6db979e80ede8d07b4ec23bb8167bb2e5e501115a8df54c26d07f62006faae29",
+    "videosthatsound/representation.py": "f415b04dd033725f6d71d82e630853aa2d3c5973a4f15353075a10e743cfa06a",
+    "videosthatsound/audio_gain.py": "2ae5552195df1dba16f46a7ddfa29d680440050a6b249d10c0cfb2f57b38c86e",
+    "videosthatsound/audio_level.py": "ce340013e07b2190db3ab5bebef276fabf9462237c709739a15a88f1c3c2ebab",
+    "videosthatsound/color_frames.py": "f3e8b6a1cd1025b2b2874544d9af54541d58a69823ef20069cb41d79094acf33",
+    "videosthatsound/vendor_hifigan.py": "42a2ae044a0e728349a1a7dd71d8c4830e919278babc5ef61100798208aa5b6e",
+    "videosthatsound/joint_reference.py": "e1e23b52cf5171606e7c7a66b4d480e791bd7f7fb90ef2537d4324e25870b951",
+    "scripts/generate_reference.py": "95e486f17cf64e12199b7d146c2c01cca86a6f2b1f102ca0eff04f7c96fd2f05",
+    "videosthatsound/gradtts_expert.py": "d4dd4a305e6036f08c8a62b6c07cadb3cbc4cacb50c0f388f33453adf9e7e6af",
+    "videosthatsound/joint_gradtts_reference.py": "e23d2c50e1aeef782259f489d57e99f2bc3f3abd3f739bc9bdf9fd4073a1d89d",
+    "videosthatsound/speech_gray.py": "96096a8738f45dbcbe6883b7ec0fde38f189c000f601f49d339ec0d2b843ac47",
+    "videosthatsound/speech_gray_hq.py": "946bca7803f356fe90967bfa26b21a4b6cae70f1250644932915335c92c6109c",
+    "scripts/generate_speech_reference.py": "9acadfb9354c6e05ab4040c93158d153dda60f7bf361921c77ac2e99b5f01c9a",
+    "scripts/export_speech_gray_frames.py": "e01ad03df9592fb32840b470078ba4db9c93c0adae97052c5749fd5ebe0ae32e",
+    "scripts/decode_speech_gray_frames.py": "8d53ce54906386abbdf1587d0e78764f47895c4fa35f546ef8b3350470912810"
+  },
+  "video": {
+    "file": "professor-best-project.mp4",
+    "bytes": 3054990,
+    "sha256": "52d055954d93b025840a5ddbd3b7ee9e39cc520efdb784e0f64b484d517fe231"
+  },
+  "poster": {
+    "file": "professor-best-project-poster.png",
+    "retained_frame": 41,
+    "source": "Unchanged exported display frame",
+    "sha256": "335d48714854469dd5f114837689d895400305a0fc8758a32bec900f18c93c82"
+  },
+  "timeline": {
+    "file": "professor-best-project-timeline.json",
+    "sha256": "ef6e88a17b982651bce5d5329f44fcbf99207306de2b7a865afa1f2b18d9ab32"
+  },
+  "audio": {
+    "source_pcm16_sha256": "ca725c59937381d6414eb8752c76eca67a36cba6a3c661eafd37af221294c971",
+    "samples": 109368,
+    "sample_rate": 22050,
+    "sound_source": "Fresh reconstruction from the retained generated grayscale PNGs; no transcript or internal speech state is read by the decoder."
+  },
+  "voice": "Synthetic generic pretrained male speaker 0. This is not a voice clone, real recording, real quote or endorsement by the reference person.",
+  "observations_en": [
+    "The supplied face, glasses, checked shirt and microphone remain recognizable while the head and free hand move.",
+    "Both spoken sentences were accepted for publication by the user."
+  ],
+  "limitations_en": [
+    "The words A plus remain slightly soft; the user chose to publish this version as-is.",
+    "Horizontal spectral bands, brightness changes and some hand-motion blur remain visible.",
+    "Precise lip synchronization is not established. Only the visible upper body is evaluated."
+  ],
+  "publication_approved": true,
+  "publication_approval_scope": "Current v2 clip as-is, after user inspection; imperfect grade-phrase articulation remains documented.",
+  "human_approved_this_male_clip": true,
+  "perfect_articulation_claimed": false,
+  "lip_synchronization_claimed": false,
+  "mp4_notice": "Lossy viewing copy; the release FFV1 archive preserves the physical decoding pixels.",
+  "final_frames_or_audio_modified_for_packaging": false,
+  "new_explanation_video_included": false
+}

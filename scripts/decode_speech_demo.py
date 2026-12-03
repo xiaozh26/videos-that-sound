@@ -20,7 +20,9 @@ def sha(path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--out', default='outputs/professor-male-decoded')
+    parser.add_argument('--demo', choices=('professor-male', 'professor-best-project'), default='professor-male',
+                        help='Choose the published speech clip; the original intro remains the default.')
+    parser.add_argument('--out', help='New output directory; defaults to outputs/<demo>-decoded.')
     parser.add_argument('--local-archive', type=Path, help='Use a previously downloaded archive; its pinned hash is still checked.')
     args = parser.parse_args()
     from vts import fetch_asset, new_output
@@ -30,7 +32,9 @@ def main():
     from videosthatsound.speech_gray_hq import decode_speech_audio, write_speech_audio
     import numpy as np
 
-    metadata = json.loads((ROOT/'demos/speech/canonical-assets.json').read_text())
+    catalog = ('canonical-assets.json' if args.demo == 'professor-male'
+               else 'professor-best-project-canonical-assets.json')
+    metadata = json.loads((ROOT/'demos/speech'/catalog).read_text())
     if metadata['schema'] != 'joint-speech-canonical-assets-v1':
         raise ValueError('Unexpected speech asset manifest')
     setup(ROOT, check_only=False)
@@ -41,7 +45,7 @@ def main():
     timeline = repository_path(metadata['timeline']['path'], must_exist=True)
     if sha(timeline) != metadata['timeline']['sha256']:
         raise ValueError('Speech timeline differs from its published hash')
-    out = new_output(args.out)
+    out = new_output(args.out or f'outputs/{args.demo}-decoded')
     sequence = out/'input'; frames = sequence/'frames'; frames.mkdir(parents=True)
     shutil.copyfile(timeline, sequence/'timeline.json')
     print('Extracting only the video stream; the archived audio is not a decoder input.', flush=True)
@@ -66,7 +70,7 @@ def main():
         raise ValueError('Reconstructed speech has the wrong duration')
     error = actual.astype(np.float64)-original.astype(np.float64)
     maximum = float(np.abs(error).max())
-    verification = {'pixels_bitexact': True, 'canonical_pixel_stream_sha256': pixel_hash.hexdigest(),
+    verification = {'demo': args.demo, 'pixels_bitexact': True, 'canonical_pixel_stream_sha256': pixel_hash.hexdigest(),
         'frames': len(paths), 'sample_rate': 22050, 'audio_samples': len(actual),
         'waveform_bitexact': bool(np.array_equal(original, actual)),
         'max_absolute_waveform_error': maximum, 'waveform_rmse': float(np.sqrt(np.mean(error**2))),

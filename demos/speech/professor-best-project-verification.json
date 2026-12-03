@@ -1,0 +1,37 @@
+{
+  "source_anchor_native": {
+    "saved_anchor_rgb_vs_independent_preprocess_bitexact": true,
+    "saved_anchor_latent_vs_independent_encode_bitexact": true,
+    "final_first_latent_vs_independent_encode_bitexact": true,
+    "final_first_latent_vs_saved_anchor_bitexact": true,
+    "full_terminal_rgb_bitexact": true,
+    "original_reference_hash_matches": true,
+    "preprocessed_reference_hash_matches": true,
+    "passed": true,
+    "identity_approved": false,
+    "audio_quality_approved": false
+  },
+  "source_proof_sha256": "b6ff45005b741eeb453247ce11c31585082feac74805af1960180a3bc349b7cb",
+  "png_audio_container": {
+    "canonical_png_all_grayscale": true,
+    "native_rgb_to_png_bitexact": true,
+    "png_only_raw_audio_bitexact": true,
+    "png_only_playback_audio_bitexact": true,
+    "png_only_pcm16_audio_bitexact": true,
+    "ffv1_pixels_bitexact": true,
+    "ffv1_float_audio_bitexact": true,
+    "timestamps_match": true,
+    "audio_packets_continuous": true,
+    "passed": true
+  },
+  "pixel_proof_sha256": "9f46204e149019e74ae1f0cff934e66c57f79d3d32c79fbbc4dba9f1972e4a32",
+  "ordered_rgb16_pixels_sha256": "7c5857c54e7e9754d286c3f06bf34604cb6956b9d6b9fceab18dab679f814b51",
+  "source_reference_provenance_sha256": "8d580b7c7d1c6dbda07aee3b0a7991e67cf8e865204e90b3448589a3d645b976",
+  "actual_generation_manifest_sha256": "596ec9a4aa39ccf57bdde61916801243308e104dcecc1bd9d7dcacbd5c18553c",
+  "actual_export_manifest_sha256": "34947f2198c63491fb50c28c09046981126fcd9d5c68af3f0bef4037cadf2f77",
+  "portable_config_equals_actual_config": true,
+  "portable_reference_sha256": "9e163e82a8499e37efa714311aa250ee5953275111e66aaef8a84b0105f291c7",
+  "actual_conditioning_pixels_sha256": "635201ee639fe7cc1f07dbaeafe65e94b7ce7f43df12c86d0f8976571cf3b396",
+  "source_proofs_recomputed_during_packaging": false,
+  "scope": "Archived seven source/anchor checks and nine PNG/audio/container checks. Packaging verifies the frozen config and proof bindings; perceptual judgments are separate."
+}
