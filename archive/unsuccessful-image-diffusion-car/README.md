@@ -2,6 +2,10 @@
 
 This is an archive of an approach we tried before the current model. The car moves, and its frames were used to make the sound, but the overlapping frame spectra did not agree. We kept the example because it explains an important mistake in our first attempt to extend Images That Sound to video.
 
+It follows our [first static Images That Sound reproduction](../images-that-sound-stage1/README.md). The [full iteration story](../../docs/iterations.md) explains how this attempt led to the current native-video model and a different time representation.
+
+[![Earlier image-diffusion car](demo/car-poster.jpg)](demo/car.mp4)
+
 [Watch the original uploaded car clip](demo/car.mp4) · [Recovered generation record](metadata/pilot-manifest.json) · [Identification evidence](metadata/temporal-fingerprint.json)
 
 The clip is 10.24 seconds long, at 480 × 256 and 25 fps. The car's body, roof and wheels change during the shot. It is an unsuccessful previous attempt, not one of the current demos.

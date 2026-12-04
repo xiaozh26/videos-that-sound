@@ -1,0 +1,126 @@
+{
+  "stage": 1,
+  "created_utc": "2026-11-23T01:07:11.465120+00:00",
+  "prompt": {
+    "name": "garden",
+    "image": "a painting of a garden, grayscale",
+    "audio": "birds chirping"
+  },
+  "seed": 1234,
+  "mode": "joint",
+  "config": {
+    "height": 256,
+    "width": 1024,
+    "steps": 100,
+    "image_guidance": 10.0,
+    "audio_guidance": 10.0,
+    "image_start_step": 10,
+    "audio_weight": 0.5,
+    "crop_right": 32,
+    "image_negative": "",
+    "audio_negative": "",
+    "seeds": [
+      1234,
+      1235,
+      1236,
+      1237
+    ],
+    "prompts": [
+      {
+        "name": "bells",
+        "image": "a painting of castle towers, grayscale",
+        "audio": "bell ringing"
+      },
+      {
+        "name": "garden",
+        "image": "a painting of a garden, grayscale",
+        "audio": "birds chirping"
+      },
+      {
+        "name": "train",
+        "image": "a painting of a train, grayscale",
+        "audio": "a train moving on railroad tracks"
+      },
+      {
+        "name": "ocean",
+        "image": "a painting of ocean waves crashing on a beach, grayscale",
+        "audio": "ocean waves crashing on a beach"
+      },
+      {
+        "name": "fire",
+        "image": "a painting of a campfire, grayscale",
+        "audio": "fire crackling"
+      },
+      {
+        "name": "rain",
+        "image": "a painting of rain on a window, grayscale",
+        "audio": "rain falling"
+      }
+    ]
+  },
+  "metrics": {
+    "samples": 158720,
+    "sample_rate": 16000,
+    "duration_seconds": 9.92,
+    "peak": 0.41555580496788025,
+    "rms": 0.05591019436641735,
+    "dc_offset": 9.985932865319568e-06,
+    "clipping_fraction": 0.0,
+    "logmel_mae": 0.5468499660491943,
+    "logmel_mae_interior": 0.5464224480526478,
+    "logmel_correlation_interior": 0.9390526171436786,
+    "generation_seconds": 13.529297954999493,
+    "peak_vram_mib": {
+      "cuda:0": 5284.15625
+    },
+    "image_audio_decoder_max_abs_difference": 0.0
+  },
+  "compatibility": {
+    "noise_schedules_equal": true,
+    "vae_weights_equal": true,
+    "vae_scaling_factors": {
+      "sd15": 0.18215,
+      "auffusion": 0.18215
+    },
+    "prediction_types": {
+      "sd15": "epsilon",
+      "auffusion": "epsilon"
+    }
+  },
+  "models": {
+    "sd15": {
+      "repo": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+      "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14"
+    },
+    "auffusion": {
+      "repo": "auffusion/auffusion-full-no-adapter",
+      "revision": "a75ebf2e22d76f8b3cdafcd2a42fd4abba43f7ec"
+    }
+  },
+  "source_sha256": "46d7b4682ea0353adc5d6d9965b56cb4e5ddc98d804be98e28cd2c6625b1f38e",
+  "upstream_revision": "f74f0dafcfcd5359730f44877e629b8c9bea8d73",
+  "runtime": {
+    "torch": "2.4.1+cu121",
+    "cuda": "12.1",
+    "visible_physical_gpus": "1",
+    "devices": {
+      "cuda:0": "NVIDIA GeForce RTX 2080 Ti"
+    },
+    "denoisers_dtype": "float16",
+    "vae_vocoder_dtype": "float32"
+  },
+  "representation": {
+    "full_columns": 1024,
+    "saved_columns": 992,
+    "hop_samples": 160,
+    "sample_rate": 16000,
+    "normalization": "fixed natural log magnitude [log(1e-5),log(200)]",
+    "spectrogram_png": "16-bit grayscale, high frequencies at top",
+    "preview_png": "contrast adjusted for display only; do not decode"
+  },
+  "human_review": {
+    "visual_recognizable": null,
+    "audio_recognizable": null,
+    "notes": "Awaiting user listening and visual review"
+  }
+}

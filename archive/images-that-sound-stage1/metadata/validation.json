@@ -1,0 +1,328 @@
+{
+  "created_utc": "2026-12-04T23:49:00.106608+00:00",
+  "scope": "CPU packaging and PNG decoding checks; no downloads, fresh environment installation or GPU generation.",
+  "passed": true,
+  "checks": {
+    "all_30_historical_result_files_match_preserved_hashes": true,
+    "preserved_and_adapted_source_hashes_match": true,
+    "new_packaging_script_hashes_match": true,
+    "all_python_sources_parse": true,
+    "shell_syntax": true,
+    "imports_resolve_inside_this_archive": true,
+    "archive_root_is_isolated": true,
+    "unsupported_adapters_rejected_before_model_loading": true,
+    "generation_decoder_download_and_setup_help": true,
+    "multiple_gpu_selection_rejected_without_execution": true,
+    "only_two_original_model_repositories_packaged": true,
+    "bells_config_matches_original": true,
+    "bells_original_model_revisions_match": true,
+    "bells_original_seed_and_joint_mode": true,
+    "bells_canonical_geometry": true,
+    "bells_historical_pcm_geometry": true,
+    "bells_preview_streams_and_duration": true,
+    "bells_fresh_cpu_png_decode_valid": true,
+    "train_config_matches_original": true,
+    "train_original_model_revisions_match": true,
+    "train_original_seed_and_joint_mode": true,
+    "train_canonical_geometry": true,
+    "train_historical_pcm_geometry": true,
+    "train_preview_streams_and_duration": true,
+    "train_fresh_cpu_png_decode_valid": true,
+    "rain_config_matches_original": true,
+    "rain_original_model_revisions_match": true,
+    "rain_original_seed_and_joint_mode": true,
+    "rain_canonical_geometry": true,
+    "rain_historical_pcm_geometry": true,
+    "rain_preview_streams_and_duration": true,
+    "rain_fresh_cpu_png_decode_valid": true,
+    "fire_config_matches_original": true,
+    "fire_original_model_revisions_match": true,
+    "fire_original_seed_and_joint_mode": true,
+    "fire_canonical_geometry": true,
+    "fire_historical_pcm_geometry": true,
+    "fire_preview_streams_and_duration": true,
+    "fire_fresh_cpu_png_decode_valid": true,
+    "garden_config_matches_original": true,
+    "garden_original_model_revisions_match": true,
+    "garden_original_seed_and_joint_mode": true,
+    "garden_canonical_geometry": true,
+    "garden_historical_pcm_geometry": true,
+    "garden_preview_streams_and_duration": true,
+    "garden_fresh_cpu_png_decode_valid": true,
+    "ocean_config_matches_original": true,
+    "ocean_original_model_revisions_match": true,
+    "ocean_original_seed_and_joint_mode": true,
+    "ocean_canonical_geometry": true,
+    "ocean_historical_pcm_geometry": true,
+    "ocean_preview_streams_and_duration": true,
+    "ocean_fresh_cpu_png_decode_valid": true,
+    "reference_wav_does_not_change_synthesis": true
+  },
+  "decodes": [
+    {
+      "source": "results/bells/spectrogram.png",
+      "source_png_sha256": "474169056e9ef4ce6e185acb67256cd574222afc7a5cb8cfc3edb11f555716d1",
+      "device": "cpu",
+      "synthesis_inputs": [
+        "canonical gray16 PNG",
+        "fixed pixel-to-log-mel mapping",
+        "pinned HiFi-GAN vocoder"
+      ],
+      "input_columns": 992,
+      "crop_right": 0,
+      "prompts_latents_or_reference_audio_used_for_synthesis": false,
+      "warning": "The retained historical PNG omits 32 right-context columns. Its reconstruction need not equal the original WAV, especially near the end.",
+      "samples": 158720,
+      "sample_rate": 16000,
+      "duration_seconds": 9.92,
+      "peak": 0.9169192910194397,
+      "rms": 0.21791056042324358,
+      "dc_offset": -0.0005873806824724632,
+      "clipping_fraction": 0.0,
+      "historical_comparison": {
+        "reference_used_only_after_synthesis": true,
+        "reference_sha256": "476b44f9f05e6440fa10338242f015be42dd818ffe5b26be2c4971390efa8aa9",
+        "whole_clip": {
+          "waveform_rmse": 0.0471723953494612,
+          "waveform_max_abs_error": 1.2383472323417664,
+          "waveform_snr_db": 13.291426569426019
+        },
+        "excluding_final_250ms": {
+          "waveform_rmse": 9.693702106917398e-05,
+          "waveform_max_abs_error": 0.0012185648083686829,
+          "waveform_snr_db": 66.89950950686226
+        },
+        "final_250ms": {
+          "waveform_rmse": 0.29714803834114123,
+          "waveform_max_abs_error": 1.2383472323417664,
+          "waveform_snr_db": 0.7131126139003103
+        }
+      },
+      "output_wav_sha256": "a59713012ec819e8387f38f3e2dd6930d48389d64c796d7f7702c0932df3bf52",
+      "scene": "bells"
+    },
+    {
+      "source": "results/train/spectrogram.png",
+      "source_png_sha256": "39fe00883280c5a395764b7d538a975788d8b79ecdc43f5ea96e1156f762f31e",
+      "device": "cpu",
+      "synthesis_inputs": [
+        "canonical gray16 PNG",
+        "fixed pixel-to-log-mel mapping",
+        "pinned HiFi-GAN vocoder"
+      ],
+      "input_columns": 992,
+      "crop_right": 0,
+      "prompts_latents_or_reference_audio_used_for_synthesis": false,
+      "warning": "The retained historical PNG omits 32 right-context columns. Its reconstruction need not equal the original WAV, especially near the end.",
+      "samples": 158720,
+      "sample_rate": 16000,
+      "duration_seconds": 9.92,
+      "peak": 0.9212794899940491,
+      "rms": 0.20647941855073784,
+      "dc_offset": -0.0004822251247239526,
+      "clipping_fraction": 0.0,
+      "historical_comparison": {
+        "reference_used_only_after_synthesis": true,
+        "reference_sha256": "182529601c0b550e1f9919bcf4e44f44dbb00123f9a18cfe85cc79c120c9d5d7",
+        "whole_clip": {
+          "waveform_rmse": 0.022309630600205604,
+          "waveform_max_abs_error": 0.8143226504325867,
+          "waveform_snr_db": 19.32602033098804
+        },
+        "excluding_final_250ms": {
+          "waveform_rmse": 0.0003659706983103293,
+          "waveform_max_abs_error": 0.0073854029178619385,
+          "waveform_snr_db": 55.03056444638497
+        },
+        "final_250ms": {
+          "waveform_rmse": 0.14051453246773932,
+          "waveform_max_abs_error": 0.8143226504325867,
+          "waveform_snr_db": 3.1989412888735558
+        }
+      },
+      "output_wav_sha256": "885db0ba54c0ba79b841a8aaa3d1e2cb6d2083590c1c420ad6d4800ccccadda4",
+      "scene": "train"
+    },
+    {
+      "source": "results/rain/spectrogram.png",
+      "source_png_sha256": "823955f8aff7bc67ec83079984214605ca6d8eabe6a615b79ae326b31053c7cd",
+      "device": "cpu",
+      "synthesis_inputs": [
+        "canonical gray16 PNG",
+        "fixed pixel-to-log-mel mapping",
+        "pinned HiFi-GAN vocoder"
+      ],
+      "input_columns": 992,
+      "crop_right": 0,
+      "prompts_latents_or_reference_audio_used_for_synthesis": false,
+      "warning": "The retained historical PNG omits 32 right-context columns. Its reconstruction need not equal the original WAV, especially near the end.",
+      "samples": 158720,
+      "sample_rate": 16000,
+      "duration_seconds": 9.92,
+      "peak": 0.807889997959137,
+      "rms": 0.1289572667046611,
+      "dc_offset": -0.00011855991230111653,
+      "clipping_fraction": 0.0,
+      "historical_comparison": {
+        "reference_used_only_after_synthesis": true,
+        "reference_sha256": "8cdf5ce96cd6723a758e058b32d93d85ac266119b70ee5e972588de890548370",
+        "whole_clip": {
+          "waveform_rmse": 0.020086530816745062,
+          "waveform_max_abs_error": 1.0915585458278656,
+          "waveform_snr_db": 16.15182743973179
+        },
+        "excluding_final_250ms": {
+          "waveform_rmse": 0.00018770763373853486,
+          "waveform_max_abs_error": 0.0037859827280044556,
+          "waveform_snr_db": 56.67883457739106
+        },
+        "final_250ms": {
+          "waveform_rmse": 0.12652381579155905,
+          "waveform_max_abs_error": 1.0915585458278656,
+          "waveform_snr_db": 2.0514615125583675
+        }
+      },
+      "output_wav_sha256": "5ccadc08a0cb382235c06da45cf3bc3905207a24eac3f996b37a83cc7fad8c87",
+      "scene": "rain"
+    },
+    {
+      "source": "results/fire/spectrogram.png",
+      "source_png_sha256": "f9833221fa2e63796abc0ffcaba654a45cafa557203bd4502283e2bf6d4feb45",
+      "device": "cpu",
+      "synthesis_inputs": [
+        "canonical gray16 PNG",
+        "fixed pixel-to-log-mel mapping",
+        "pinned HiFi-GAN vocoder"
+      ],
+      "input_columns": 992,
+      "crop_right": 0,
+      "prompts_latents_or_reference_audio_used_for_synthesis": false,
+      "warning": "The retained historical PNG omits 32 right-context columns. Its reconstruction need not equal the original WAV, especially near the end.",
+      "samples": 158720,
+      "sample_rate": 16000,
+      "duration_seconds": 9.92,
+      "peak": 0.4430069327354431,
+      "rms": 0.03410793398111469,
+      "dc_offset": -1.2024931391653493e-05,
+      "clipping_fraction": 0.0,
+      "historical_comparison": {
+        "reference_used_only_after_synthesis": true,
+        "reference_sha256": "7587c7842682235c0c4bb34f82710ab1dcb8b8fbcfd5f1aea55e3c9201f0be9a",
+        "whole_clip": {
+          "waveform_rmse": 0.003595869462795355,
+          "waveform_max_abs_error": 0.19602908194065094,
+          "waveform_snr_db": 19.547661200033993
+        },
+        "excluding_final_250ms": {
+          "waveform_rmse": 6.865416310049208e-05,
+          "waveform_max_abs_error": 0.0011315178126096725,
+          "waveform_snr_db": 53.92561636824176
+        },
+        "final_250ms": {
+          "waveform_rmse": 0.022647098819770343,
+          "waveform_max_abs_error": 0.19602908194065094,
+          "waveform_snr_db": 3.744662342680367
+        }
+      },
+      "output_wav_sha256": "815592accfa9b9e1d267d821a9325d4f7c0920fc522dbd82f37b199dc4b2af13",
+      "scene": "fire"
+    },
+    {
+      "source": "results/garden/spectrogram.png",
+      "source_png_sha256": "eb30bae4bc7557d9dbefdeebed84385cee388733a10f72f7ee0ff3e14acd9ee8",
+      "device": "cpu",
+      "synthesis_inputs": [
+        "canonical gray16 PNG",
+        "fixed pixel-to-log-mel mapping",
+        "pinned HiFi-GAN vocoder"
+      ],
+      "input_columns": 992,
+      "crop_right": 0,
+      "prompts_latents_or_reference_audio_used_for_synthesis": false,
+      "warning": "The retained historical PNG omits 32 right-context columns. Its reconstruction need not equal the original WAV, especially near the end.",
+      "samples": 158720,
+      "sample_rate": 16000,
+      "duration_seconds": 9.92,
+      "peak": 0.41553589701652527,
+      "rms": 0.055962649739509464,
+      "dc_offset": 1.1184580660658907e-05,
+      "clipping_fraction": 0.0,
+      "historical_comparison": {
+        "reference_used_only_after_synthesis": true,
+        "reference_sha256": "8b131f27f9b4f93c129938b69e76e8767d2fc19cd11a74e995f1a3bb49e21329",
+        "whole_clip": {
+          "waveform_rmse": 0.0038967779557778724,
+          "waveform_max_abs_error": 0.1605040580034256,
+          "waveform_snr_db": 23.13571539295996
+        },
+        "excluding_final_250ms": {
+          "waveform_rmse": 8.998408956940857e-05,
+          "waveform_max_abs_error": 0.002087600529193878,
+          "waveform_snr_db": 55.89351192365548
+        },
+        "final_250ms": {
+          "waveform_rmse": 0.02454022777259253,
+          "waveform_max_abs_error": 0.1605040580034256,
+          "waveform_snr_db": 5.953514051430247
+        }
+      },
+      "output_wav_sha256": "570331e55d1953f7b105905b88cae1aaab702e1a6377fafb31db9b408754c338",
+      "scene": "garden"
+    },
+    {
+      "source": "results/ocean/spectrogram.png",
+      "source_png_sha256": "403f6557bcdc59e66bdef9a7b1bd358d2f4d597ef186230fd514a162d4f283a5",
+      "device": "cpu",
+      "synthesis_inputs": [
+        "canonical gray16 PNG",
+        "fixed pixel-to-log-mel mapping",
+        "pinned HiFi-GAN vocoder"
+      ],
+      "input_columns": 992,
+      "crop_right": 0,
+      "prompts_latents_or_reference_audio_used_for_synthesis": false,
+      "warning": "The retained historical PNG omits 32 right-context columns. Its reconstruction need not equal the original WAV, especially near the end.",
+      "samples": 158720,
+      "sample_rate": 16000,
+      "duration_seconds": 9.92,
+      "peak": 0.8989534974098206,
+      "rms": 0.24035014331821244,
+      "dc_offset": -0.0006231711747610065,
+      "clipping_fraction": 0.0,
+      "historical_comparison": {
+        "reference_used_only_after_synthesis": true,
+        "reference_sha256": "5e99d356f60ceba3137d3e213354298088fd50b833ad547731742002f48454e6",
+        "whole_clip": {
+          "waveform_rmse": 0.02678905805156646,
+          "waveform_max_abs_error": 0.9711430668830872,
+          "waveform_snr_db": 19.05514118075144
+        },
+        "excluding_final_250ms": {
+          "waveform_rmse": 0.0003802493108059331,
+          "waveform_max_abs_error": 0.005861276760697365,
+          "waveform_snr_db": 56.03514668856572
+        },
+        "final_250ms": {
+          "waveform_rmse": 0.16873323136315194,
+          "waveform_max_abs_error": 0.9711430668830872,
+          "waveform_snr_db": 2.1095554191179255
+        }
+      },
+      "output_wav_sha256": "45ff9db0fcf5ba6fd633f394d2c03a3322c82bd279e0bad139e951b7f4a83104",
+      "scene": "ocean"
+    }
+  ],
+  "gpu_used": false,
+  "models_downloaded": false,
+  "new_training_performed": false,
+  "historical_generation_reproduced": false,
+  "historical_waveform_bit_exact_recovery_claimed": false,
+  "right_context_missing_columns": 32,
+  "temporary_audio_removed": true,
+  "environment": {
+    "python": "3.11.18",
+    "torch": "2.4.1+cu121",
+    "cuda_visible_devices": "",
+    "description": "Existing pinned legacy environment; archive imports isolated explicitly."
+  }
+}

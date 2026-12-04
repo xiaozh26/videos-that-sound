@@ -1,0 +1,13 @@
+# Install torch==2.4.1 from the CUDA 12.1 index first; see scripts/setup.sh.
+diffusers==0.30.3
+transformers==4.44.2
+accelerate==0.34.2
+huggingface-hub==0.25.2
+safetensors==0.4.5
+numpy==1.26.4
+scipy==1.14.1
+librosa==0.10.2.post1
+soundfile==0.12.1
+Pillow==10.4.0
+opencv-python-headless==4.10.0.84
+tqdm==4.70.1

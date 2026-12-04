@@ -1,0 +1,289 @@
+{
+  "created_utc": "2026-12-04T23:46:51.560990+00:00",
+  "status": "Preserved static Images That Sound reproduction baseline; historical results, later-preserved implementation.",
+  "results_are_static_images_with_audio_not_motion_videos": true,
+  "historical_whole_source_snapshot_available": false,
+  "historical_source_digest_from_original_manifests": "46d7b4682ea0353adc5d6d9965b56cb4e5ddc98d804be98e28cd2c6625b1f38e",
+  "historical_manifest_source_digests_preserved": true,
+  "historical_full_context_spectrograms_available": false,
+  "historical_cropped_spectrograms_available": true,
+  "historical_waveforms_are_original_pcm16": true,
+  "historical_samples_per_clip": 158720,
+  "retained_seed": 1234,
+  "not_complete_original_seed_sweep": true,
+  "weights_in_git": false,
+  "new_training_performed": false,
+  "generation_rerun_for_packaging": false,
+  "source_sha256_does_not_prove_bit_exact_historical_code": true,
+  "results": [
+    {
+      "source_path": "outputs/stage1/bells/joint/seed_1234/image.png",
+      "archived_path": "results/bells/image.png",
+      "sha256": "2fae2ac57d33a5d212f76ddf70ffc8309cccd3a7fb0a6cf0529be0783df889b6",
+      "bytes": 409806,
+      "preserved_without_edits": true
+    },
+    {
+      "source_path": "outputs/stage1/bells/joint/seed_1234/spectrogram.png",
+      "archived_path": "results/bells/spectrogram.png",
+      "sha256": "474169056e9ef4ce6e185acb67256cd574222afc7a5cb8cfc3edb11f555716d1",
+      "bytes": 445028,
+      "preserved_without_edits": true
+    },
+    {
+      "source_path": "outputs/stage1/bells/joint/seed_1234/audio.wav",
+      "archived_path": "results/bells/audio.wav",
+      "sha256": "476b44f9f05e6440fa10338242f015be42dd818ffe5b26be2c4971390efa8aa9",
+      "bytes": 317484,
+      "preserved_without_edits": true
+    },
+    {
+      "source_path": "outputs/stage1/bells/joint/seed_1234/preview.mp4",
+      "archived_path": "results/bells/preview.mp4",
+      "sha256": "9378b58b2745009e785ebf8b6b36b84b43c25c91749b8ea6960ace16a6257f6d",
+      "bytes": 605856,
+      "preserved_without_edits": true
+    },
+    {
+      "source_path": "outputs/stage1/bells/joint/seed_1234/manifest.json",
+      "archived_path": "results/bells/manifest.json",
+      "sha256": "4dae4f002985a6b33b20247e464acc3db408cd1a49a58d00579a224a9b22df4b",
+      "bytes": 3399,
+      "preserved_without_edits": true
+    },
+    {
+      "source_path": "outputs/stage1/train/joint/seed_1234/image.png",
+      "archived_path": "results/train/image.png",
+      "sha256": "589f8c80701ea4db3c7d30c5793a53bac4681b7c76dd1567d5900183fd759602",
+      "bytes": 394330,
+      "preserved_without_edits": true
+    },
+    {
+      "source_path": "outputs/stage1/train/joint/seed_1234/spectrogram.png",
+      "archived_path": "results/train/spectrogram.png",
+      "sha256": "39fe00883280c5a395764b7d538a975788d8b79ecdc43f5ea96e1156f762f31e",
+      "bytes": 442152,
+      "preserved_without_edits": true
+    },
+    {
+      "source_path": "outputs/stage1/train/joint/seed_1234/audio.wav",
+      "archived_path": "results/train/audio.wav",
+      "sha256": "182529601c0b550e1f9919bcf4e44f44dbb00123f9a18cfe85cc79c120c9d5d7",
+      "bytes": 317484,
+      "preserved_without_edits": true
+    },
+    {
+      "source_path": "outputs/stage1/train/joint/seed_1234/preview.mp4",
+      "archived_path": "results/train/preview.mp4",
+      "sha256": "b3de2a8b10b461bbbb129131f095426217569f9b13bdd58bfcb69a62066c1129",
+      "bytes": 647153,
+      "preserved_without_edits": true
+    },
+    {
+      "source_path": "outputs/stage1/train/joint/seed_1234/manifest.json",
+      "archived_path": "results/train/manifest.json",
+      "sha256": "facd2f9ebcd263fc4100e52812e4feadec825ffbc4b0866a410f73ab42eb7fb5",
+      "bytes": 3414,
+      "preserved_without_edits": true
+    },
+    {
+      "source_path": "outputs/stage1/rain/joint/seed_1234/image.png",
+      "archived_path": "results/rain/image.png",
+      "sha256": "34c41b07a049cc49773b68a1fa6ca691393e1022ec157b8a84bcf51f4d42f0cc",
+      "bytes": 462894,
+      "preserved_without_edits": true
+    },
+    {
+      "source_path": "outputs/stage1/rain/joint/seed_1234/spectrogram.png",
+      "archived_path": "results/rain/spectrogram.png",
+      "sha256": "823955f8aff7bc67ec83079984214605ca6d8eabe6a615b79ae326b31053c7cd",
+      "bytes": 455801,
+      "preserved_without_edits": true
+    },
+    {
+      "source_path": "outputs/stage1/rain/joint/seed_1234/audio.wav",
+      "archived_path": "results/rain/audio.wav",
+      "sha256": "8cdf5ce96cd6723a758e058b32d93d85ac266119b70ee5e972588de890548370",
+      "bytes": 317484,
+      "preserved_without_edits": true
+    },
+    {
+      "source_path": "outputs/stage1/rain/joint/seed_1234/preview.mp4",
+      "archived_path": "results/rain/preview.mp4",
+      "sha256": "2c47d1db3298ea653dc26c21a36f3577eb6aab584bf6be6b7a064a80493dcf83",
+      "bytes": 655918,
+      "preserved_without_edits": true
+    },
+    {
+      "source_path": "outputs/stage1/rain/joint/seed_1234/manifest.json",
+      "archived_path": "results/rain/manifest.json",
+      "sha256": "e3b57ea142e0c1d06d18783e738506371ea07d21fe8662c225ca7a3d2d2dc451",
+      "bytes": 3406,
+      "preserved_without_edits": true
+    },
+    {
+      "source_path": "outputs/stage1/fire/joint/seed_1234/image.png",
+      "archived_path": "results/fire/image.png",
+      "sha256": "89138c5f6884a7fab2681e3fb3ba645153d6150196747f39abcd45a59303a3ab",
+      "bytes": 408819,
+      "preserved_without_edits": true
+    },
+    {
+      "source_path": "outputs/stage1/fire/joint/seed_1234/spectrogram.png",
+      "archived_path": "results/fire/spectrogram.png",
+      "sha256": "f9833221fa2e63796abc0ffcaba654a45cafa557203bd4502283e2bf6d4feb45",
+      "bytes": 444000,
+      "preserved_without_edits": true
+    },
+    {
+      "source_path": "outputs/stage1/fire/joint/seed_1234/audio.wav",
+      "archived_path": "results/fire/audio.wav",
+      "sha256": "7587c7842682235c0c4bb34f82710ab1dcb8b8fbcfd5f1aea55e3c9201f0be9a",
+      "bytes": 317484,
+      "preserved_without_edits": true
+    },
+    {
+      "source_path": "outputs/stage1/fire/joint/seed_1234/preview.mp4",
+      "archived_path": "results/fire/preview.mp4",
+      "sha256": "4c1723102cd31934c54ca8971e6455e959cffb4d64eccbac2b2b73069a333326",
+      "bytes": 625114,
+      "preserved_without_edits": true
+    },
+    {
+      "source_path": "outputs/stage1/fire/joint/seed_1234/manifest.json",
+      "archived_path": "results/fire/manifest.json",
+      "sha256": "db68764c2a38ded438f7ee18706e64ec32259c8a76dee601174206326dcf5744",
+      "bytes": 3404,
+      "preserved_without_edits": true
+    },
+    {
+      "source_path": "outputs/stage1/garden/joint/seed_1234/image.png",
+      "archived_path": "results/garden/image.png",
+      "sha256": "2bfb0271faa7084536703e01b87aec2c0159a90ea91f720cb31d8c605794a360",
+      "bytes": 418715,
+      "preserved_without_edits": true
+    },
+    {
+      "source_path": "outputs/stage1/garden/joint/seed_1234/spectrogram.png",
+      "archived_path": "results/garden/spectrogram.png",
+      "sha256": "eb30bae4bc7557d9dbefdeebed84385cee388733a10f72f7ee0ff3e14acd9ee8",
+      "bytes": 447640,
+      "preserved_without_edits": true
+    },
+    {
+      "source_path": "outputs/stage1/garden/joint/seed_1234/audio.wav",
+      "archived_path": "results/garden/audio.wav",
+      "sha256": "8b131f27f9b4f93c129938b69e76e8767d2fc19cd11a74e995f1a3bb49e21329",
+      "bytes": 317484,
+      "preserved_without_edits": true
+    },
+    {
+      "source_path": "outputs/stage1/garden/joint/seed_1234/preview.mp4",
+      "archived_path": "results/garden/preview.mp4",
+      "sha256": "917d0d256618899fd8fa1d1bd41d9bdb6b7b9325802aad27609781562cd28083",
+      "bytes": 640513,
+      "preserved_without_edits": true
+    },
+    {
+      "source_path": "outputs/stage1/garden/joint/seed_1234/manifest.json",
+      "archived_path": "results/garden/manifest.json",
+      "sha256": "b230eff61cef2d961d05e888c655c79c69352554795aad39df4579ef39c9617b",
+      "bytes": 3397,
+      "preserved_without_edits": true
+    },
+    {
+      "source_path": "outputs/stage1/ocean/joint/seed_1234/image.png",
+      "archived_path": "results/ocean/image.png",
+      "sha256": "3a1a48470edff9edc1390a5363ea1b04056da96dfac2a0b50f3c445496607b0d",
+      "bytes": 414787,
+      "preserved_without_edits": true
+    },
+    {
+      "source_path": "outputs/stage1/ocean/joint/seed_1234/spectrogram.png",
+      "archived_path": "results/ocean/spectrogram.png",
+      "sha256": "403f6557bcdc59e66bdef9a7b1bd358d2f4d597ef186230fd514a162d4f283a5",
+      "bytes": 446380,
+      "preserved_without_edits": true
+    },
+    {
+      "source_path": "outputs/stage1/ocean/joint/seed_1234/audio.wav",
+      "archived_path": "results/ocean/audio.wav",
+      "sha256": "5e99d356f60ceba3137d3e213354298088fd50b833ad547731742002f48454e6",
+      "bytes": 317484,
+      "preserved_without_edits": true
+    },
+    {
+      "source_path": "outputs/stage1/ocean/joint/seed_1234/preview.mp4",
+      "archived_path": "results/ocean/preview.mp4",
+      "sha256": "1d48c294ae64e64ea079e4211f006c61b3bbca769f84993669e73574133b3029",
+      "bytes": 616927,
+      "preserved_without_edits": true
+    },
+    {
+      "source_path": "outputs/stage1/ocean/joint/seed_1234/manifest.json",
+      "archived_path": "results/ocean/manifest.json",
+      "sha256": "c0ba1a05efb03dbad104da92dd3758dc4811d771c3514b0e30a663ec0fc08ef3",
+      "bytes": 3442,
+      "preserved_without_edits": true
+    }
+  ],
+  "sources": [
+    {
+      "preserved_source_path": "archive/unsuccessful-image-diffusion-car/videosthatsound/__init__.py",
+      "archived_path": "videosthatsound/__init__.py",
+      "preserved_source_sha256": "2b33c9a3520836850434a5bd9fa839538109306b3515aec03a0c55ca45b3c73b",
+      "archived_sha256": "1ac2d2d53495c4c73ba65c2139163d7c8b400a1f60a1e4f651a5dfbeb4120490",
+      "preserved_without_edits": false,
+      "adaptation": "Default to no visible GPUs instead of machine-specific 0,1,2; keep cache paths local. Importing does not select a GPU."
+    },
+    {
+      "preserved_source_path": "archive/unsuccessful-image-diffusion-car/videosthatsound/sample_image.py",
+      "archived_path": "videosthatsound/sample_image.py",
+      "preserved_source_sha256": "28be6bc3c4c0ab112b8cbb36e66f372f7af929a60809d8054a7d63bae5d4549b",
+      "archived_sha256": "7a2f809e0f574c9895e7111f85997a7a6d94ea787b2d376354b3b7c30508b8b1",
+      "preserved_without_edits": false,
+      "adaptation": "Reject unsupported audio-adapter configs, remove the optional adapter-loading branch, and require one explicitly selected GPU before generation. The baseline denoising and pixel/audio arithmetic are unchanged."
+    },
+    {
+      "preserved_source_path": "archive/unsuccessful-image-diffusion-car/videosthatsound/models.py",
+      "archived_path": "videosthatsound/models.py",
+      "preserved_source_sha256": "05986328595fba2458d2676bfbb6ac3e786c14fbc898c6c7ad02673191aadc5a",
+      "archived_sha256": "05986328595fba2458d2676bfbb6ac3e786c14fbc898c6c7ad02673191aadc5a",
+      "preserved_without_edits": true
+    },
+    {
+      "preserved_source_path": "archive/unsuccessful-image-diffusion-car/videosthatsound/representation.py",
+      "archived_path": "videosthatsound/representation.py",
+      "preserved_source_sha256": "f415b04dd033725f6d71d82e630853aa2d3c5973a4f15353075a10e743cfa06a",
+      "archived_sha256": "f415b04dd033725f6d71d82e630853aa2d3c5973a4f15353075a10e743cfa06a",
+      "preserved_without_edits": true
+    },
+    {
+      "preserved_source_path": "archive/unsuccessful-image-diffusion-car/videosthatsound/vendor_hifigan.py",
+      "archived_path": "videosthatsound/vendor_hifigan.py",
+      "preserved_source_sha256": "42a2ae044a0e728349a1a7dd71d8c4830e919278babc5ef61100798208aa5b6e",
+      "archived_sha256": "42a2ae044a0e728349a1a7dd71d8c4830e919278babc5ef61100798208aa5b6e",
+      "preserved_without_edits": true
+    }
+  ],
+  "new_packaging_files": {
+    "scripts/decode_png.py": "72a0c4285f145fea47fe69d38a32003119ca6b90e0d94cfa9a482b16d2ede4ed",
+    "scripts/download_models.py": "1ee1f53e136c260fbd2b616bdbcdb118d95408e95c6354f9520bf96ec6f9956a",
+    "scripts/env.sh": "0a8fbeb7bd8ecf7a93e6a60bbca70af95f2b80698e88fe8d4e05c1c238be1ba9",
+    "scripts/reproduce.sh": "87d8cc0d62207a159230157f4d484b4475fa0b09aa9f7cf3d749891784d045f3",
+    "scripts/setup.sh": "d77f36e2f988dd957a544b427995719a1424238cc3621ca39a57ca4f5180f184",
+    "scripts/verify_archive.py": "e165c57115f46f00d2854315f6cbfbcf09254c7eb2bfd332f4f5866aa4fda4e9"
+  },
+  "original_config": {
+    "source_path": "configs/stage1.json",
+    "archived_path": "configs/stage1.json",
+    "sha256": "76ec97c29cd93c0a606ffde97e651a3961f99354d0531ea6934ea9561998f6e8",
+    "preserved_without_edits": true
+  },
+  "models": {
+    "archived_manifest": "configs/models.json",
+    "sha256": "6cf3bc97caecb06756fbe5cc1690e3668c2465ae83713657dc4d8b6de66e9a90",
+    "source": "Only sd15 and auffusion entries from archive/unsuccessful-image-diffusion-car/configs/models.json; identical pinned repositories, revisions, files and hashes."
+  },
+  "right_context_limitation": "Historical audio was vocoded from 1024 columns, then cropped to 992 columns. Only the 992-column PNG remains, so fresh PNG-only decoding cannot claim bit-exact historical audio, especially near the end."
+}

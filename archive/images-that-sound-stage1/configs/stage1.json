@@ -1,0 +1,21 @@
+{
+  "height": 256,
+  "width": 1024,
+  "steps": 100,
+  "image_guidance": 10.0,
+  "audio_guidance": 10.0,
+  "image_start_step": 10,
+  "audio_weight": 0.5,
+  "crop_right": 32,
+  "image_negative": "",
+  "audio_negative": "",
+  "seeds": [1234, 1235, 1236, 1237],
+  "prompts": [
+    {"name": "bells", "image": "a painting of castle towers, grayscale", "audio": "bell ringing"},
+    {"name": "garden", "image": "a painting of a garden, grayscale", "audio": "birds chirping"},
+    {"name": "train", "image": "a painting of a train, grayscale", "audio": "a train moving on railroad tracks"},
+    {"name": "ocean", "image": "a painting of ocean waves crashing on a beach, grayscale", "audio": "ocean waves crashing on a beach"},
+    {"name": "fire", "image": "a painting of a campfire, grayscale", "audio": "fire crackling"},
+    {"name": "rain", "image": "a painting of rain on a window, grayscale", "audio": "rain falling"}
+  ]
+}

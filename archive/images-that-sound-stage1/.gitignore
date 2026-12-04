@@ -1,0 +1,7 @@
+.venv/
+.cache/
+models/
+outputs/
+.validation-tmp/
+__pycache__/
+*.pyc

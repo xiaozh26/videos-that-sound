@@ -47,6 +47,12 @@ The reference-conditioned English speech demo is a separate branch under [`demos
 
 The MP4s are convenient viewing copies. Optional lossless archives preserve the actual grayscale pixels used by the decoder. They are listed separately in [`demos/canonical-assets.json`](../demos/canonical-assets.json), with hashes and the fixed timeline metadata needed for independent reconstruction.
 
+## Historical static reproduction
+
+The [earliest image-and-sound archive](../archive/images-that-sound-stage1/README.md) reproduces the shared-latent idea from Images That Sound using Stable Diffusion 1.5 and Auffusion. Its own download manifest pins both upstream revisions and checks file hashes. The sampler is preserved project code adapted for an isolated environment; it is not presented as the original authors' unmodified implementation or as a newly trained checkpoint. The Images That Sound MIT notice is retained in the archive. Pretrained weights are downloaded separately and keep their upstream licenses, including the [Stable Diffusion 1.5 model's terms](https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5/tree/451f4fe16113bff5a5d2269ed5ad43b0592e9a14).
+
+The six archived media sets are the project's retained generated results. Their unchanged manifests identify the prompts, seed, model revisions, and historical source digest. Preservation and reconstruction limits are documented alongside the files.
+
 ## Historical car experiment
 
 The [unsuccessful car archive](../archive/unsuccessful-image-diffusion-car/README.md) uses a different model combination: Stable Diffusion 1.5 components, Realistic Vision, AnimateDiff, depth ControlNet, and Auffusion. Its separate download manifest pins those upstream repositories and revisions. The archive preserves the Images That Sound vocoder notice, and the pretrained weights retain their upstream terms. Those weights are downloaded separately, not redistributed as original project weights.

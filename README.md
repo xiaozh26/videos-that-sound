@@ -2,9 +2,26 @@
 
 Our CS180 project explores a simple idea: can a moving video also carry its own sound in the brightness of its frames?
 
-We started from [Images That Sound](https://ificl.github.io/images-that-sound/), where an image also works as a spectrogram. We wanted to bring that idea to video while keeping recognizable subjects, real motion, and a continuous soundtrack. This repo contains ten short environmental-sound demos, reference-conditioned English speech, three longer demos, a controlled train-overlay comparison, and a clearly separated archive of an earlier unsuccessful car experiment.
+We started from [Images That Sound](https://ificl.github.io/images-that-sound/), where an image also works as a spectrogram. We wanted to bring that idea to video while keeping recognizable subjects, real motion, and a continuous soundtrack. This repo keeps both the current demos and our earlier attempts, so you can see what changed along the way.
 
 Both current branches use pretrained **Wan2.2-TI2V-5B** for video. The environmental-sound branch uses **Auffusion** and its original **HiFi-GAN** decoder. The speech branch uses **Grad-TTS** and its matching speech **HiFi-GAN**, with an adapted grayscale readout. Grad-TTS speaks supplied text; it does not replace the environmental-sound model. We keep the model weights frozen and change how the models interact during generation. The working model is this inference pipeline, its configs, and pinned pretrained weights, rather than a separately trained project checkpoint. The baseline weights are in `models.lock.json`; the optional speech setup is pinned in `scripts/setup_speech.py`.
+
+## How the project changed
+
+Getting a moving picture was only part of the problem. We also had to make video time and spectrogram time agree. Our [iteration story](docs/iterations.md) explains the changes, the failed attempts, and the differences from the original paper.
+
+| Version | What we tried | What we learned |
+| --- | --- | --- |
+| [Starting point: static Images That Sound reproduction](archive/images-that-sound-stage1/README.md) | SD1.5 and Auffusion update one shared latent. The resulting grayscale image is a spectrogram. | A picture can carry recognizable sound, but this does not generate motion. Six original image/audio results and the preserved sampler are included. |
+| [Early image-based car video](archive/unsuccessful-image-diffusion-car/README.md) | Add AnimateDiff and depth guidance to an image backbone, while still combining visual and audio denoising predictions. | The car moves, but its shape drifts and overlapping frame spectra disagree. Crossfading separately decoded audio hides some seams without fixing that inconsistency. We mark this attempt unsuccessful. |
+| [Current native-video method](docs/iterations.md#3-a-video-model-and-a-new-time-representation) | Wan and Auffusion keep their own latents and exchange spectral feedback during denoising. The frame sequence contributes to one shared audio timeline. | A video model supplies motion; a revised grayscale readout makes it possible to reconstruct the complete soundtrack in one pass. This changes both the sampler and the original paper's pixel-to-time rule. |
+
+| Where we started | Our early attempt at motion |
+| --- | --- |
+| [![Original static train image](archive/images-that-sound-stage1/results/train/image.png)](archive/images-that-sound-stage1/results/train/preview.mp4) | [![Early image-diffusion car experiment](archive/unsuccessful-image-diffusion-car/demo/car-poster.jpg)](archive/unsuccessful-image-diffusion-car/demo/car.mp4) |
+| **[Play the static train with sound](archive/images-that-sound-stage1/results/train/preview.mp4)** — a still image, not an animated video. | **[Play the unsuccessful car attempt](archive/unsuccessful-image-diffusion-car/demo/car.mp4)** — generated motion, but inconsistent spectral overlap. |
+
+Both archives have their own code, configs, model-download instructions, and preservation notes. They are separate from the current pipeline. The [six retained early samples](archive/images-that-sound-stage1/README.md#original-results) include bells, birds, a train, waves, fire, and rain. Some original intermediates were lost during disk cleanup; the archive explains what can be rerun and what cannot be recovered exactly.
 
 ## English speech from a reference image
 
@@ -97,10 +114,6 @@ These three clips are **9.92 seconds at 25 fps**. They extend a jointly generate
 These are research demos with visible limitations. The elephant's trunk rises quickly and its tip leaves the frame; the boat is tightly cropped and does not recede as prompted. The airplane's opening sound is less distinctive than its second half. Brightness changes and spectral bands remain. Each clip passed six native-source checks and nine frame/audio/container checks, but these checks establish provenance and reconstruction, not perceptual quality.
 
 The [ten-second guide](docs/ten-second-demos.md) includes generation commands, the exact configs, independent checks, and the differences between the three recipes. [Prompts and provenance](demos/ten-second/manifest.json) and [verification summaries](demos/ten-second/verification.json) are included. These MP4s are viewing copies; to decode exact pixels, use the canonical PNGs produced by the generation commands.
-
-### Earlier unsuccessful attempt
-
-We also kept the [old image-diffusion car experiment](archive/unsuccessful-image-diffusion-car/README.md), including its demo, recovered run records, and preserved implementation. It used an image diffusion backbone with AnimateDiff, then decoded overlapping frame windows separately and crossfaded their waveforms. The sound came from the generated frames, but the overlapping spectra did not agree, and the car changed shape. We label it **unsuccessful** because it did not meet our requirement for a coherent frame-derived soundtrack. It is an archive of the experiment, not the current generation path.
 
 ## Start here if you are on the team
 
@@ -307,10 +320,13 @@ See [validation notes](docs/VALIDATION.md) for the checks performed on this pack
 | `demos/baselines/` | Frame-decoded train overlays, visual comparison and reconstruction records |
 | `scripts/baselines/` | Independent generation, terminal blending and published-baseline decoding |
 | `demos/ten-second/` | Three longer viewing clips, prompts, provenance, and checks |
+| `docs/iterations.md` | The path from Images That Sound to our current video representation |
+| `archive/images-that-sound-stage1/` | Six original static results and an isolated shared-latent image sampler |
 | `archive/unsuccessful-image-diffusion-car/` | Isolated historical car method and failure analysis |
+| `ryans_experiment/` | Separate per-frame row-average readout experiment; not the decoder used by the published baseline demos |
 | `tests/` | Small CPU checks for the readout, coupling, and lossless packaging |
 
-Model weights, caches, generated runs, and the downloaded Wan source are ignored by Git. The historical experiment has its own instructions and environment so it does not change the current pipeline.
+Model weights, caches, generated runs, and the downloaded Wan source are ignored by Git. The historical archives have their own instructions and environments so they do not change the current pipeline.
 
 ## Credits
 
