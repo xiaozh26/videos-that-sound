@@ -1,6 +1,6 @@
-.venv/
+.venv
 .cache/
-models/
+models
 outputs/
 third_party/Wan2.2
 third_party/Grad-TTS

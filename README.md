@@ -23,6 +23,21 @@ Getting a moving picture was only part of the problem. We also had to make video
 
 Both archives have their own code, configs, model-download instructions, and preservation notes. They are separate from the current pipeline. The [six retained early samples](archive/images-that-sound-stage1/README.md#original-results) include bells, birds, a train, waves, fire, and rain. Some original intermediates were lost during disk cleanup; the archive explains what can be rerun and what cannot be recovered exactly.
 
+## Color versions, with the same frame-decoded sound
+
+The video model had already generated RGB frames; our original demos exported them in grayscale. We now also keep those original colors in the subject and background. The motion, prompts and seeds stay the same. This is a different export of the same joint generation, with a separate color-frame reader.
+
+| Tiger | Steam train |
+| --- | --- |
+| [![Tiger in its original generated colors](demos/color/tiger-poster.jpg)](demos/color/tiger.mp4) | [![Steam train in its original generated colors](demos/color/train-poster.jpg)](demos/color/train.mp4) |
+
+The [color gallery and explanation](docs/color-demos.md) include the clips, prompts, verification records and reconstruction commands. We constrain 16-bit color rounding so that each pixel's arithmetic RGB mean exactly equals its original grayscale value. The soundtrack is then synthesized again from the saved color frames. For the published color versions, the recovered spectrum and waveform match the corresponding grayscale version exactly in our tested environment. The MP4s are viewing copies; exact reconstruction uses the lossless release assets.
+
+```bash
+bash scripts/setup.sh --cpu
+.venv/bin/python scripts/color/decode_demo.py --demo tiger
+```
+
 ## English speech from a reference image
 
 [![Professor speaking with a grayscale-frame soundtrack](demos/speech/professor-best-project-poster.png)](demos/speech/professor-best-project.mp4)
@@ -320,6 +335,8 @@ See [validation notes](docs/VALIDATION.md) for the checks performed on this pack
 | `demos/baselines/` | Frame-decoded train overlays, visual comparison and reconstruction records |
 | `scripts/baselines/` | Independent generation, terminal blending and published-baseline decoding |
 | `demos/ten-second/` | Three longer viewing clips, prompts, provenance, and checks |
+| `demos/color/` | Color viewing copies, prompts, provenance and exact-audio checks |
+| `scripts/color/` | Separate color exporter and RGB-mean frame decoder |
 | `docs/iterations.md` | The path from Images That Sound to our current video representation |
 | `archive/images-that-sound-stage1/` | Six original static results and an isolated shared-latent image sampler |
 | `archive/unsuccessful-image-diffusion-car/` | Isolated historical car method and failure analysis |

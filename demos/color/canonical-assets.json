@@ -1,0 +1,66 @@
+{
+  "schema": "videos_that_sound_color_canonical_assets_v1",
+  "repository": "xiaozh26/videos-that-sound",
+  "release_tag": "v0.3.0-color",
+  "description": "Extract video pixels only, compute arithmetic RGB mean, and use the original branch decoder. Ignore archived audio during synthesis.",
+  "demos": {
+    "tiger": {
+      "branch": "environment",
+      "video": {
+        "filename": "tiger-color-exact.mkv",
+        "bytes": 232896766,
+        "sha256": "5faa8e6b268843fa8891735401219f20131d215fcb72c10c2d2ddb29ca3a34b8",
+        "url": "https://github.com/xiaozh26/videos-that-sound/releases/download/v0.3.0-color/tiger-color-exact.mkv"
+      },
+      "timeline": {
+        "filename": "tiger-color-timeline.json",
+        "bytes": 3112,
+        "sha256": "96c614ecf30245c4701c774cd80de27a23c5f66b1fe5a3c74d369db37e6edb6d",
+        "url": "https://github.com/xiaozh26/videos-that-sound/releases/download/v0.3.0-color/tiger-color-timeline.json"
+      },
+      "expected": {
+        "frames": 124,
+        "height": 512,
+        "width": 896,
+        "fps": 25.0,
+        "duration_seconds": 4.96,
+        "pixel_format": "rgb48le",
+        "rgb48le_sha256": "f8d6285ae5a0203001d4aab803eef24208fef1643768f697ee0dea0434f90429",
+        "audio_sample_rate": 16000,
+        "audio_samples": 79360,
+        "raw_audio_f32le_sha256": "df8615b261a7ebc8418bd8573395f8c8df085b69487aceba0b48d84e34246e25",
+        "playback_audio_f32le_sha256": "df8615b261a7ebc8418bd8573395f8c8df085b69487aceba0b48d84e34246e25"
+      },
+      "archive_audio_stream": "Reference only; do not read it during frame-only synthesis."
+    },
+    "train": {
+      "branch": "environment",
+      "video": {
+        "filename": "train-color-exact.mkv",
+        "bytes": 241458539,
+        "sha256": "a7cef4028775eb9e4e705bec8911d2eb46a1f7a2bb24675aaff715ca62386855",
+        "url": "https://github.com/xiaozh26/videos-that-sound/releases/download/v0.3.0-color/train-color-exact.mkv"
+      },
+      "timeline": {
+        "filename": "train-color-timeline.json",
+        "bytes": 3112,
+        "sha256": "96c614ecf30245c4701c774cd80de27a23c5f66b1fe5a3c74d369db37e6edb6d",
+        "url": "https://github.com/xiaozh26/videos-that-sound/releases/download/v0.3.0-color/train-color-timeline.json"
+      },
+      "expected": {
+        "frames": 124,
+        "height": 512,
+        "width": 896,
+        "fps": 25.0,
+        "duration_seconds": 4.96,
+        "pixel_format": "rgb48le",
+        "rgb48le_sha256": "d157645eea1d02d69b30b906396892deef6b7593ac0b6dc3eb96358b1bbbd0ae",
+        "audio_sample_rate": 16000,
+        "audio_samples": 79360,
+        "raw_audio_f32le_sha256": "004d5f0a1f7a6ec2e217cd6d0cfdf17627a5815e1e38d5c5fcc7c99aa0c4547a",
+        "playback_audio_f32le_sha256": "cdceee31d4113880694adf7e6edd593b338ff5ce8355a42e28ae132d34d4144a"
+      },
+      "archive_audio_stream": "Reference only; do not read it during frame-only synthesis."
+    }
+  }
+}
