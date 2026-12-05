@@ -1,0 +1,66 @@
+{
+  "all_preview_audio_bitexact": true,
+  "method": "Decode both actual published MP4 audio streams with the same FFmpeg to native-rate float32 PCM; compare every sample including codec padding. Independent of canonical-frame synthesis checks.",
+  "demos": {
+    "tiger": {
+      "decoded_preview_audio_bitexact": true,
+      "samples": 79872,
+      "sha256_float32_le": "2fa2e2a17d4ca2351ad3f7c6f918c697116ee72b56f53e6f35aa629864734ad0"
+    },
+    "train": {
+      "decoded_preview_audio_bitexact": true,
+      "samples": 79872,
+      "sha256_float32_le": "9ad444be503add78289961cec3a52c53bafd8edd5471ec44f1cc350436931324"
+    },
+    "dog": {
+      "decoded_preview_audio_bitexact": true,
+      "samples": 79872,
+      "sha256_float32_le": "faa5fbdf75821437c7c91224381e4cf0e7e8705e6967a7a1302879b95044840d"
+    },
+    "wave": {
+      "decoded_preview_audio_bitexact": true,
+      "samples": 79872,
+      "sha256_float32_le": "71d395cda952be9eac01a40dba997133acdab41d4df02e1ddff917b295b499d2"
+    },
+    "racing-car": {
+      "decoded_preview_audio_bitexact": true,
+      "samples": 79872,
+      "sha256_float32_le": "25d41fcac668e7899b981e8d16b37344cb7b7727e3c8cb095900acfc2b97fd2a"
+    },
+    "castle-cannon": {
+      "decoded_preview_audio_bitexact": true,
+      "samples": 79872,
+      "sha256_float32_le": "cb158742ed4254e2319f7578846dfeecb2b99af0db52568d09901155dc530027"
+    },
+    "forest-birds": {
+      "decoded_preview_audio_bitexact": true,
+      "samples": 79872,
+      "sha256_float32_le": "977fec1c2348dc6589e6c66074ebde32b6bcce0c85abdf2037e79e79ae19b19a"
+    },
+    "brown-bear": {
+      "decoded_preview_audio_bitexact": true,
+      "samples": 79872,
+      "sha256_float32_le": "eeb7c6cf7ef171a561603f8104fe14dec48ab7d3b38e8cb602c45809f5ff7bb1"
+    },
+    "airplane-short": {
+      "decoded_preview_audio_bitexact": true,
+      "samples": 78848,
+      "sha256_float32_le": "298088026bd98e727b7e076af775b72fda91c79196b939376e62996e1567cae2"
+    },
+    "pig": {
+      "decoded_preview_audio_bitexact": true,
+      "samples": 78848,
+      "sha256_float32_le": "356d7eb915c58bf8a381836b6d3751ea55adbcaa926a9d04987aa6c11c1d286f"
+    },
+    "professor-best-project": {
+      "decoded_preview_audio_bitexact": true,
+      "samples": 109568,
+      "sha256_float32_le": "f31c1033f7035ace9524f54986c22bbbc257315ca4b0f59bfb0dffee072132ed"
+    },
+    "professor-male": {
+      "decoded_preview_audio_bitexact": true,
+      "samples": 109568,
+      "sha256_float32_le": "5b59144eb5be20d6f27f296046c946ff201ef3fbf8564a62dabe095ddb7510ef"
+    }
+  }
+}

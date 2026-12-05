@@ -1,0 +1,128 @@
+{
+  "verified": true,
+  "release": "https://github.com/xiaozh26/videos-that-sound/releases/tag/v0.3.0-color",
+  "assets": {
+    "tiger-color-exact.mkv": {
+      "bytes_match": true,
+      "server_sha256_matches": true,
+      "url_matches": true
+    },
+    "tiger-color-timeline.json": {
+      "bytes_match": true,
+      "server_sha256_matches": true,
+      "url_matches": true
+    },
+    "train-color-exact.mkv": {
+      "bytes_match": true,
+      "server_sha256_matches": true,
+      "url_matches": true
+    },
+    "train-color-timeline.json": {
+      "bytes_match": true,
+      "server_sha256_matches": true,
+      "url_matches": true
+    },
+    "dog-color-exact.mkv": {
+      "bytes_match": true,
+      "server_sha256_matches": true,
+      "url_matches": true
+    },
+    "dog-color-timeline.json": {
+      "bytes_match": true,
+      "server_sha256_matches": true,
+      "url_matches": true
+    },
+    "wave-color-exact.mkv": {
+      "bytes_match": true,
+      "server_sha256_matches": true,
+      "url_matches": true
+    },
+    "wave-color-timeline.json": {
+      "bytes_match": true,
+      "server_sha256_matches": true,
+      "url_matches": true
+    },
+    "racing-car-color-exact.mkv": {
+      "bytes_match": true,
+      "server_sha256_matches": true,
+      "url_matches": true
+    },
+    "racing-car-color-timeline.json": {
+      "bytes_match": true,
+      "server_sha256_matches": true,
+      "url_matches": true
+    },
+    "castle-cannon-color-exact.mkv": {
+      "bytes_match": true,
+      "server_sha256_matches": true,
+      "url_matches": true
+    },
+    "castle-cannon-color-timeline.json": {
+      "bytes_match": true,
+      "server_sha256_matches": true,
+      "url_matches": true
+    },
+    "forest-birds-color-exact.mkv": {
+      "bytes_match": true,
+      "server_sha256_matches": true,
+      "url_matches": true
+    },
+    "forest-birds-color-timeline.json": {
+      "bytes_match": true,
+      "server_sha256_matches": true,
+      "url_matches": true
+    },
+    "brown-bear-color-exact.mkv": {
+      "bytes_match": true,
+      "server_sha256_matches": true,
+      "url_matches": true
+    },
+    "brown-bear-color-timeline.json": {
+      "bytes_match": true,
+      "server_sha256_matches": true,
+      "url_matches": true
+    },
+    "airplane-short-color-exact.mkv": {
+      "bytes_match": true,
+      "server_sha256_matches": true,
+      "url_matches": true
+    },
+    "airplane-short-color-timeline.json": {
+      "bytes_match": true,
+      "server_sha256_matches": true,
+      "url_matches": true
+    },
+    "pig-color-exact.mkv": {
+      "bytes_match": true,
+      "server_sha256_matches": true,
+      "url_matches": true
+    },
+    "pig-color-timeline.json": {
+      "bytes_match": true,
+      "server_sha256_matches": true,
+      "url_matches": true
+    },
+    "professor-best-project-color-exact.mkv": {
+      "bytes_match": true,
+      "server_sha256_matches": true,
+      "url_matches": true
+    },
+    "professor-best-project-color-timeline.json": {
+      "bytes_match": true,
+      "server_sha256_matches": true,
+      "url_matches": true
+    },
+    "professor-male-color-exact.mkv": {
+      "bytes_match": true,
+      "server_sha256_matches": true,
+      "url_matches": true
+    },
+    "professor-male-color-timeline.json": {
+      "bytes_match": true,
+      "server_sha256_matches": true,
+      "url_matches": true
+    }
+  },
+  "expected_demos": 12,
+  "all_server_sha256_matches": true
+}

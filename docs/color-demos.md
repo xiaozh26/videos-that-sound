@@ -71,6 +71,8 @@ The [asset manifest](../demos/color/canonical-assets.json) lists the available n
 
 Every published variant passes independent checks of frame order, source identity, arithmetic grayscale recovery, spectrogram values, freshly reconstructed sound, and lossless video/audio readback. The comparison is against its matching grayscale version. Exact numerical equality is measured in the pinned environment; other CPU kernels can introduce small floating-point differences.
 
+We also decoded the audio streams of all 12 color MP4s and their published grayscale counterparts with the same FFmpeg. Their playback samples match exactly, including codec padding; see the [MP4 audio comparison](../demos/color/verification/preview-audio.json).
+
 MP4 uses lossy video and AAC compression. Its pixels are not interchangeable with the canonical RGB16 frames. Use the verified lossless MKV for exact reconstruction.
 
 Color does not improve an existing sound, repair anatomy, or establish better synchronization. The train's colors are fairly muted, and its gravel and smoke have a slight purple cast. The tiger has orange fur and green surroundings, with the same horizontal bands as before. The original grayscale demos and their limitations remain available.
