@@ -1,0 +1,102 @@
+{
+  "schema": "native_speech_color_exact_rgb_mean_v1",
+  "color_reduction": {
+    "operator": "Arithmetic RGB mean, not weighted luminance",
+    "integer_rule": "Sum uint16 RGB channels as uint32; require sum divisible by 3; divide exactly by 3",
+    "next_step": "Unchanged speech grayscale area2, global FIR, 80-row frequency reduction, 441/512 time resampling and pinned speech HiFi-GAN",
+    "weighted_luma_or_gamma_conversion": false
+  },
+  "reconstructed_grayscale_layout": {
+    "schema": "speech_gray_pixels_gradtts_v1",
+    "frames": 124,
+    "width": 896,
+    "height": 512,
+    "fps": 25.0,
+    "duration_seconds": 4.96,
+    "native_conditioning_frame_included": false,
+    "base_image_readout": {
+      "method": "whole_gray_canvas_polyphase_time_adapter_v1",
+      "frames": 124,
+      "height": 256,
+      "width": 448,
+      "fps": 25.0,
+      "fps_fraction": "25",
+      "duration_fraction": "124/25",
+      "video_seconds": 4.96,
+      "source_cols": 55552,
+      "target_cols": 496,
+      "source_column_seconds": 8.928571428571429e-05,
+      "output_column_seconds": 0.01,
+      "output_columns_per_frame": 4.0,
+      "audio_samples": 79360,
+      "audio_sample_rate": 16000,
+      "frame_order": "frame0 left-to-right, then frame1 left-to-right, through final frame",
+      "frequency_rows_unchanged": true,
+      "frequency_flip": "Only downstream original image_to_logmel",
+      "row_pooling": false,
+      "gamma": 1.0,
+      "original_ITS_pixel_hop_claimed": false,
+      "time_resampling": {
+        "up": 1,
+        "down": 112,
+        "filter": "firwin(20*down+1,1/down,kaiser5); identity if down1",
+        "filter_taps": 2241,
+        "padding": "reflect at the two whole-canvas boundaries; no per-frame padding",
+        "sample_alignment": "Output j centered at dense input j*down; symmetric FIR group delay removed",
+        "half_support_seconds": 0.1,
+        "coefficients_sha256_float64_le": "8f23eba1a08fdb886a48c0428aad379239633e464b58349c98237864172ffd5a"
+      },
+      "clamp_policy": "Clamp filtered normalized values to [0,1], then canonical float32 before original log-mel map",
+      "reference": "scipy.signal.resample_poly with explicit symmetric FIR coefficients",
+      "limitations": [
+        "Lossy time-axis aggregation; not literal native-hop pixel readout.",
+        "FIR and vocoder context can cross frame boundaries.",
+        "Pixel-only provenance and matching duration do not guarantee perceptual quality or jaw synchronization."
+      ]
+    },
+    "frequency_reduction": {
+      "input_rows": 256,
+      "output_rows": 80,
+      "operator": "Exact vertical pixel-area overlaps",
+      "weights_sha256_float64_le": "ac7514c367267f7d503be4b9e95600ebe33b6d7e15bae23cb9a0e1ea69bc2fc8"
+    },
+    "speech_time_resampling": {
+      "up": 441,
+      "down": 512,
+      "padding": "reflect",
+      "input_columns": 496,
+      "output_columns": 428,
+      "filter": "firwin(10241,1/512,kaiser5); scipy resample_poly delay compensation",
+      "taps_sha256_float64_le": "834d0fc9c3e61be62c639b276344bb898be6e1733b76ee992b61cd59fe53d10d",
+      "matrix_sha256_float64_le": "9f7b24a481eb12c4c8918452a0459bf2ae764c3526fd31e9c1ed1a8925f8d238"
+    },
+    "rounding": "Existing base clamp/float32; area and rational stages in float64; final clamp/float32",
+    "log_mel": {
+      "bins": 80,
+      "log_min": -11.512925464970229,
+      "log_max": 5.298317366548036,
+      "frequency_flip": "Image top becomes highest mel frequency",
+      "sample_rate": 22050,
+      "hop_samples": 256,
+      "fft_samples": 1024,
+      "window_samples": 1024,
+      "fmin": 0,
+      "fmax": 8000
+    },
+    "audio_samples": 109368,
+    "vocoder_samples_before_trim": 109568,
+    "tail_samples_removed": 200,
+    "per_frame_normalization": false,
+    "waveform_resampling": false,
+    "transcript_or_audio_state_needed_for_decode": false
+  },
+  "audio_reconstruction": {
+    "peak_limit": 0.95,
+    "level_calibration": null
+  },
+  "vocoder": {
+    "model": "official_gradtts_hifigan_80mel_22050",
+    "vocoder_sha256": "64aa99598e561596c69cb86f738890a8400fac97d367159ba6ee1bbb9e348cde",
+    "vocoder_config_sha256": "cd6e191e81b217328429e4802ed738a7f623f3d7d84919a9289c54522b6215a3"
+  }
+}

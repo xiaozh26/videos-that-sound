@@ -113,6 +113,51 @@ def test_reference_is_opened_only_after_frame_decode(tmp_path, monkeypatch):
     assert report['waveform_bitexact'] and report['reference_read_after_reconstruction']
 
 
+def test_speech_color_uses_matching_readout_and_deterministic_hop_trim(tmp_path, monkeypatch):
+    import cv2
+    import torch
+    import soundfile as sf
+    from scripts.color import export_native_color_speech as color
+    from videosthatsound import speech_gray_hq as gray
+    from videosthatsound.speech_gray import SpeechGrayLayout
+    monkeypatch.setattr(color,'ROOT',tmp_path)
+    monkeypatch.setattr(gray,'ROOT',tmp_path)
+    monkeypatch.setattr(gray,'vocoder_signature',color.vocoder_signature)
+    layout=SpeechGrayLayout(frames=4,width=64)
+    source,baseline=tmp_path/'color',tmp_path/'gray'
+    for folder in (source,baseline):
+        (folder/'frames').mkdir(parents=True)
+        (folder/'audio.wav').write_bytes(b'not a decoder input')
+        (folder/'config.json').write_text('not a decoder input')
+    color.write_json(source/'timeline.json',{'schema':color.SCHEMA,
+        'color_reduction':color.COLOR_RULE,'reconstructed_grayscale_layout':layout.metadata(),
+        'audio_reconstruction':color.POLICY,'vocoder':color.vocoder_signature()})
+    color.write_json(baseline/'timeline.json',{'schema':gray.SCHEMA,'layout':layout.metadata(),
+        'audio_reconstruction':gray.POLICY,'vocoder':color.vocoder_signature()})
+    rng=np.random.default_rng(337)
+    for i in range(layout.frames):
+        native=rng.uniform(.2,.8,(512,64,3))
+        target=np.rint(native.mean(-1)*65535).astype(np.uint16)
+        pixels=quantize_native_color(native,target)
+        assert cv2.imwrite(str(source/'frames'/f'{i:04d}.png'),pixels[...,::-1])
+        assert cv2.imwrite(str(baseline/'frames'/f'{i:04d}.png'),np.repeat(target[...,None],3,-1))
+    _,spectrum,mel,_=color.read_speech_color_spectrum(source)
+    _,expected,expected_mel,_,_=gray.load_speech_spectrum(baseline)
+    assert spectrum.shape==(80,layout.target_cols)
+    np.testing.assert_array_equal(spectrum,expected)
+    np.testing.assert_array_equal(mel.numpy(),expected_mel.numpy())
+    class SpeechProbe:
+        def __call__(self,value):
+            return torch.tanh(value.mean(1)/20).repeat_interleave(256,-1)[:,None]
+    monkeypatch.setattr(color,'load_color_speech_vocoder',SpeechProbe)
+    _,_,report=color.decode_speech_color(source,tmp_path/'decoded')
+    expected_audio=gray.decode_speech_audio(baseline,vocoder=SpeechProbe())
+    actual,rate=sf.read(tmp_path/'decoded/audio_raw.wav',dtype='float32')
+    np.testing.assert_array_equal(actual,expected_audio['raw'])
+    assert rate==22050 and len(actual)==layout.audio_samples
+    assert report['tail_samples_removed']==layout.target_cols*256-layout.audio_samples
+
+
 class ColorQuantizationTests(unittest.TestCase):
     def test_random_and_gamut_extremes(self):
         rng = np.random.default_rng(24)

@@ -61,6 +61,296 @@
         "playback_audio_f32le_sha256": "cdceee31d4113880694adf7e6edd593b338ff5ce8355a42e28ae132d34d4144a"
       },
       "archive_audio_stream": "Reference only; do not read it during frame-only synthesis."
+    },
+    "dog": {
+      "branch": "environment",
+      "video": {
+        "filename": "dog-color-exact.mkv",
+        "bytes": 244238622,
+        "sha256": "4cadfacb7b931fad83fd8b325f60d0fda69f6b4b468c2301f80dc0d066445908",
+        "url": "https://github.com/xiaozh26/videos-that-sound/releases/download/v0.3.0-color/dog-color-exact.mkv"
+      },
+      "timeline": {
+        "filename": "dog-color-timeline.json",
+        "bytes": 3112,
+        "sha256": "96c614ecf30245c4701c774cd80de27a23c5f66b1fe5a3c74d369db37e6edb6d",
+        "url": "https://github.com/xiaozh26/videos-that-sound/releases/download/v0.3.0-color/dog-color-timeline.json"
+      },
+      "expected": {
+        "frames": 124,
+        "height": 512,
+        "width": 896,
+        "fps": 25.0,
+        "duration_seconds": 4.96,
+        "pixel_format": "rgb48le",
+        "rgb48le_sha256": "673222fd8721e9ef7787bc0452e776b69d1bc208fbe2a05a4f37732bd892cc89",
+        "audio_sample_rate": 16000,
+        "audio_samples": 79360,
+        "raw_audio_f32le_sha256": "203f9f69841e6237d304167569a09676769479748131f274cef890e893fb4e3b",
+        "playback_audio_f32le_sha256": "e210665bc4dfdb3117934ce79a274b3fbb4103dd90ce5f6d6917443c274783c8"
+      },
+      "archive_audio_stream": "Reference only; do not read it during frame-only synthesis."
+    },
+    "wave": {
+      "branch": "environment",
+      "video": {
+        "filename": "wave-color-exact.mkv",
+        "bytes": 235386350,
+        "sha256": "af9978fdf4f1e8669ef82ae04285526cc036fed87c63951f819a5d56bdfe40bc",
+        "url": "https://github.com/xiaozh26/videos-that-sound/releases/download/v0.3.0-color/wave-color-exact.mkv"
+      },
+      "timeline": {
+        "filename": "wave-color-timeline.json",
+        "bytes": 3112,
+        "sha256": "96c614ecf30245c4701c774cd80de27a23c5f66b1fe5a3c74d369db37e6edb6d",
+        "url": "https://github.com/xiaozh26/videos-that-sound/releases/download/v0.3.0-color/wave-color-timeline.json"
+      },
+      "expected": {
+        "frames": 124,
+        "height": 512,
+        "width": 896,
+        "fps": 25.0,
+        "duration_seconds": 4.96,
+        "pixel_format": "rgb48le",
+        "rgb48le_sha256": "f07d55ac92aa536c8e97a6cbfb259204250c90864969f7a1dbfbde384cb8b4ba",
+        "audio_sample_rate": 16000,
+        "audio_samples": 79360,
+        "raw_audio_f32le_sha256": "f764434c549a6eb5a49d903de008e43eb5fdeaed6b2a986ea3de4ce8659465de",
+        "playback_audio_f32le_sha256": "68c2e24787555605aa4cd3b8c123f4bf3b031b4e0c9d80b4f49c615d0f5dc11f"
+      },
+      "archive_audio_stream": "Reference only; do not read it during frame-only synthesis."
+    },
+    "racing-car": {
+      "branch": "environment",
+      "video": {
+        "filename": "racing-car-color-exact.mkv",
+        "bytes": 227949088,
+        "sha256": "450e7be927da86d9a5c905be22278a0d181b8e057fa2ce6ad6be86f06ce086e6",
+        "url": "https://github.com/xiaozh26/videos-that-sound/releases/download/v0.3.0-color/racing-car-color-exact.mkv"
+      },
+      "timeline": {
+        "filename": "racing-car-color-timeline.json",
+        "bytes": 3112,
+        "sha256": "96c614ecf30245c4701c774cd80de27a23c5f66b1fe5a3c74d369db37e6edb6d",
+        "url": "https://github.com/xiaozh26/videos-that-sound/releases/download/v0.3.0-color/racing-car-color-timeline.json"
+      },
+      "expected": {
+        "frames": 124,
+        "height": 512,
+        "width": 896,
+        "fps": 25.0,
+        "duration_seconds": 4.96,
+        "pixel_format": "rgb48le",
+        "rgb48le_sha256": "6d801c65828319779e1573657c59d9dc1fb207c5ee3144165a53e07617f00b79",
+        "audio_sample_rate": 16000,
+        "audio_samples": 79360,
+        "raw_audio_f32le_sha256": "b12284ee1ccf61ab464c4249487f78211a8d0956530359e8cafc62906836f9a3",
+        "playback_audio_f32le_sha256": "b12284ee1ccf61ab464c4249487f78211a8d0956530359e8cafc62906836f9a3"
+      },
+      "archive_audio_stream": "Reference only; do not read it during frame-only synthesis."
+    },
+    "castle-cannon": {
+      "branch": "environment",
+      "video": {
+        "filename": "castle-cannon-color-exact.mkv",
+        "bytes": 256454275,
+        "sha256": "d2f53dde4b290a57a6228558c30c4e4ffb2af57ac19c5a650aec0dd17b6ee870",
+        "url": "https://github.com/xiaozh26/videos-that-sound/releases/download/v0.3.0-color/castle-cannon-color-exact.mkv"
+      },
+      "timeline": {
+        "filename": "castle-cannon-color-timeline.json",
+        "bytes": 3112,
+        "sha256": "96c614ecf30245c4701c774cd80de27a23c5f66b1fe5a3c74d369db37e6edb6d",
+        "url": "https://github.com/xiaozh26/videos-that-sound/releases/download/v0.3.0-color/castle-cannon-color-timeline.json"
+      },
+      "expected": {
+        "frames": 124,
+        "height": 512,
+        "width": 896,
+        "fps": 25.0,
+        "duration_seconds": 4.96,
+        "pixel_format": "rgb48le",
+        "rgb48le_sha256": "7ee8fad6e878a92dcc61f31abbfe9c2d51c59d2f65f3b8816012ca02ca6da4fd",
+        "audio_sample_rate": 16000,
+        "audio_samples": 79360,
+        "raw_audio_f32le_sha256": "4409635b7517615ca4917ef0c57081ae0c65ecd865000ded770591cd467da3ea",
+        "playback_audio_f32le_sha256": "fa6cbb523e517a73cfa575cb0b21a3e11b524eb7fbcf3cda5b868318bbf6a341"
+      },
+      "archive_audio_stream": "Reference only; do not read it during frame-only synthesis."
+    },
+    "forest-birds": {
+      "branch": "environment",
+      "video": {
+        "filename": "forest-birds-color-exact.mkv",
+        "bytes": 242622681,
+        "sha256": "e389c24cf6b3b670d9aa28899dee7727b3598829b5adc3d02b9a5c654328433e",
+        "url": "https://github.com/xiaozh26/videos-that-sound/releases/download/v0.3.0-color/forest-birds-color-exact.mkv"
+      },
+      "timeline": {
+        "filename": "forest-birds-color-timeline.json",
+        "bytes": 3112,
+        "sha256": "96c614ecf30245c4701c774cd80de27a23c5f66b1fe5a3c74d369db37e6edb6d",
+        "url": "https://github.com/xiaozh26/videos-that-sound/releases/download/v0.3.0-color/forest-birds-color-timeline.json"
+      },
+      "expected": {
+        "frames": 124,
+        "height": 512,
+        "width": 896,
+        "fps": 25.0,
+        "duration_seconds": 4.96,
+        "pixel_format": "rgb48le",
+        "rgb48le_sha256": "59ee024e353f9001987fd4e312809e110d28b7d0c77f038de7eb44fe1cd37298",
+        "audio_sample_rate": 16000,
+        "audio_samples": 79360,
+        "raw_audio_f32le_sha256": "c841fd9ca41e37ec03a448a70c2488ae69202feeec2678522fe995a94125a582",
+        "playback_audio_f32le_sha256": "eab22291f6956f6e13bf0fc6e620358f8ca29cb3e7756c7b5f16f6ce67e500be"
+      },
+      "archive_audio_stream": "Reference only; do not read it during frame-only synthesis."
+    },
+    "brown-bear": {
+      "branch": "environment",
+      "video": {
+        "filename": "brown-bear-color-exact.mkv",
+        "bytes": 253536405,
+        "sha256": "9f469ef42345c933b30ae1d1f6865097a5571eb8179cd07c5ea57c78b389223e",
+        "url": "https://github.com/xiaozh26/videos-that-sound/releases/download/v0.3.0-color/brown-bear-color-exact.mkv"
+      },
+      "timeline": {
+        "filename": "brown-bear-color-timeline.json",
+        "bytes": 3112,
+        "sha256": "96c614ecf30245c4701c774cd80de27a23c5f66b1fe5a3c74d369db37e6edb6d",
+        "url": "https://github.com/xiaozh26/videos-that-sound/releases/download/v0.3.0-color/brown-bear-color-timeline.json"
+      },
+      "expected": {
+        "frames": 124,
+        "height": 512,
+        "width": 896,
+        "fps": 25.0,
+        "duration_seconds": 4.96,
+        "pixel_format": "rgb48le",
+        "rgb48le_sha256": "42e2092cb1ac8c1afd7a075f617304039faa91bfc1f3408c474d5864fd7b12e3",
+        "audio_sample_rate": 16000,
+        "audio_samples": 79360,
+        "raw_audio_f32le_sha256": "294fb2fb6d6010e79b87b1fcfe3a7c659d64f7381567ea4dc337734bedae47c7",
+        "playback_audio_f32le_sha256": "294fb2fb6d6010e79b87b1fcfe3a7c659d64f7381567ea4dc337734bedae47c7"
+      },
+      "archive_audio_stream": "Reference only; do not read it during frame-only synthesis."
+    },
+    "airplane-short": {
+      "branch": "environment",
+      "video": {
+        "filename": "airplane-short-color-exact.mkv",
+        "bytes": 212913028,
+        "sha256": "278cb5ef99a6ec68393548ab67681de562b3252febdcc427868b97614b8803f4",
+        "url": "https://github.com/xiaozh26/videos-that-sound/releases/download/v0.3.0-color/airplane-short-color-exact.mkv"
+      },
+      "timeline": {
+        "filename": "airplane-short-color-timeline.json",
+        "bytes": 3112,
+        "sha256": "59f4b1cbe4d404deefa0324e8a668321a16bcc29595ba225cbad6ada8eb573b8",
+        "url": "https://github.com/xiaozh26/videos-that-sound/releases/download/v0.3.0-color/airplane-short-color-timeline.json"
+      },
+      "expected": {
+        "frames": 123,
+        "height": 512,
+        "width": 896,
+        "fps": 25.0,
+        "duration_seconds": 4.92,
+        "pixel_format": "rgb48le",
+        "rgb48le_sha256": "c670523abeeefbb7a1cd2c07a592bab5fa6915833e1ba35c59779cc899d5ce1d",
+        "audio_sample_rate": 16000,
+        "audio_samples": 78720,
+        "raw_audio_f32le_sha256": "af0cd1a508cf8963bd88a662e28a9da5517915eed5a0d97bc347af06c14a6cd2",
+        "playback_audio_f32le_sha256": "ea2588b05db065ecd00ae1b6718cec43701e1eff74626e7f4881fbdbce367fbb"
+      },
+      "archive_audio_stream": "Reference only; do not read it during frame-only synthesis."
+    },
+    "pig": {
+      "branch": "environment",
+      "video": {
+        "filename": "pig-color-exact.mkv",
+        "bytes": 239012154,
+        "sha256": "62f1396e1196a4da7fb66a36004ac5152ddcb29163d2db090bd5eaf576bbfea4",
+        "url": "https://github.com/xiaozh26/videos-that-sound/releases/download/v0.3.0-color/pig-color-exact.mkv"
+      },
+      "timeline": {
+        "filename": "pig-color-timeline.json",
+        "bytes": 3112,
+        "sha256": "59f4b1cbe4d404deefa0324e8a668321a16bcc29595ba225cbad6ada8eb573b8",
+        "url": "https://github.com/xiaozh26/videos-that-sound/releases/download/v0.3.0-color/pig-color-timeline.json"
+      },
+      "expected": {
+        "frames": 123,
+        "height": 512,
+        "width": 896,
+        "fps": 25.0,
+        "duration_seconds": 4.92,
+        "pixel_format": "rgb48le",
+        "rgb48le_sha256": "903c4f354fae305e4eeb7f4f31582ca8c34d129c2bdf0e3d4d84eefa0479e877",
+        "audio_sample_rate": 16000,
+        "audio_samples": 78720,
+        "raw_audio_f32le_sha256": "4288903045a8e69ac01280d2027fc87a4488074418d4d47cfdfe0139fb176b4e",
+        "playback_audio_f32le_sha256": "4288903045a8e69ac01280d2027fc87a4488074418d4d47cfdfe0139fb176b4e"
+      },
+      "archive_audio_stream": "Reference only; do not read it during frame-only synthesis."
+    },
+    "professor-best-project": {
+      "branch": "speech",
+      "video": {
+        "filename": "professor-best-project-color-exact.mkv",
+        "bytes": 225478503,
+        "sha256": "b7824b250a80ed7ed362ce8f3194ecc3c821169bb636de9828c6b3c370756ed7",
+        "url": "https://github.com/xiaozh26/videos-that-sound/releases/download/v0.3.0-color/professor-best-project-color-exact.mkv"
+      },
+      "timeline": {
+        "filename": "professor-best-project-color-timeline.json",
+        "bytes": 4221,
+        "sha256": "4660565915548d10dd0107755489ca14d9f145e3a8042cd3dd234387473eae35",
+        "url": "https://github.com/xiaozh26/videos-that-sound/releases/download/v0.3.0-color/professor-best-project-color-timeline.json"
+      },
+      "expected": {
+        "frames": 124,
+        "height": 512,
+        "width": 896,
+        "fps": 25.0,
+        "duration_seconds": 4.96,
+        "pixel_format": "rgb48le",
+        "rgb48le_sha256": "3a3fe52ffd945642bf5a932dd332614ac1de2f74b41b3c9e19bcf8deb311930f",
+        "audio_sample_rate": 22050,
+        "audio_samples": 109368,
+        "raw_audio_f32le_sha256": "67ddea99fe84a9ff9d36518fe686d7ad9db625291e3f2c53f14582fabc5cf2fc",
+        "playback_audio_f32le_sha256": "67ddea99fe84a9ff9d36518fe686d7ad9db625291e3f2c53f14582fabc5cf2fc"
+      },
+      "archive_audio_stream": "Reference only; do not read it during frame-only synthesis."
+    },
+    "professor-male": {
+      "branch": "speech",
+      "video": {
+        "filename": "professor-male-color-exact.mkv",
+        "bytes": 225429730,
+        "sha256": "696c633a1fa9536c47ec7710d56f4bef2a84035b26e5995df071fd1275255925",
+        "url": "https://github.com/xiaozh26/videos-that-sound/releases/download/v0.3.0-color/professor-male-color-exact.mkv"
+      },
+      "timeline": {
+        "filename": "professor-male-color-timeline.json",
+        "bytes": 4221,
+        "sha256": "4660565915548d10dd0107755489ca14d9f145e3a8042cd3dd234387473eae35",
+        "url": "https://github.com/xiaozh26/videos-that-sound/releases/download/v0.3.0-color/professor-male-color-timeline.json"
+      },
+      "expected": {
+        "frames": 124,
+        "height": 512,
+        "width": 896,
+        "fps": 25.0,
+        "duration_seconds": 4.96,
+        "pixel_format": "rgb48le",
+        "rgb48le_sha256": "ab8a5f58d9dec45b249aca06bcdb180c477aeb3d94e588c1cbb1e7550f941f72",
+        "audio_sample_rate": 22050,
+        "audio_samples": 109368,
+        "raw_audio_f32le_sha256": "9bbf683fde16b55b873e192d2fa34716fd582d0cd532c164bb746023ca310ca7",
+        "playback_audio_f32le_sha256": "9bbf683fde16b55b873e192d2fa34716fd582d0cd532c164bb746023ca310ca7"
+      },
+      "archive_audio_stream": "Reference only; do not read it during frame-only synthesis."
     }
   }
 }

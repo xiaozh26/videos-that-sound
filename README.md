@@ -31,7 +31,7 @@ The video model had already generated RGB frames; our original demos exported th
 | --- | --- |
 | [![Tiger in its original generated colors](demos/color/tiger-poster.jpg)](demos/color/tiger.mp4) | [![Steam train in its original generated colors](demos/color/train-poster.jpg)](demos/color/train.mp4) |
 
-The [color gallery and explanation](docs/color-demos.md) include the clips, prompts, verification records and reconstruction commands. We constrain 16-bit color rounding so that each pixel's arithmetic RGB mean exactly equals its original grayscale value. The soundtrack is then synthesized again from the saved color frames. For the published color versions, the recovered spectrum and waveform match the corresponding grayscale version exactly in our tested environment. The MP4s are viewing copies; exact reconstruction uses the lossless release assets.
+The [complete color gallery](docs/color-demos.md) includes all ten environmental-sound short demos and both professor speech demos, with prompts, verification records and reconstruction commands. We constrain 16-bit color rounding so that each pixel's arithmetic RGB mean exactly equals its original grayscale value. The soundtrack is then synthesized again from the saved color frames. For all 12 color versions, the recovered spectrum and waveform match the corresponding grayscale version exactly in our tested environment. The MP4s are viewing copies; exact reconstruction uses the lossless release assets.
 
 ```bash
 bash scripts/setup.sh --cpu

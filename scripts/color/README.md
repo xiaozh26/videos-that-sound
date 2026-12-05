@@ -57,6 +57,8 @@ CUDA_VISIBLE_DEVICES="" .venv/bin/python scripts/color/export_native_color.py de
 
 The frame-only decoder reads no original grayscale sequence, native model output, generation prompts, saved spectrum, or earlier waveform. Lossless RGB16 PNGs or the FFV1 archive are required. H.264 MP4 pixels and AAC audio are lossy viewing copies, so they cannot provide the exact reconstruction guarantee.
 
+For speech PNGs, use `export_native_color_speech.py decode` with the same `--sequence` and `--out` arguments. The convenient download command also supports `--demo professor-best-project` and `--demo professor-male`. It installs only the matching roughly 56 MB speech vocoder when needed, without loading Grad-TTS, a transcript, or a voice-generation model.
+
 ## Export color from an existing environmental generation
 
 Use the completed native generation and its matching HQ grayscale export:
@@ -81,6 +83,8 @@ CUDA_VISIBLE_DEVICES="" .venv/bin/python scripts/color/verify_independent.py \
 ```
 
 This independent checker confirms the integer sum constraint, native-source correspondence, nearest bounded integer color, frame-only waveform recovery, and FFV1/PCM readback. The original strict grayscale decoder is unchanged and still rejects unequal RGB channels.
+
+The speech exporter is a separate command, `export_native_color_speech.py export`. It takes `--source`, `--baseline`, and `--out`, plus `--published-manifest` and `--published-video` for the selected original speech demo. These additional inputs verify that the selected grayscale baseline is the published clip; they do not supply the newly decoded soundtrack. Use `--help` for its arguments. It preserves the existing 80-mel readout, 22,050 Hz sample rate, and deterministic final-hop trimming.
 
 ## Checks and limits
 

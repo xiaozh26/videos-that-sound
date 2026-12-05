@@ -1,0 +1,76 @@
+{
+  "schema": "native_color_exact_rgb_mean_area2_time_v1",
+  "color_reduction": {
+    "operator": "Arithmetic RGB mean, not weighted luminance",
+    "integer_rule": "Sum uint16 RGB channels as uint32; require sum divisible by 3; divide exactly by 3",
+    "next_step": "Unchanged grayscale 2x2 area mean, global FIR, original HiFi-GAN",
+    "weighted_luma_or_gamma_conversion": false
+  },
+  "reconstructed_grayscale_layout": {
+    "schema": "hq_gray_area2_time_frames_v1",
+    "frames": 124,
+    "physical_height": 512,
+    "physical_width": 896,
+    "fps": 25.0,
+    "canonical_pixels": "Physical RGB16 PNG with R=G=B; use one equal channel",
+    "spatial_readout": {
+      "factor": 2,
+      "operator": "Nonoverlapping 2x2 arithmetic gray area mean",
+      "arithmetic": "uint32 sum of four uint16 gray pixels, float64 divide by 4*65535",
+      "padding_or_crop": null,
+      "intermediate_requantization": false,
+      "gamma": 1.0
+    },
+    "effective_time_layout": {
+      "method": "whole_gray_canvas_polyphase_time_adapter_v1",
+      "frames": 124,
+      "height": 256,
+      "width": 448,
+      "fps": 25.0,
+      "fps_fraction": "25",
+      "duration_fraction": "124/25",
+      "video_seconds": 4.96,
+      "source_cols": 55552,
+      "target_cols": 496,
+      "source_column_seconds": 8.928571428571429e-05,
+      "output_column_seconds": 0.01,
+      "output_columns_per_frame": 4.0,
+      "audio_samples": 79360,
+      "audio_sample_rate": 16000,
+      "frame_order": "frame0 left-to-right, then frame1 left-to-right, through final frame",
+      "frequency_rows_unchanged": true,
+      "frequency_flip": "Only downstream original image_to_logmel",
+      "row_pooling": false,
+      "gamma": 1.0,
+      "original_ITS_pixel_hop_claimed": false,
+      "time_resampling": {
+        "up": 1,
+        "down": 112,
+        "filter": "firwin(20*down+1,1/down,kaiser5); identity if down1",
+        "filter_taps": 2241,
+        "padding": "reflect at the two whole-canvas boundaries; no per-frame padding",
+        "sample_alignment": "Output j centered at dense input j*down; symmetric FIR group delay removed",
+        "half_support_seconds": 0.1,
+        "coefficients_sha256_float64_le": "8f23eba1a08fdb886a48c0428aad379239633e464b58349c98237864172ffd5a"
+      },
+      "clamp_policy": "Clamp filtered normalized values to [0,1], then canonical float32 before original log-mel map",
+      "reference": "scipy.signal.resample_poly with explicit symmetric FIR coefficients",
+      "limitations": [
+        "Lossy time-axis aggregation; not literal native-hop pixel readout.",
+        "FIR and vocoder context can cross frame boundaries.",
+        "Pixel-only provenance and matching duration do not guarantee perceptual quality or jaw synchronization."
+      ]
+    },
+    "original_ITS_pixel_hop_mapping": false,
+    "lossy_spatial_and_temporal_readout": true
+  },
+  "audio_reconstruction": {
+    "method": "actual_hq_gray16_area2_global_fir_original_hifigan_once_v1",
+    "peak_limit": 0.95,
+    "level_calibration": {
+      "target_rms": 0.08,
+      "max_gain": 100.0,
+      "peak_limit": 0.95
+    }
+  }
+}
